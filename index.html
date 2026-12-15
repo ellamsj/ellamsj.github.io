@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minseo Ella Jang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="type.css?v=20261213">
+
+<script>document.documentElement.dataset.theme='light'</script>
+<style>
+  :root{
+    --bg:#E3E4E2; --sheet:#FFFFFF; --card:#F2F3F1; --ink:#111111; --ink-2:#5E605D; --ink-3:#9EA09C;
+    --line:rgba(17,17,17,.09); --line-2:rgba(17,17,17,.2);
+    --lime:#D7F26B; --sel:#7A5CFF; --sel-soft:#B8A8FF; --on-sel-soft:#1C1147; --on-lime:#111111; --black:#121212; --on-black:#F3F3EF;
+    --r:26px; --gap:14px; --sp:clamp(20px,3vw,48px);
+    --sans:"Geist",ui-sans-serif,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+    --ease:cubic-bezier(.2,.8,.2,1);
+    color-scheme:light;
+  }
+  :root[data-theme="dark"]{
+    --bg:#090909; --sheet:#141414; --card:#1D1D1D; --ink:#F1F1EC; --ink-2:#A6A6A0; --ink-3:#6D6D68;
+    --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.2);
+    --black:#F1F1EC; --on-black:#111;
+    --sel:#B3A3FF; --sel-soft:#A592FF; --on-sel-soft:#140B38;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+  p{text-wrap:pretty}
+  .mono{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:0;text-transform:none}
+
+  .page{max-width:1480px;margin:0 auto;padding:var(--gap);display:grid;gap:var(--gap)}
+  .sheet{min-width:0;background:var(--sheet);border-radius:calc(var(--r) + 8px);padding:clamp(16px,1.8vw,24px);transition:background .5s var(--ease)}
+  .card{position:relative;border-radius:var(--r);background:var(--card);overflow:hidden;transition:background .5s var(--ease)}
+  .rv{opacity:0;transform:translateY(18px)}
+  .ready .rv{opacity:1;transform:none;transition:opacity .9s var(--ease) var(--d,0s), transform 1s var(--ease) var(--d,0s), background .5s var(--ease)}
+
+  /* ---------- NAV ---------- */
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+  .brand .logo{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--sheet);display:grid;place-items:center}
+  .brand .logo svg{width:19px;height:19px}
+  .nav-mid{display:flex;gap:6px}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line-2);white-space:nowrap;font-size:14px;transition:background .3s,color .3s,box-shadow .3s}
+  .pill:hover{background:var(--ink);color:var(--sheet);box-shadow:inset 0 0 0 1px var(--ink)}
+  .pill.dark{background:var(--ink);color:var(--sheet);box-shadow:none;padding:5px 5px 5px 16px}
+  .pill.dark .dot{width:30px;height:30px;border-radius:50%;background:var(--sel);color:#fff;display:grid;place-items:center;transition:transform .45s var(--ease)}
+  .pill.dark:hover .dot{transform:rotate(45deg)}
+  .nav-right{display:flex;align-items:center;gap:8px}
+  .pill.mob{display:none}   /* Say hello only appears on narrow screens */
+  .switch{display:flex;align-items:center;gap:2px;padding:3px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line-2)}
+  .switch span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;transition:background .4s var(--ease),color .4s}
+  .switch svg{width:15px;height:15px}
+  :root:not([data-theme="dark"]) .switch .sun, :root[data-theme="dark"] .switch .moon{background:var(--ink);color:var(--sheet)}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:calc(100svh - 2*var(--gap) - 2*clamp(16px,1.8vw,24px));min-height:max(660px, calc(100svh - 2*var(--gap) - 2*clamp(16px,1.8vw,24px)));
+    display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:var(--gap)}
+  .hero .nav{grid-column:1 / -1}
+  .headline{grid-column:1 / 10;align-self:center;padding:var(--sp) 6px}
+  .statement{font-size:clamp(42px,6.2vw,100px);line-height:1.02;letter-spacing:-.05em;font-weight:500}
+  .statement .ln{display:block;overflow:hidden;padding-bottom:.08em}
+  .statement .ln > span{display:inline-block;white-space:nowrap;transform:translateY(105%);transition:transform 1.1s var(--ease) var(--d)}
+  .ready .statement .ln > span{transform:none}
+  .hl{position:relative;display:inline-block;vertical-align:bottom;white-space:nowrap;padding:0 .12em;margin:0 -.03em;color:var(--on-lime);background:var(--lime);transition:width .7s var(--ease), background .5s var(--ease)}
+  /* selection handles: a thin caret at each end with a round knob, like selected text on a phone */
+  .hl{--k:clamp(7px,.13em,13px)}   /* knob size scales with the headline */
+  .hl i{position:absolute;top:-.06em;bottom:-.06em;width:clamp(2px,.03em,3px);border-radius:2px;background:var(--ink)}
+  .hl i::after{content:"";position:absolute;left:50%;width:var(--k);height:var(--k);border-radius:50%;background:var(--ink);transform:translateX(-50%)}
+  .hl i:nth-child(1){left:calc(var(--k) * -.45)}.hl i:nth-child(1)::after{top:calc(var(--k) * -.75)}
+  .hl i:nth-child(2){right:calc(var(--k) * -.45)}.hl i:nth-child(2)::after{bottom:calc(var(--k) * -.75)}
+  .hl i:nth-child(3),.hl i:nth-child(4){display:none}
+  .hl .w{display:inline-block;transition:opacity .3s, filter .3s, transform .4s var(--ease)}
+  .hl.swap .w{opacity:0;filter:blur(3px);transform:translateY(.08em)}
+  .collab{position:absolute;left:100%;top:22%;margin-left:8px;display:flex;align-items:flex-start;pointer-events:none;animation:bob 3.4s ease-in-out infinite;z-index:3}
+  .collab svg{width:16px;height:16px;fill:var(--ink);transform:rotate(-8deg)}
+  .collab b{font:500 11px/1 var(--mono);background:var(--ink);color:var(--sheet);padding:4px 7px;border-radius:99px;margin:12px 0 0 -2px;letter-spacing:.02em}
+  @keyframes bob{50%{transform:translate(3px,-3px)}}
+  .ast{display:inline-block;font-weight:300;font-size:.5em;vertical-align:super;margin-left:.04em}
+
+  /* quiet scroll badge sitting in the negative space (no card) */
+  .badge{grid-column:11 / 13;align-self:end;justify-self:end;margin:0 6px var(--sp) 0;position:relative;width:118px;aspect-ratio:1;display:grid;place-items:center}
+  .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite}
+  .ring text{font:500 8.6px var(--mono);fill:var(--ink-2);letter-spacing:.03em}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .badge .core{width:42px;height:42px;border-radius:50%;background:var(--sel);color:#fff;display:grid;place-items:center;transition:transform .5s var(--ease), background .3s, box-shadow .3s}
+  .badge:hover .core{transform:translateY(4px)}
+
+  /* About: the lead card */
+  .bio{grid-column:1 / 7;background:var(--lime);color:var(--on-lime);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;justify-content:flex-start;gap:16px;min-height:260px}
+  .bio .kick{opacity:.65}
+  .bio h2{font-size:clamp(34px,3.6vw,58px);font-weight:500;letter-spacing:-.045em;line-height:1}
+  .bio p{font-size:clamp(18px,1.55vw,24px);font-weight:500;line-height:1.3;letter-spacing:-.025em;max-width:48ch;padding-right:96px}
+  .bio .recent{margin-top:auto;padding-right:96px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .bio .recent .mono{opacity:.65;margin-right:4px}
+  .bio .recent span:not(.mono){padding:6px 12px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(17,17,17,.3);font-size:13px}
+  .notch{position:absolute;right:0;bottom:0;width:96px;height:96px;background:var(--sheet);border-top-left-radius:28px;display:grid;place-items:center;padding:12px 0 0 12px;transition:background .5s var(--ease)}
+  .notch::before,.notch::after{content:"";position:absolute;width:28px;height:28px;background:radial-gradient(circle at 0 0, transparent 27.5px, var(--sheet) 28px);transition:background .5s var(--ease)}
+  .notch::before{right:0;top:-28px}.notch::after{left:-28px;bottom:0}
+  .notch .go{width:66px;height:66px;border-radius:50%;background:var(--ink);color:var(--sheet);display:grid;place-items:center;transition:transform .5s var(--ease)}
+  .bio:hover .notch .go{transform:rotate(45deg)}
+
+
+  /* skills pile: tags drop in, then can be dragged */
+  .pile{grid-column:7 / 10;min-height:260px;touch-action:pan-y}
+  .pile .lab{position:absolute;left:20px;top:20px;color:var(--ink-2);z-index:2;pointer-events:none}
+  .pile .lab b{font-weight:500;color:var(--ink)}
+  .tg{position:absolute;left:0;top:0;padding:9px 15px;border-radius:99px;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--line-2);font-size:14px;white-space:nowrap;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;will-change:transform;transition:background .5s var(--ease)}
+  .tg.k{background:var(--ink);color:var(--sheet);box-shadow:none}
+  .tg.l{background:var(--lime);color:var(--on-lime);box-shadow:none}
+  .tg.p{background:var(--sel-soft);color:var(--on-sel-soft);box-shadow:none}
+  .tg.drag{cursor:grabbing;z-index:9;box-shadow:0 14px 30px -12px rgba(0,0,0,.4)}
+
+  /* Friction log: a quiet supporting card */
+  .friction{grid-column:10 / 13;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;cursor:pointer;width:100%;min-height:260px}
+  .friction .top{display:flex;justify-content:space-between;align-items:center;color:var(--ink-2)}
+  .friction .top i{width:7px;height:7px;border-radius:50%;background:var(--sel);display:inline-block;margin-right:8px;vertical-align:middle}
+  .f-text{font-size:clamp(16px,1.25vw,19px);line-height:1.35;letter-spacing:-.015em;color:var(--ink);transition:opacity .35s, filter .35s, transform .5s var(--ease)}
+  .friction.swap .f-text{opacity:0;filter:blur(6px);transform:translateY(6px)}
+  .f-next{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);transition:color .3s}
+  .f-next svg{transition:transform .6s var(--ease)}
+  .friction:hover .f-next{color:var(--ink)}
+  .friction:hover .f-next svg{transform:rotate(180deg)}
+
+  /* ---------- WORK ---------- */
+  .work{padding:clamp(28px,4vw,64px) clamp(16px,3vw,48px)}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:clamp(24px,3.4vw,48px);flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(15px,1.1vw,17px);font-weight:500;letter-spacing:-.01em}
+  .sec-head .hint{color:var(--ink-3)}
+  .rows{border-top:1px solid var(--line)}
+  .row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:clamp(28px,3vw,44px) 14px;border-bottom:1px solid var(--line);cursor:pointer;isolation:isolate;transition:opacity .4s var(--ease),color .35s}
+  .row::before{content:"";position:absolute;inset:0 -8px;border-radius:22px;background:var(--pc);z-index:-1;clip-path:inset(0 100% 0 0 round 22px);transition:clip-path .6s var(--ease)}
+  .row .t{display:inline-block;font-size:clamp(34px,4vw,64px);font-weight:500;letter-spacing:-.045em;line-height:1;transition:transform .55s var(--ease)}
+  .row .desc{display:block;margin-top:14px;font-size:clamp(15px,1.15vw,18px);line-height:1.45;color:var(--ink-2);max-width:46ch;transition:color .35s, transform .55s var(--ease) .03s}
+  .row .meta{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
+  .row .kind{padding:7px 13px;border-radius:99px;background:var(--lime);color:var(--on-lime);font-size:13px}
+  .row .sub{color:var(--ink-3);transition:color .35s}
+  .row .thumb{display:none}
+  @media (hover:hover){
+    .rows:hover .row{opacity:.3}
+    .rows:hover .row:hover{opacity:1}
+    .row:hover{color:#fff}
+    .row:hover::before{clip-path:inset(0 0 0 0 round 22px)}
+    .row:hover .desc{color:rgba(255,255,255,.92)}
+    .row:hover .sub{color:rgba(255,255,255,.8)}
+  }
+  #peek{position:fixed;left:0;top:0;z-index:40;pointer-events:none;width:clamp(220px,18vw,290px);aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#111;
+    box-shadow:0 24px 50px -14px rgba(0,0,0,.45);clip-path:inset(50% 50% 50% 50% round 16px);transition:clip-path .55s var(--ease);will-change:transform}
+  #peek.show{clip-path:inset(0 0 0 0 round 16px)}
+  #peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:12% 50%;opacity:0;transform:scale(1.12);transition:opacity .35s, transform .7s var(--ease)}
+  #peek img.on{opacity:1;transform:scale(1)}
+
+
+  /* ---------- WORK GRID: previews always visible ---------- */
+  .cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,1.8vw,28px)}
+  .wcard{grid-column:span 7;display:flex;flex-direction:column;gap:16px;color:inherit;min-width:0}
+  .wcard.tall{grid-column:span 5;grid-row:span 2}
+  .wcard .media{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:16/10;background:color-mix(in srgb,var(--pc) 14%,var(--sheet));isolation:isolate}
+  .wcard.tall .media{aspect-ratio:auto;flex:1;min-height:420px}
+  .wcard .media > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+  .wcard .m-video{display:grid;place-items:center;background:radial-gradient(120% 90% at 75% 20%,#2A3C9E 0%,#121a4a 55%,#0a0f2a 100%)}
+  .m-video .win{height:84%;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);transition:transform .9s var(--ease)}
+  .m-video .dots{display:flex;gap:6px;padding:9px 12px;background:#EEF0F6}
+  .m-video .dots i{width:9px;height:9px;border-radius:50%;background:#D3D6E0}
+  .m-video video{display:block;flex:1;min-height:0;height:100%;width:auto}
+  /* Meeting Finder card: the brand panel. Solid periwinkle, logo + wordmark, phone rising from the bottom */
+  .wcard .m-mfbrand{background:#4F5BD5}
+  .mfb-art{position:absolute;inset:0;display:block}
+  .mfb-logo{position:absolute;left:9%;top:7%;display:flex;align-items:center;gap:12px;color:#fff}
+  .mfb-logo img{width:clamp(36px,3.4vw,48px);height:auto;border-radius:23%;box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
+  .mfb-logo b{font-weight:600;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.035em;line-height:1;white-space:nowrap}
+  .mfb-tag{position:absolute;left:9%;right:9%;top:calc(7% + clamp(52px,4.8vw,66px));display:flex;justify-content:space-between;max-width:300px;font-size:var(--fs-small,14px);color:rgba(255,255,255,.8)}
+  .mfb-tag i{font-style:normal}
+  .mfb-tag i:last-child{color:#E4F48A}
+  .m-mfbrand .phone.rl{position:absolute;left:50%;bottom:0;width:min(80%,380px);aspect-ratio:989 / 2000;transform:translate(-50%,18%);filter:drop-shadow(0 30px 40px rgba(10,14,70,.45));transition:transform .9s var(--ease)}
+  .m-mfbrand .pscreen{position:absolute;left:5.66%;top:2.35%;width:88.98%;height:95.3%;border-radius:12% / 5.6%;overflow:hidden;background:#F4F5FA}
+  .m-mfbrand .pscreen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .m-mfbrand .pframe{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+  @media (hover: hover){ .wcard:hover .m-mfbrand .phone.rl{transform:translate(-50%,14%)} }
+  @media (max-width: 900px){ .m-mfbrand .phone.rl{width:52%;transform:translate(-50%,30%)} .mfb-logo{top:8%} .mfb-tag{top:calc(8% + 50px)} }
+  /* MF card: a flex column so the dock fills the space between the tags and the phone */
+  .mfb-art{display:flex;flex-direction:column;padding:7% 9% 0}
+  .mfb-logo,.mfb-tag{position:static}
+  .mfb-tag{margin-top:clamp(14px,1.4vw,20px)}
+  .mfb-dock{flex:1;min-height:0;display:grid;place-items:center;padding:clamp(16px,2vw,28px) 0}
+  .mfb-tray{display:flex;gap:clamp(10px,1.1vw,16px);padding:clamp(10px,1vw,14px);border-radius:clamp(22px,2.2vw,30px);background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+  .mfb-tray > *{width:clamp(44px,4vw,58px);aspect-ratio:1;border-radius:22.5%;display:grid;place-items:center;font-style:normal;overflow:hidden}
+  .mfb-tray img{height:auto}
+  .mfb-tray .cal{background:#fff;align-content:center;line-height:1}
+  .mfb-tray .cal small{font-size:11px;font-weight:500;color:#FF3B30}
+  .mfb-tray .cal b{font-size:clamp(20px,1.9vw,26px);font-weight:300;color:#15161F;letter-spacing:-.02em}
+  .mfb-tray .msg{background:linear-gradient(180deg,#67F27F,#1DC23F)}
+  .mfb-tray .mail{background:linear-gradient(180deg,#1BA1FF,#1C63F2)}
+  .mfb-tray svg{width:62%;height:62%}
+  .m-mfbrand .phone.rl{position:relative;left:auto;bottom:auto;flex:none;align-self:center;margin-bottom:-28%;transform:none}
+  @media (hover: hover){ .wcard:hover .m-mfbrand .phone.rl{transform:translateY(-4%)} }
+  @media (max-width: 900px){ .m-mfbrand .phone.rl{width:52%;transform:none;margin-bottom:-50%} }
+  /* MF card v2: rows = logo, tags, dock (fills), phone zone. Phone sized by card height so its visible part is constant */
+  .wcard .m-mfbrand{container-type:size}
+  .mfb-art{display:grid;grid-template-rows:auto auto minmax(0,1fr) 52%;padding:7% 9% 0}
+  .mfb-dock{padding:0;overflow:hidden}
+  .m-mfbrand .phone.rl{position:absolute;left:50%;bottom:0;margin:0;height:72%;width:auto;transform:translate(-50%,28%)}
+  @media (hover: hover){ .wcard:hover .m-mfbrand .phone.rl{transform:translate(-50%,24%)} }
+  @media (max-width: 900px){ .m-mfbrand .phone.rl{width:auto;margin:0;transform:translate(-50%,28%)} }
+  @container (max-height: 400px){ .mfb-dock{visibility:hidden} }
+  .mfb-tray{gap:clamp(8px,.9vw,12px);padding:clamp(8px,.8vw,12px)} .mfb-tray > *{width:clamp(40px,3.4vw,50px)} .mfb-tray .cal b{font-size:clamp(18px,1.6vw,22px)} .mfb-tray .cal small{font-size:10px}
+  /* MF card v3: logo, tags, live phone (fills), dock along the bottom */
+  .mfb-art{grid-template-rows:auto auto minmax(0,1fr) auto;padding:7% 9% clamp(16px,2vw,26px)}
+  .m-mfbrand .phone.rl{position:relative;left:auto;bottom:auto;height:100%;width:auto;max-width:100%;justify-self:center;align-self:center;margin:clamp(18px,2vw,28px) 0;transform:none}
+  @media (hover: hover){ .wcard:hover .m-mfbrand .phone.rl{transform:scale(1.02)} }
+  @media (max-width: 900px){ .m-mfbrand .phone.rl{width:auto;transform:none;margin:14px 0} }
+  .mfb-dock{overflow:visible;visibility:visible !important}
+  .m-mfbrand .mf-frame{position:absolute;left:0;top:0;width:393px;height:852px;border:0;transform-origin:0 0;pointer-events:none}
+  @container (max-height: 400px){ .mfb-dock{display:none} }
+  .m-mfbrand .phone.rl,.m-mfbrand .phone.rl:is(*){margin:0}
+  .mfb-tag{margin-bottom:clamp(18px,2vw,28px)}
+  .mfb-dock{margin-top:clamp(16px,1.8vw,24px)}
+  @media (max-width: 900px){ .m-mfbrand .phone.rl{margin:0} .mfb-tag{margin-bottom:14px} .mfb-dock{margin-top:12px} }
+  /* MF card: soft light background like the other cards (Meta, Beli), brand periwinkle as the accent */
+  .wcard .m-mfbrand{background:radial-gradient(120% 80% at 20% 10%,#FFFFFF 0%,#ECEEFD 45%,#DCE0FA 100%)}
+  .mfb-logo{color:#1C1E3A}
+  .mfb-logo img{box-shadow:none}
+  .mfb-tag{color:#5E6080}
+  .mfb-tag i:last-child{color:#4F5BD5;font-weight:500}
+  .mfb-tray{background:rgba(79,91,213,.1)}
+  .m-mfbrand .phone.rl{filter:drop-shadow(0 26px 30px rgba(40,40,110,.25))}
+  .wcard .m-demo{display:grid;place-items:center;padding:clamp(24px,3vw,40px) 0;background:linear-gradient(155deg,#E4E6FB 0%,#EFE3F1 55%,#F7E6EC 100%)}
+  :root[data-theme="dark"] .wcard .m-demo{background:linear-gradient(155deg,#262A55 0%,#33284A 60%,#3A2537 100%)}
+  .m-demo .phone.rl{position:relative;width:min(70%,320px);aspect-ratio:989/2000;filter:drop-shadow(0 26px 30px rgba(40,30,80,.28));transition:transform .9s var(--ease)}
+  .m-demo .pscreen{position:absolute;left:5.66%;top:2.35%;width:88.98%;height:95.3%;border-radius:12% / 5.6%;overflow:hidden;background:#F4F5FA}
+  .m-demo .pframe{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+  .m-demo .mf-frame{position:absolute;left:0;top:0;width:393px;height:852px;border:0;transform-origin:0 0;pointer-events:none}
+  .wcard .live{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);color:#111;font-size:11px}
+  .wcard .live i{width:7px;height:7px;border-radius:50%;background:var(--pc);animation:livep 1.6s infinite}
+  @keyframes livep{50%{opacity:.25}}
+  .wcard .cap{display:grid;gap:8px;padding:0 4px}
+  .wcard .ttl{display:flex;align-items:center;gap:12px}
+  .wcard .t{font-size:var(--fs-title);font-weight:500;letter-spacing:-.04em;line-height:1.05}
+  .wcard .go{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pc);color:#fff;transform:scale(.85);transition:transform .5s var(--ease)}
+  .wcard .desc{font-size:var(--fs-body);line-height:1.45;color:var(--ink-2);max-width:52ch}
+  .wcard .tags{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--ink-3);font-size:var(--fs-label)}
+  .wcard .tags .kind{color:var(--pc)}
+  :root[data-theme="dark"] .wcard .tags .kind{color:color-mix(in srgb,var(--pc) 60%,#fff)}
+  @media (hover:hover){
+    .wcard:hover .media > img,.wcard:hover .win,.wcard:hover .phone.rl{transform:scale(1.03)}
+    .wcard:hover .go{transform:scale(1) rotate(45deg)}
+  }
+  @media (max-width: 900px){
+    .wcard,.wcard.tall{grid-column:1 / -1;grid-row:auto}
+    .wcard.tall .media{aspect-ratio:4/5;min-height:0;flex:none}
+    .m-demo .phone.rl{width:auto;height:100%}
+  }
+  @media (prefers-reduced-motion: reduce){ .wcard .live{display:none} }
+
+
+  /* Beli: rating + recap in the shared phone mockup, soft tint like the other cards */
+  .wcard .m-phone{background:linear-gradient(155deg,#FFEDE6 0%,#FCD9CD 55%,#FBE7E0 100%)}
+  :root[data-theme="dark"] .wcard .m-phone{background:linear-gradient(155deg,#4A2620 0%,#3B2326 60%,#2E1F24 100%)}
+  .m-phone .blob{position:absolute;left:30%;top:18%;width:56%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(242,90,67,.55),rgba(242,90,67,0) 68%);filter:blur(10px)}
+  .m-phone .phone.rl{position:absolute;aspect-ratio:989/2000;filter:drop-shadow(0 26px 30px rgba(110,35,20,.26));transition:transform .9s var(--ease)}
+  .m-phone .b1{left:18%;top:7%;width:27%}
+  .m-phone .b2{left:51%;top:28%;width:29%}
+  .m-phone .pscreen{position:absolute;left:5.66%;top:2.35%;width:88.98%;height:95.3%;border-radius:12% / 5.6%;overflow:hidden;background:#fff}
+  .m-phone .pscreen img{width:100%;height:auto;display:block}
+  .m-phone .pframe{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+  .m-phone .tabs{position:absolute;left:-9.27%;top:14.61%;width:118.5%;height:auto;z-index:6;filter:drop-shadow(0 2px 3px rgba(110,35,20,.12))}
+  .wcard .m-phone > img.chip{position:absolute;inset:auto;left:auto;right:5%;top:5%;width:19%;height:auto;object-fit:contain;z-index:7;transform:rotate(5deg);filter:drop-shadow(0 16px 22px rgba(110,35,20,.3));animation:chipf 5s ease-in-out infinite}
+  @keyframes chipf{50%{transform:rotate(3deg) translateY(-6%)}}
+  @media (hover:hover){
+    .wcard:hover .m-phone .b1{transform:translateY(-2%)}
+    .wcard:hover .m-phone .b2{transform:translateY(-4%)}
+  }
+  @media (prefers-reduced-motion: reduce){ .wcard .m-phone > img.chip{animation:none} }
+
+  /* ---------- CONTACT ---------- */
+  .cta{background:var(--black);color:var(--on-black);padding:clamp(28px,4vw,64px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px;min-height:260px}
+  .cta h2{font-size:clamp(36px,3.8vw,62px);font-weight:500;letter-spacing:-.05em;line-height:.95}
+  .cta h2 em{display:inline-block;font-style:normal;background:var(--lime);color:var(--on-lime);border-radius:.25em;padding:.02em .14em .08em;margin-top:.1em;line-height:1}
+  .cta p{margin-top:20px;opacity:.75;max-width:38ch;line-height:1.45;font-size:clamp(15px,1.15vw,17px)}
+  .cta-links{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .cta .pill{box-shadow:inset 0 0 0 1px rgba(127,127,127,.5);color:inherit}
+  .cta .pill:hover{background:var(--lime);color:var(--on-lime);box-shadow:none}
+  .cta .pill.lime{background:var(--lime);color:var(--on-lime);box-shadow:none}
+  .cta .pill.lime:hover{background:var(--on-black);color:var(--black)}
+  .foot{display:flex;justify-content:space-between;gap:16px;color:var(--ink-3);padding:18px 10px 4px;flex-wrap:wrap}
+  .foot a:hover{color:var(--ink)}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;z-index:90;background:var(--ink);color:var(--sheet);padding:11px 16px;border-radius:99px;transition:.45s var(--ease);pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .case{position:fixed;z-index:80;overflow:hidden;background:#0d0d0d}
+  .case img{width:100%;height:100%;object-fit:cover;display:block}
+  .case-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:28px;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.75),transparent 55%);opacity:0;transition:opacity .5s}
+  .case.ready-c .case-ui{opacity:1}
+  .case-ui h2{font-size:clamp(40px,7vw,110px);font-weight:500;letter-spacing:-.045em;line-height:.95}
+  .case-ui .close{align-self:flex-end;background:rgba(0,0,0,.42);backdrop-filter:blur(10px);padding:9px 14px;border-radius:99px;color:#fff}
+
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+  .theme-vt::view-transition-old(root),.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1000px){
+    .hero{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:var(--gap)}
+    .headline{grid-column:1 / -1}
+    .badge{display:none}
+    .bio{grid-column:1 / -1}
+    .pile{grid-column:1 / 4;min-height:280px}
+    .friction{grid-column:4 / -1;min-height:0}
+    .cta{grid-template-columns:1fr}
+    .cta-links{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+  }
+  @media (max-width: 700px){
+    .brand{font-size:14px}
+    .nav-right{gap:6px}
+    .pill.dark{padding-left:12px}
+    .pile,.friction{grid-column:1 / -1}
+    :root{--r:22px;--gap:8px}
+    .nav-mid{display:none}
+    .pill.mob{display:inline-flex}
+    .hero{min-height:0}
+    .headline{padding:48px 4px 40px}
+    .statement{font-size:clamp(36px,11vw,52px)}
+    .bio p{padding-right:0}
+    .bio{min-height:0}
+    .bio .recent{padding-right:92px;margin-top:6px;min-height:72px;align-content:flex-end}
+    .bio .recent .mono{flex-basis:100%}
+    .cta{min-height:300px}
+  }
+  @media (hover:none){
+    #peek{display:none}
+    .row .thumb{display:block;width:84px;aspect-ratio:4/3;border-radius:12px;object-fit:cover;object-position:12% 50%}
+    .sec-head .hint{display:none}
+  }
+
+  /* phones: no hover, so each project is a card with its cover always visible */
+  @media (max-width: 700px){
+    .rows{border-top:0;display:grid;gap:28px}
+    .row{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:10px 10px 20px;border:1.5px solid var(--pc);border-radius:24px}
+    :root[data-theme="dark"] .row{border-color:color-mix(in srgb, var(--pc) 55%, #fff)}
+    .row .t,.row .desc,.row .meta{padding:0 8px}
+    .row .thumb{display:block;order:-1;width:100%;aspect-ratio:16/10;border-radius:15px;object-fit:cover;object-position:12% 50%;margin-bottom:16px}
+    .row .t{font-size:26px;letter-spacing:-.035em}
+    .row .desc{margin-top:8px;font-size:15px}
+    .row .meta{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;margin-top:14px;text-align:left}
+    .row .kind{font-size:12px;padding:6px 11px}
+    #peek{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+  }
+/* more breathing room for the name and toggle at the sheet edges */
+.hero > .nav{padding:clamp(4px,.6vw,10px) clamp(10px,1.4vw,22px) 0}
+/* middle headline line: free above and to the sides (cursor tag), clipped below so the intro slide-up never shows over the next line */
+.statement .ln:nth-child(2){clip-path:inset(-.6em -100vw -.14em -1em)}
+
+  /* ===== type scale (see type.css) ===== */
+  .statement{font-size:var(--fs-display)}
+  .case-ui h2{font-size:var(--fs-display)}
+  .bio h2,.cta h2,.row .t{font-size:var(--fs-title)}
+  .row .t{letter-spacing:-.04em}
+  .bio p{font-size:var(--fs-md)}
+  .sec-head h2{font-size:var(--fs-md)}
+  .row .desc,.cta p,.f-text{font-size:var(--fs-body)}
+  .pill,.tg{font-size:var(--fs-small)}
+  .headline{align-self:center;transform:translateY(clamp(6px,1.4vw,22px))}
+  .hero{padding-bottom:clamp(14px,2vw,32px)}
+  @media (max-width: 700px){ .headline{transform:none} .statement{font-size:var(--fs-display)} .row .t{font-size:var(--fs-title)} .row .desc{font-size:var(--fs-body)} }
+</style>
+<link rel="stylesheet" href="modern.css?v=20261214u">
+</head>
+<body>
+<div class="page split" id="top">
+<aside class="col-intro">
+
+  <!-- ================= HERO ================= -->
+  <section class="sheet">
+    <div class="hero">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="index.html">
+          <span class="nm">Minseo Ella&nbsp;Jang</span>
+        </a>
+        <div class="nav-mid">
+          <a class="pill on" href="#work" aria-current="page">Work</a>
+          <a class="pill" href="about.html">About</a>
+          <a class="pill" href="assets/Ella_Jang_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        </div>
+        <div class="nav-right">
+          <a class="pill dark mob" href="about.html">Say hello <span class="dot"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg></span></a>
+        </div>
+      </nav>
+
+      <!-- Left: the headline with who I am underneath -->
+      <div class="lead">
+        <p class="who"><b>Minseo Ella&nbsp;Jang</b><span>UI/UX designer at&nbsp;WashU</span></p>
+        <div class="headline">
+        <h1 class="statement" aria-label="I notice the things people stop noticing.">
+          <span class="ln"><span style="--d:.15s">I notice&nbsp;the</span></span>
+          <span class="ln" style="overflow:visible"><span style="--d:.27s"><span class="hl" id="hl"><i></i><i></i><i></i><i></i><span class="w" id="hlWord">extra steps</span></span></span></span>
+          <span class="ln"><span style="--d:.39s">people stop&nbsp;noticing</span></span>
+        </h1>
+        </div>
+        <div class="intro rv" style="--d:.45s">
+          <p>A UI/UX designer studying Communication Design and HCI at WashU. I find the quiet friction in everyday products and design it&nbsp;away.</p>
+          <span class="itags mono"><span>UX design</span><span>Visual design</span><span>Building</span></span>
+          <div class="intro-acts">
+            <a class="more" href="about.html">More about me <i><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11L11 3M5 3h6v6"/></svg></i></a>
+            <a class="pill dark workbtn" href="#work">See my work <span class="dot"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 2v10M3 8l4 4 4-4"/></svg></span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Friction log, then Ask Ella (opens and closes) -->
+      <div class="side" id="side">
+
+        <section class="agent rv" id="agent" style="--d:.55s" aria-label="Ask Ella">
+          <button class="ag-ella" id="agElla" type="button" aria-controls="agPanel" aria-expanded="false">
+            <span class="ag-say" id="agSay">Click me to ask about my&nbsp;work</span>
+            <span class="ag-spr" id="agSpr" aria-hidden="true"></span>
+            <span class="sr">Open Ask&nbsp;Ella</span>
+          </button>
+          <div class="ag-card">
+            <button class="ag-head" id="agToggle" type="button" aria-controls="agPanel" aria-expanded="false">
+              <span class="wx-tt"><b>Ask Ella</b><small id="agSub">Questions about my work, answered in my&nbsp;words</small></span>
+              <span class="ag-x" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 2v10M2 7h10"/></svg></span>
+            </button>
+            <div class="ag-panel" id="agPanel">
+              <div class="ag-inner">
+              <div class="ag-log" id="agLog" aria-live="polite"></div>
+              <div class="ag-menu">
+                <div class="ag-chips" id="agChips"></div>
+                <form class="ag-in" id="agForm" autocomplete="off">
+                  <input id="agInput" type="text" placeholder="Type a question about my work" aria-label="Ask Ella a question">
+                  <button type="submit" aria-label="Send"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 12V2M3 6l4-4 4 4"/></svg></button>
+                </form>
+              </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+</aside>
+<main class="col-main">
+
+  <!-- ================= WORK ================= -->
+  <section class="sheet work" id="work">
+    <h2 class="sr">Selected work</h2>
+    <div class="cards" id="rows"></div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="sheet" id="contact">
+    <div class="card cta">
+      <div>
+        <h2>Let’s work <em>together.</em></h2>
+        <p>Open to internships, collaborations, and conversations about&nbsp;design.</p>
+      </div>
+      <div class="cta-links">
+        <button class="cl cl-mail" id="copyEmail" type="button"><span>ella.j@wustl.edu</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M11 3.2A1.5 1.5 0 0 0 9.6 2.5H4A1.5 1.5 0 0 0 2.5 4v5.6A1.5 1.5 0 0 0 3.2 11"/></svg></button>
+        <a class="cl cl-in" href="https://www.linkedin.com/in/ella-jang-797243325/" target="_blank" rel="noopener"><span>LinkedIn</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+        <a class="cl cl-cv" href="assets/Ella_Jang_Resume.pdf" target="_blank" rel="noopener"><span>Resume</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+      </div>
+    </div>
+    <footer class="foot">
+      <span>© 2026 Minseo Ella&nbsp;Jang</span>
+      <a href="#top">Back to&nbsp;top</a>
+    </footer>
+  </section>
+</main>
+</div>
+
+<div class="toast" id="toast">Email copied</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- PROJECTS (add one object per new project) ---------- */
+  /* hidden:true keeps a project here but off the page. Factor: work/factor.html is the short version,
+     versions/factor-before-condense.html the long one. Set hidden:false to bring it back. */
+  const projects = [
+    {title:'Meta Ads', url:'work/meta-ads.html', kind:'Product design', sub:'Mobile app · 2026', color:'#0866FF', size:'wide',
+     media:{type:'meta'},
+     desc:'Six plain steps that help small business owners create an ad on Facebook and Instagram.'},
+    {title:'Meeting Finder', url:'work/meeting-finder.html', kind:'Product design', sub:'Mobile app · 2026', color:'#B4588A', size:'tall',
+     media:{type:'mfbrand', src:'assets/meeting-finder/prototype.html'},
+     desc:'An app that finds a time that fits a whole group’s calendars and books it.'},
+    {title:'Reflect Mode', url:'work/reflect-mode.html', kind:'AI interaction', sub:'Chrome extension · 2026', color:'#4B5EDB', size:'wide',
+     media:{type:'video', src:'assets/reflect/reflect-02.mp4', zoom:true},
+     desc:'A Chrome extension that adds moments of reflection to AI advice conversations.'},
+    {title:'Beli', url:'work/beli.html', kind:'App redesign', sub:'Mobile · 2026', color:'#E04A33', size:'wide',
+     media:{type:'phone', src:'assets/beli/beli-rate-s1.webp', second:'assets/beli/beli-recap-screen.webp', tabs:'assets/beli/beli-recap-tabs.webp'},
+     desc:'Ratings, rankings and recaps connected into a food memory people can revisit.'},
+    {title:'Whose Names Line Our Streets?', url:'work/whose-streets.html', kind:'Data viz', sub:'Web · 2026', color:'#C4431A', size:'std',
+     media:{type:'streets', src:'assets/whose-streets/map-close.jpg'},
+     desc:'An interactive map of 13,583 streets in ten European cities, showing how few honour women.'},
+    {title:'Factor', url:'work/factor.html', kind:'Product UX', sub:'Web · 2026', color:'#038C55', size:'wide', hidden:true,
+     media:{type:'img', src:'assets/factor.jpg'},
+     desc:'Restructured a meal subscription journey so people reach the menu sooner and choose with less friction.'},
+  ].filter(p => !p.hidden);
+  const mediaHTML = m => m.type==='video'
+      ? `<div class="win lap"><span class="lid"><video data-auto ${m.zoom?'data-zoom ':''}muted loop playsinline preload="metadata" src="${m.src}" aria-hidden="true"></video></span><span class="base" aria-hidden="true"></span></div>`
+    : m.type==='demo'
+      ? `<div class="phone rl"><div class="pscreen"><iframe class="mf-frame" data-demo src="${m.src}" title="Meeting Finder demo, playing on its own" tabindex="-1" loading="lazy"></iframe></div><img class="pframe" src="assets/beli/beli-phone-frame.webp" alt=""></div>`
+      : m.type==='phone'
+      ? `<span class="blob" aria-hidden="true"></span><div class="phone rl b1"><div class="pscreen"><img src="${m.src}" alt="" loading="lazy"></div><img class="pframe" src="assets/beli/beli-phone-frame.webp" alt=""></div><div class="phone rl b2"><div class="pscreen"><img src="${m.second}" alt="" loading="lazy"></div><img class="pframe" src="assets/beli/beli-phone-frame.webp" alt=""><img class="tabs" src="${m.tabs}" alt="" loading="lazy"></div>`
+      : m.type==='mfbrand'
+      ? `<span class="mfb-art" aria-hidden="true"><span class="mfb-logo"><img src="assets/meeting-finder/brand/icon.svg" alt=""><b>Meeting Finder</b></span><span class="mfb-tag"><i>Find</i><i>Propose</i><i>Book</i></span><span class="phone rl"><span class="pscreen"><iframe class="mf-frame" data-demo src="${m.src}" title="Meeting Finder demo, playing on its own" tabindex="-1" loading="lazy"></iframe></span><img class="pframe" src="assets/beli/beli-phone-frame.webp" alt=""></span><span class="mfb-dock"><span class="mfb-tray"><img src="assets/meeting-finder/brand/icon.svg" alt=""><i class="cal"><small>Sun</small><b>25</b></i><i class="msg"><svg viewBox="0 0 24 24"><path d="M12 4c5 0 9 3.1 9 7s-4 7-9 7c-1 0-2-.1-2.9-.4L5 19.5l1.2-3.4C4.2 14.8 3 13 3 11c0-3.9 4-7 9-7z" fill="#fff"/></svg></i><i class="mail"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2" fill="#fff"/><path d="M3.6 7l8.4 6.2L20.4 7" fill="none" stroke="#1C7CF5" stroke-width="1.3" stroke-linejoin="round"/></svg></i></span></span></span>`
+      : m.type==='meta'
+      ? `<span class="mk-art" aria-hidden="true"><span class="mk-ph"><span class="mk-scr"></span></span><span class="mk-rows"><span class="mk-row"><span class="mk-p">Set goal</span><span class="mk-p on">Upload media</span><img class="mk-ic" src="assets/meta-ads/ic-photo.svg" alt=""></span><span class="mk-row"><img class="mk-ic" src="assets/meta-ads/ic-pin.svg" alt=""><span class="mk-logo"><svg viewBox="0 0 120 80"><defs><linearGradient id="mcg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0064E1"/><stop offset=".55" stop-color="#0073EE"/><stop offset="1" stop-color="#0082FB"/></linearGradient></defs><path d="M60 40C50 24 42 14 30 14C17 14 10 30 10 44C10 58 17 66 27 66C39 66 48 54 60 40C72 26 81 14 93 14C105 14 110 30 110 44C110 58 103 66 93 66C81 66 70 54 60 40Z" fill="none" stroke="url(#mcg)" stroke-width="11" stroke-linejoin="round"/></svg><b>Meta</b></span><span class="mk-p">Audience</span></span><span class="mk-row"><span class="mk-p">Budget</span><img class="mk-ic" src="assets/meta-ads/ic-coin.svg" alt=""><span class="mk-p">Preview</span><span class="mk-p on">Publish</span></span></span></span>`
+      : m.type==='streets'
+      ? `<span class="wsa-art" aria-hidden="true"><span class="wsa-frame"><span class="wsa-sheet s3"><img src="assets/whose-streets/card-madrid.webp" alt="" loading="lazy"></span><span class="wsa-sheet s2"><img src="assets/whose-streets/card-berlin.webp" alt="" loading="lazy"></span><span class="wsa-sheet s1"><img src="assets/whose-streets/card-paris.webp" alt="" loading="lazy"></span><span class="wsa-poster"><img class="wsa-real" src="assets/whose-streets/poster.webp" alt="" loading="lazy"></span></span></span>`
+      : m.type==='soon'
+      ? `<span class="soon-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="soon-tag mono">${m.label} · In progress</span>`
+      : `<img src="${m.src}" alt="" loading="lazy">`;
+  $('#rows').innerHTML = projects.map((p,i)=>`
+    <${p.soon?'div':'a'} class="wcard ${p.size}${p.soon?' soon':''}"${p.soon?' aria-disabled="true"':` href="${p.url}"`} style="--pc:${p.color}">
+      <figure class="media m-${p.media.type}">${mediaHTML(p.media)}${p.pills?`<span class="pills"><b>${p.title}</b><span>${p.kind}</span><span>${p.sub.split(' · ')[0]}</span></span>`:''}</figure>
+      <span class="cap"><span class="ttl"><span class="t">${p.title}</span><span class="meta">${p.soon?'Coming soon':p.kind}</span></span><span class="desc">${p.desc}</span></span>
+    </${p.soon?'div':'a'}>`).join('');
+
+  /* a small pill follows the cursor over a project */
+  const pill = document.createElement('div'); pill.className = 'cur-pill'; pill.setAttribute('aria-hidden','true');
+  pill.innerHTML = '<span></span><i><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg></i>';
+  document.body.appendChild(pill);
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches){
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const tick = () => { x += (tx - x) * .22; y += (ty - y) * .22; pill.style.transform = `translate(${x}px,${y}px)`;
+      raf = (Math.abs(tx-x) + Math.abs(ty-y) > .3) ? requestAnimationFrame(tick) : 0; };
+    $$('#rows .wcard').forEach(c => {
+      c.addEventListener('pointerenter', e => {
+        const soon = c.classList.contains('soon');
+        pill.querySelector('span').textContent = soon ? 'Coming soon' : 'View project';
+        pill.classList.toggle('soon', soon);
+        x = tx = e.clientX; y = ty = e.clientY; pill.classList.add('on'); tick(); });
+      c.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(tick); });
+      c.addEventListener('pointerleave', () => pill.classList.toggle('on', false));
+    });
+  }
+
+  /* autoplay project videos only while on screen */
+  /* Meta card: on hover the meter marker slides and the copy updates live, like the app */
+  $$('#rows .m-meta').forEach(m => {
+    const card = m.closest('.wcard'), shot = m.querySelector('.mc-shot');
+    if (!shot) return;
+    const ttl = m.querySelector('.mc-txt b'), cnt = m.querySelector('.mc-txt span');
+    let p = 0, from = 0, to = 0, t0 = 0, raf = 0;
+    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const draw = () => {
+      shot.style.setProperty('--p', p);
+      cnt.textContent = `~${Math.round(8 + 22 * p)}K people`;
+      ttl.textContent = p > .74 ? 'Audience is getting too broad' : 'Good fit for a local business';
+    };
+    const run = target => {
+      if (reduce) { p = target; draw(); return; }
+      cancelAnimationFrame(raf); from = p; to = target; t0 = performance.now() + 150;
+      const dur = 1000 * Math.abs(to - from);
+      const step = now => {
+        const k = dur ? Math.min(Math.max((now - t0) / dur, 0), 1) : 1;
+        p = from + (to - from) * ease(k); draw();
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    card.addEventListener('mouseenter', () => run(1));
+    card.addEventListener('mouseleave', () => run(0));
+  });
+  const vids = $$('#rows video[data-auto]');
+  if (!reduce && 'IntersectionObserver' in window){
+    const io = new IntersectionObserver(es=>es.forEach(e=>{ e.isIntersecting ? e.target.play().catch(()=>{}) : e.target.pause(); }),{threshold:.25});
+    vids.forEach(v=>io.observe(v));
+  }
+
+  /* ---------- HEADLINE: lime highlight that resizes to each word ---------- */
+  const swaps = ['extra steps','unclear choices','workarounds','tiny frictions','things'];
+  const hl = $('#hl'), hw = $('#hlWord'), statement = $('.statement');
+  let wi = 0;
+  function measure(text){
+    const m = document.createElement('span'); m.className='hl'; m.style.cssText='position:absolute;visibility:hidden;width:auto';
+    const inner = document.createElement('span'); inner.className = 'w'; inner.textContent = text; m.appendChild(inner); hl.parentNode.appendChild(m); const w = m.getBoundingClientRect().width; m.remove(); return w;
+  }
+  function size(t){ hl.style.width = measure(t) + 'px'; }
+  function fit(){   // every line stays on one line, so the hero never changes size
+    statement.style.fontSize = '';
+    const css = parseFloat(getComputedStyle(statement).fontSize), avail = statement.clientWidth - 10;
+    const probe = t => { const m=document.createElement('span'); m.textContent=t; m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap'; statement.appendChild(m); const v=m.getBoundingClientRect().width; m.remove(); return v; };
+    // + 70px leaves room for the "ella" cursor beside the highlight
+    const need = Math.max(probe('people stop noticing✳'), ...swaps.map(t=>measure(t) + 10));
+    if (need > avail) statement.style.fontSize = (css * avail / need) + 'px';
+    size(hw.textContent);
+  }
+  function next(){
+    wi = (wi+1) % swaps.length; hl.classList.add('swap');
+    setTimeout(()=>{ hw.textContent = swaps[wi]; size(swaps[wi]); hl.classList.toggle('swap', false); }, 480);
+  }
+  document.fonts.ready.then(()=>{ fit(); if(!reduce) setInterval(next, 4600); });
+  addEventListener('resize', fit);
+
+  /* ---------- ASK ELLA: type a question or tap a suggestion. Answers are ones I wrote.
+     To add an answer: add a topic to T with words that should match it and the reply. ---------- */
+  (() => {
+    const agent = $('#agent'), log = $('#agLog'), chipsEl = $('#agChips'), say = $('#agSay');
+    const form = $('#agForm'), input = $('#agInput');
+    const toggles = [$('#agElla'), $('#agToggle')], side = $('#side');
+    
+
+    // pixel Ella (same sprite as the walker on the About page)
+    const FR = {"stand": ".....KKKKKK.....|...KKKKKKKKKK...|..KKKKKKKKKKKK..|..KKKKKKKKKKKK..|.KKKWWWKWWWWKKK.|.KKKWWWWWWWWKKK.|.KKKWKWWWWKWKKK.|.KKKWKWWWWKWKKK.|.KKKRWWWWWWRKKK.|.KKKWWKWWKWWKKK.|.KKKWWWKKWWWKKK.|.KKKKWWWWWWKKKK.|.KKKKKLLLLKKKKK.|.KKKKLLLLLLKKKK.|.KKKKLLLLLLKKKK.|..KKWLLLLLLWKK..|..KK.LLLLLL.KK..|.....LLLLLL.....|......W..W......|......K..K......", "blink": ".....KKKKKK.....|...KKKKKKKKKK...|..KKKKKKKKKKKK..|..KKKKKKKKKKKK..|.KKKWWWKWWWWKKK.|.KKKWWWWWWWWKKK.|.KKKWWWWWWWWKKK.|.KKKWKKWWKKWKKK.|.KKKRWWWWWWRKKK.|.KKKWWKWWKWWKKK.|.KKKWWWKKWWWKKK.|.KKKKWWWWWWKKKK.|.KKKKKLLLLKKKKK.|.KKKKLLLLLLKKKK.|.KKKKLLLLLLKKKK.|..KKWLLLLLLWKK..|..KK.LLLLLL.KK..|.....LLLLLL.....|......W..W......|......K..K......", "wave1": ".....KKKKKK.....|...KKKKKKKKKK...|..KKKKKKKKKKKK..|..KKKKKKKKKKKK..|.KKKWWWKWWWWKKK.|.KKKWWWWWWWWKKKW|.KKKWKWWWWKWKKKW|.KKKWKWWWWKWKKL.|.KKKRWWWWWWRKKL.|.KKKWWKWWKWWKKL.|.KKKWWWKKWWWKKL.|.KKKKWWWWWWKKKL.|.KKKKKLLLLKKKLL.|.KKKKLLLLLLKKLK.|.KKKKLLLLLLKKKK.|..KKWLLLLLLLKK..|..KK.LLLLLL.KK..|.....LLLLLL.....|......W..W......|......K..K......", "wave2": ".....KKKKKK.....|...KKKKKKKKKK...|..KKKKKKKKKKKK..|..KKKKKKKKKKKK..|.KKKWWWKWWWWKKK.|.KKKWWWWWWWWKKK.|.KKKWKWWWWKWKKK.|.KKKWKWWWWKWKKKW|.KKKRWWWWWWRKKKW|.KKKWWKWWKWWKKL.|.KKKWWWKKWWWKKL.|.KKKKWWWWWWKKKL.|.KKKKKLLLLKKKLL.|.KKKKLLLLLLKKLK.|.KKKKLLLLLLKKKK.|..KKWLLLLLLLKK..|..KK.LLLLLL.KK..|.....LLLLLL.....|......W..W......|......K..K......"};
+    const COL = {K:'#111111',W:'#FFE0CF',L:'#4FC79A',R:'#FF9F9F'};
+    let svg = '<svg viewBox="0 0 16 20" shape-rendering="crispEdges">';
+    for (const [name, str] of Object.entries(FR)){
+      svg += `<g data-f="${name}">`;
+      str.split('|').forEach((row,y)=>{ let x=0; while (x<row.length){ const c=row[x]; let n=1; while(row[x+n]===c) n++; if (COL[c]) svg += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${COL[c]}"/>`; x+=n; } });
+      svg += '</g>';
+    }
+    $('#agSpr').innerHTML = svg + '</svg>';
+    const G = {}; $$('#agSpr g').forEach(g=>G[g.dataset.f]=g);
+    let cur; const show = f => { if (cur) G[cur].classList.remove('on'); G[f].classList.add('on'); cur = f; };
+    show('stand');
+    let waving = 0;
+    function wave(ms){
+      if (reduce) return; const end = performance.now() + ms, id = ++waving;
+      (function tick(t){ if (id !== waving) return; if (t > end){ show('stand'); return; } show(Math.floor(t/220)%2 ? 'wave2' : 'wave1'); requestAnimationFrame(tick); })(performance.now());
+    }
+    if (!reduce) (function blink(){ setTimeout(()=>{ if (cur==='stand'){ show('blink'); setTimeout(()=>{ if (cur==='blink') show('stand'); }, 150); } blink(); }, 2200 + Math.random()*2600); })();
+    setTimeout(()=>wave(1400), 1400);
+    $('#agElla').addEventListener('mouseenter', ()=>wave(1000));
+
+    // topics: words that point to it (w), the answer (a), an optional link, and follow-up suggestions (next)
+    const T = {
+      hi:      {w:['hi','hello','hey','yo','sup'], a:'Hi! Ask me anything about my work. A good place to start is which project to look at first, or how I approach a problem.', next:['start','process','avail']},
+      start:   {q:'Which project should I see first?', w:['first','start with','best project','favorite project','favourite project','recommend','strongest','proud','which project'], a:'Meeting Finder. It shows my whole process, from interviews with students to a working prototype you can try right in the browser.', link:['Open Meeting Finder','work/meeting-finder.html'], next:['process','reflect','tools']},
+      projects:{q:'What have you worked on?', w:['projects','portfolio','case stud','your work','worked on','what have you made','examples'], a:'Three projects so far. Meeting Finder books a time that fits a whole group. Reflect Mode adds reflection to AI advice chats. Beli is a food app redesign. Two more, a data visualization and a Meta ads project, are coming soon.', link:['See all projects','#work'], next:['start','meeting','reflect']},
+      meeting: {q:'Tell me about Meeting Finder', w:['meeting finder','meeting','schedul','calendar','group time','booking'], a:'Meeting Finder reads a group’s calendars, finds a time that works for everyone and books it, so nobody has to chase replies. I interviewed students, mapped the tools they juggle, and built a working prototype.', link:['Open Meeting Finder','work/meeting-finder.html'], next:['process','reflect','tools']},
+      reflect: {q:'Tell me about Reflect Mode', w:['reflect','chrome','extension','ai advice','chatgpt','ai chat'], a:'Reflect Mode is a Chrome extension for AI advice chats. While you type, it gently points out assumptions and one-sided framing, so you notice your own thinking before you hit send.', link:['Open Reflect Mode','work/reflect-mode.html'], next:['process','beli','avail']},
+      beli:    {q:'Tell me about Beli', w:['beli','food','restaurant','ranking','rating','recap'], a:'Beli is a redesign of a food app. I connected rating, ranking and a monthly recap so your restaurant history becomes a food memory you want to revisit.', link:['Open Beli','work/beli.html'], next:['meeting','process','tools']},
+      soon:    {w:['data viz','dataviz','visualization','street','names','meta','ads','ad ','campaign','coming soon','new project'], a:'Two projects are on the way: a data visualization about whose names line our streets, and a group project on Meta ads for small businesses. They’ll be added here soon.', next:['start','projects','avail']},
+      process: {q:'How do you approach a project?', w:['process','approach','method','workflow','how do you work','how do you design','research','start a project','steps'], a:'I start by looking for the small moment where people get stuck or work around something. Then I talk to them, sketch a few directions, prototype the strongest one and test it with real people.', next:['start','tools','why']},
+      design:  {q:'What kind of design do you do?', w:['what do you do','what kind','skills','specialize','focus','ux','ui','visual','brand','typography','motion','graphic'], a:'Mostly product and UX design, from research to a prototype people can click through. I also do brand and visual design: identity systems, typography, motion and illustration.', next:['process','tools','start']},
+      tools:   {q:'What tools do you use?', w:['tool','figma','software','code','coding','html','css','javascript','js','illustrator','indesign','photoshop','procreate','canva','stack','build','develop','program'], a:'Figma and Figma Make for product design, Illustrator, InDesign and Photoshop for visuals, Procreate for sketching, and HTML, CSS and JS when a prototype needs to really work.', next:['process','start','avail']},
+      xp:      {q:'Where have you worked?', w:['experience','worked at','work at','interned',' intern ','where did you','before','past','previous job','nexon','db inc','mathzoos','campus life','desales','previous','background','companies','job'], a:'Most recently I was a design intern at DB Inc. (2026). Before that I did UI/UX at Nexon Korea and MathZoos, and graphic design for WashU Campus Life and DeSales Community Development.', link:['See my experience','about.html'], next:['lead','avail','resume']},
+      lead:    {w:['lead','leadership','club','aiga','washux','organization','president'], a:'I’m Vice President of AIGA at WashU, a project lead at WashUX, and president of the Korean International Student Society.', link:['More on my About page','about.html'], next:['xp','fun','avail']},
+      school:  {w:['school','study','studying','major','minor','university','college','washu','degree','graduat','year','student'], a:'I’m studying for a BFA in Communication Design with a minor in Human-Computer Interaction at Washington University in St. Louis. I graduate in December 2027.', next:['xp','avail','design']},
+      avail:   {q:'Are you open to internships?', w:['internship','open to','available','availability','hire','hiring','opportunit','looking for','role','position','summer'], a:'Yes. I’m looking for UX and product design internships and collaborations. Email is the fastest way to reach me.', link:['ella.j@wustl.edu','mailto:ella.j@wustl.edu'], next:['resume','start','why']},
+      contact: {w:['contact','email','reach','linkedin','talk','connect','message'], a:'Email me at ella.j@wustl.edu, or find me on LinkedIn. I usually reply within a day or two.', link:['Email me','mailto:ella.j@wustl.edu'], next:['resume','avail','start']},
+      resume:  {q:'Can I see your resume?', w:['resume','résumé','cv'], a:'Of course. It covers my internships, campus design work and leadership roles.', link:['Open my resume','assets/Ella_Jang_Resume.pdf'], next:['xp','avail','start']},
+      why:     {q:'What makes you different?', w:['why should','why hire','why you','strength','different','unique','stand out','good at'], a:'I notice the small frictions most people have learned to live with, and I don’t stop at mockups. I build working prototypes so ideas can be tested with real people early.', next:['start','process','avail']},
+      fun:     {q:'What do you do outside design?', w:['fun','hobb','free time','outside','personal','interest','weekend'], a:'Photography, pungmul (Korean drumming), badminton, fencing, ballet and weight training. And noticing tiny frictions everywhere I go.', next:['start','school','avail']},
+    };
+    const START = ['start','process','avail'];
+    function match(text){
+      const t = ' ' + text.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9.é ]+/g,' ') + ' ';
+      let best = null, score = 0;
+      for (const [k, v] of Object.entries(T)){
+        const sc = v.w.reduce((a,w)=>a + (t.includes(w.length < 4 ? ' '+w+' ' : w) ? w.length : 0), 0);
+        if (sc > score){ score = sc; best = k; }
+      }
+      return best;
+    }
+
+    const wait = ms => new Promise(r=>setTimeout(r, reduce ? 0 : ms));
+    const scroll = () => { log.scrollTop = log.scrollHeight; };
+    function bubble(cls, text){ const b = document.createElement('div'); b.className = 'ag-msg ' + cls; b.textContent = text; log.appendChild(b); scroll(); return b; }
+    function suggest(keys){ chipsEl.innerHTML = keys.filter(k=>T[k].q).slice(0,2).map(k=>`<button type="button" data-k="${k}">${T[k].q}</button>`).join(''); }
+    let busy = false;
+    async function reply(k, userText){
+      if (busy) return; busy = true; chipsEl.classList.add('busy');
+      bubble('me', userText);
+      const t = bubble('bot typing', ''); t.innerHTML = '<i></i><i></i><i></i>';
+      wave(900); await wait(550);
+      t.classList.remove('typing'); t.textContent = '';
+      const text = k ? T[k].a : 'I don’t have an answer written for that yet. I can tell you about my projects, how I work, the tools I use, my experience, or whether I’m open to internships. For anything else, email me at ella.j@wustl.edu.';
+      if (reduce) t.textContent = text;
+      else { const t0 = performance.now(), dur = Math.min(1500, text.length * 8);
+        await new Promise(done=>{ (function frame(now){ const n = Math.min(text.length, Math.ceil((now - t0) / dur * text.length)); t.textContent = text.slice(0, n); scroll(); n < text.length ? requestAnimationFrame(frame) : done(); })(performance.now()); }); }
+      const link = k && T[k].link;
+      if (link){ const a = document.createElement('a'); a.className = 'ag-link'; a.href = link[1]; a.textContent = link[0] + ' →'; if (/\.pdf$/.test(link[1])){ a.target = '_blank'; a.rel = 'noopener'; } if (link[1][0] === '#') a.addEventListener('click', ()=>setOpen(false)); t.appendChild(document.createElement('br')); t.appendChild(a); }
+      scroll(); suggest(k ? T[k].next : ['projects','process','avail']);
+      chipsEl.classList.remove('busy'); busy = false; input.focus({preventScroll:true});
+    }
+    chipsEl.addEventListener('click', e=>{ const b = e.target.closest('button'); if (b) reply(b.dataset.k, T[b.dataset.k].q); });
+    form.addEventListener('submit', e=>{ e.preventDefault(); const v = input.value.trim(); if (!v || busy) return; input.value = ''; form.classList.remove('has'); reply(match(v), v); });
+    input.addEventListener('input', ()=>form.classList.toggle('has', !!input.value.trim()));
+
+    let started = false;
+    function setOpen(open){
+      agent.classList.toggle('open', open); side.classList.toggle('chat', open);
+      toggles.forEach(t=>t.setAttribute('aria-expanded', open));
+      say.textContent = open ? 'Ask me anything!' : 'Click me to ask about my work';
+      wave(1200);
+      if (open && !reduce) setTimeout(()=>input.focus({preventScroll:true}), 450);
+      // in the side column, follow the chat down as it opens, and back up as it closes
+      const col = document.querySelector('.col-intro > .sheet');
+      if (col && col.scrollHeight > col.clientHeight - 1){
+        const t0 = performance.now();
+        const follow = () => { col.scrollTop = open ? col.scrollHeight : 0; if (performance.now() - t0 < 650) requestAnimationFrame(follow); };
+        requestAnimationFrame(follow);
+      }
+    }
+    bubble('bot', 'Hi, I’m Ella! Ask me about my projects, process, tools or availability, or tap a question below.'); suggest(START);
+    toggles.forEach(t=>t.addEventListener('click', ()=>setOpen(!agent.classList.contains('open'))));
+    document.addEventListener('pointerdown', e=>{ if (agent.classList.contains('open') && !agent.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e=>{ if (e.key === 'Escape' && agent.classList.contains('open')) setOpen(false); });
+  })();
+
+  /* ---------- COPY EMAIL ---------- */
+  $('#copyEmail').addEventListener('click', async ()=>{
+    try{ await navigator.clipboard.writeText('ella.j@wustl.edu'); }catch(e){ location.href='mailto:ella.j@wustl.edu'; return; }
+    const t = $('#toast'); t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove('show'), 2000);
+  });
+
+  /* ---------- REFLECT CARD: a camera move. Starts on the whole window, then the whole window
+     scales up past the card edges so the plug-in popup fills the card ---------- */
+  (() => {
+    const v = document.querySelector('video[data-zoom]');
+    if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const win = v.closest('.win'), card = win.parentElement;
+    // [time (s), scale of the whole window, focus x, focus y] : focus is a fraction of the video frame
+    // one move: stay wide, zoom into the panel once it opens, hold still, then pull back out
+    const K = [[0,1,.5,.5],[3.3,1,.5,.5],[5.4,1.9,.55,.47],[12.7,1.9,.55,.47],[14.35,1,.5,.5]];
+    const ease = x => x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
+    win.style.transformOrigin = '0 0';
+    win.style.transition = 'none';
+    win.style.willChange = 'transform';
+    const frame = () => {
+      const t = v.currentTime;
+      // faster overall, fastest while the certainty slider is being dragged (about 6s to 12s of the video)
+      const rate = t > 6 && t < 12 ? 2.3 : 1.4;
+      if (v.playbackRate !== rate) v.playbackRate = rate;
+      let i = K.findIndex(k => k[0] > t); if (i < 1) i = i === 0 ? 1 : K.length - 1;
+      const a = K[i-1], b = K[i], f = b[0] > a[0] ? ease(Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0])))) : 1;
+      // one camera: zoom (interpolated in log space so it feels even) and the point it looks at
+      // move together on the same curve, so there is no second motion and no snap
+      const sc = Math.exp(Math.log(a[1]) + (Math.log(b[1]) - Math.log(a[1])) * f);
+      const fx = a[2] + (b[2]-a[2])*f, fy = a[3] + (b[3]-a[3])*f;
+      const ox = win.offsetLeft, oy = win.offsetTop;
+      const inWin = v.offsetParent === win, vx = v.offsetLeft - (inWin ? 0 : ox), vy = v.offsetTop - (inWin ? 0 : oy);
+      // camera target in card px: at scale 1 it is the card centre, at full zoom the focus point
+      const cx = card.clientWidth / 2, cy = card.clientHeight / 2;
+      const zoomT = (sc - 1) / (Math.max(a[1], b[1]) - 1 || 1);
+      const camX = cx + ((ox + vx + fx * v.offsetWidth) - cx) * Math.min(1, zoomT);
+      const camY = cy + ((oy + vy + fy * v.offsetHeight) - cy) * Math.min(1, zoomT);
+      // screen = centre + scale * (point - camera)  ->  translate for a window with origin 0 0
+      const tx = cx + sc * (ox - camX) - ox, ty = cy + sc * (oy - camY) - oy;
+      win.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`;
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  })();
+
+  requestAnimationFrame(()=>document.body.classList.add('ready'));
+})();
+</script>
+<script src="work/meeting-finder.js"></script>
+</body>
+</html>

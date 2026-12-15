@@ -1,0 +1,40 @@
+/* Pixel accents that match the walking pixel character (walker.js).
+   Kept small: work CTA arrow, headline sparkle, CTA heart. */
+:root{--px-shadow:#4A33C9}
+:root[data-theme="dark"]{--px-shadow:#3A2A99}
+
+/* "See my work" call to action (static, no looping motion) */
+/* "See my work" sits under the headline */
+.wcta{display:inline-flex;margin-top:clamp(18px,2vw,30px)}
+.wcta .wc-btn{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border-radius:99px;background:var(--ink);color:var(--sheet);font-size:var(--fs-body);font-weight:500;white-space:nowrap;transition:background .3s}
+.wcta .wc-dot{width:32px;height:32px;border-radius:50%;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;overflow:hidden}
+.wcta .pxar{width:11px;height:13px;display:block;transition:transform .25s steps(2)}
+.wcta:hover .pxar{transform:translateY(3px)}
+.wcta:hover .wc-btn{background:var(--sel)}
+/* headline sparkle (replaces the ✳) */
+.ast .pxspark{display:inline-block;width:.42em;height:.42em;vertical-align:.35em;margin-left:.08em;color:currentColor}
+.pxspark .a{animation:pxtw 2.6s steps(1) infinite}
+.pxspark .b{animation:pxtw 2.6s steps(1) infinite reverse;opacity:0}
+@keyframes pxtw{0%,78%{opacity:1}79%,100%{opacity:0}}
+.pxspark .b{animation-name:pxtwb}
+@keyframes pxtwb{0%,78%{opacity:0}79%,100%{opacity:1}}
+
+/* CTA heart next to “together.” */
+.cta h2 .pxheart{display:inline-block;width:.44em;height:.38em;margin-left:.2em;vertical-align:.45em;animation:pxbob2 1.4s steps(1) infinite}
+@keyframes pxbob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+@media (prefers-reduced-motion: reduce){
+  .pxspark .a,.pxspark .b,.cta h2 .pxheart{animation:none}
+}
+.friction .top i{border-radius:0;width:6px;height:6px}
+.hello .ast{display:inline-block;font-size:.5em;vertical-align:super;margin-left:.04em}
+
+/* headline selection box in pixel style (handles, cursor, name tag) */
+h1 .hl i{border-radius:0;width:3px}
+h1 .hl i::after{border-radius:0;clip-path:polygon(25% 0,75% 0,75% 25%,100% 25%,100% 75%,75% 75%,75% 100%,25% 100%,25% 75%,0 75%,0 25%,25% 25%)}
+h1 .collab{animation-timing-function:steps(2,jump-none)}
+h1 .collab svg.pxcur{width:13px;height:21px;transform:none;fill:none;flex:none;overflow:visible}
+h1 .collab b{border-radius:0;clip-path:polygon(3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px),0 3px,3px 3px);margin-top:16px;margin-left:1px}
+
+@media (max-width: 700px){ h1 .collab b{margin-top:11px} }
+@media (max-width: 700px){ .wcta{margin-bottom:22px} }

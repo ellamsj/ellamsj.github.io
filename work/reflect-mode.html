@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflect Mode · Minseo Ella Jang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.dataset.theme='light'</script>
+<link rel="stylesheet" href="../type.css">
+<link rel="stylesheet" href="case.css">
+<style>
+  /* Reflect-only bits */
+  .vid .fig{aspect-ratio:16/10}
+  .vid .fig video{width:100%;height:100%;object-fit:cover}
+  .flow-label{font-size:14px;color:var(--ink-3);margin:18px 0 10px}
+  .branch .tile{gap:6px}
+</style>
+</head>
+<body class="p-reflect">
+<div class="page" id="top">
+
+  <!-- ================= HEADER ================= -->
+  <section class="sheet">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="../index.html">Minseo Ella&nbsp;Jang</a>
+      <div class="nav-mid">
+        <a class="pill on" href="../index.html#work">Work</a>
+        <a class="pill" href="../about.html">About</a>
+        <a class="pill" href="../assets/Ella_Jang_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+      <div class="nav-right">
+        <a class="pill dark mob" href="../about.html">Say hello <span class="dot"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg></span></a>
+      </div>
+    </nav>
+
+    <header class="head">
+      <a class="back" href="../index.html#work">← Selected&nbsp;work</a>
+      <span class="kind">AI interaction · UX&nbsp;research</span>
+      <h1>Reflect Mode</h1>
+      <p class="sum">Designed and built a Chrome extension that adds reflection at three moments in AI advice conversations, before reassurance turns one interpretation into repeated&nbsp;confirmation.</p>
+      <dl class="meta">
+        <div><dt class="mono">Date</dt><dd>Aug to Sep&nbsp;2026</dd></div>
+        <div><dt class="mono">Type</dt><dd>Personal project</dd></div>
+        <div><dt class="mono">Contribution</dt><dd><b class="pct">100%</b> UX research, interaction design&nbsp;&amp;&nbsp;prototyping</dd></div>
+        <div><dt class="mono">Medium</dt><dd>Chrome extension for ChatGPT, Claude and&nbsp;Gemini</dd></div>
+      </dl>
+    </header>
+  </section>
+
+  <!-- ================= BODY ================= -->
+  <section class="sheet">
+
+    <div class="sec">
+      <div class="lab mono"><span>Problem</span></div>
+      <div class="body">
+        <h2>When reassurance&nbsp;becomes&nbsp;reinforcement</h2>
+        <p class="lede">People increasingly use AI to talk through personal and emotional situations. Because AI only hears the perspective it’s given,<br class="dk"> it can unintentionally reinforce assumptions and turn reassurance into repeated&nbsp;confirmation.</p>
+        <div class="blk">
+          <p class="sub">The feedback&nbsp;loop</p>
+          <div class="steps rv">
+            <div class="step"><span class="mono k">Start</span><b>Starts with an&nbsp;interpretation</b><p>“Are they mad at&nbsp;me?”</p></div>
+            <div class="step"><span class="mono k">AI response</span><b>AI answers within that&nbsp;framing</b><p>Supportive, often&nbsp;agreeable</p></div>
+            <div class="step"><span class="mono k">Effect</span><b>The interpretation feels more&nbsp;credible</b><p>The person feels more&nbsp;certain</p></div>
+            <div class="step on"><span class="mono k">Repeat</span><b>Comes back for more&nbsp;reassurance</b><p>More dependence on&nbsp;AI</p></div>
+          </div>
+          <p class="loop-note rv" style="--d:.2s"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M3 2.5v3.2h3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>And the loop&nbsp;repeats</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="lab mono"><span>Research</span></div>
+      <div class="body">
+        <h2>Why one interpretation gets&nbsp;stronger</h2>
+        <p class="lede">Published studies explained the loop, a survey showed it in real AI use, and existing tools left a&nbsp;gap.</p>
+        <p class="sub blk">What studies&nbsp;show</p>
+        <div class="grid g2 rfs">
+          <div class="tile rf rv"><span class="mono k">AI use</span><h3>AI takes the user’s&nbsp;side</h3><p class="rf-s"><b>49%</b><span>more affirmation from AI than from people, across 11&nbsp;models.</span></p><cite>Cheng et al., 2026, <i>Science</i></cite></div>
+          <div class="tile rf rv" style="--d:.06s"><span class="mono k">AI use</span><h3>Repeated AI use amplifies small&nbsp;biases</h3><p class="rf-s"><b>1,401</b><span>people grew more biased after talking with a biased AI, but not with&nbsp;humans.</span></p><cite>Glickman &amp; Sharot, 2025, <i>Nature Human Behaviour</i></cite></div>
+          <div class="tile rf rv" style="--d:.12s"><span class="mono k">Psychology</span><h3>Agreement feels more&nbsp;convincing</h3><p class="rf-s"><b>91</b><span>studies with about 8,000 people show we prefer information that agrees with&nbsp;us.</span></p><cite>Hart et al., 2009, <i>Psychological Bulletin</i></cite></div>
+          <div class="tile rf rv" style="--d:.18s"><span class="mono k">Psychology</span><h3>Emotion and reassurance keep a belief&nbsp;going</h3><p class="rf-s"><b>Brief</b><span>relief from reassurance fades, so people come back and ask&nbsp;again.</span></p><cite>Mancini &amp; Gangemi, 2021 · Halldorsson &amp; Salkovskis,&nbsp;2017</cite></div>
+        </div>
+        <p class="sub blk">What people told&nbsp;me</p>
+        <p class="cap rs-cap">Survey · 10 students and young adults who use AI for personal&nbsp;advice</p>
+        <div class="grid g2 svres">
+          <div class="tile stat rv"><b>89%</b><h3>Arrive with a&nbsp;framing</h3><p>Already know what happened, or what they hope to hear, before&nbsp;asking.</p></div>
+          <div class="tile stat rv" style="--d:.08s"><b>80%</b><h3>Feel surer when AI&nbsp;agrees</h3><p>Would trust their view more if the AI&nbsp;agreed.</p></div>
+        </div>
+        <div class="wants blk">
+          <p class="sub">What they wanted&nbsp;most</p>
+          <ol>
+            <li class="top rv" style="--d:0s"><span class="wt">Separate what happened from what I think it&nbsp;means</span><b>80%</b><i style="--w:80%"></i></li>
+            <li class="rv" style="--d:0.05s"><span class="wt">Highlight words that may already assume&nbsp;something</span><b>60%</b><i style="--w:60%"></i></li>
+            <li class="rv" style="--d:0.1s"><span class="wt">Suggest a more open-ended&nbsp;phrasing</span><b>40%</b><i style="--w:40%"></i></li>
+            <li class="rv" style="--d:0.15s"><span class="wt">Notice repeated&nbsp;interpretations</span><b>30%</b><i style="--w:30%"></i></li>
+            <li class="rv" style="--d:0.2s"><span class="wt">Suggest another&nbsp;possible&nbsp;explanation</span><b>30%</b><i style="--w:30%"></i></li>
+          </ol>
+        </div>
+        <div class="blk">
+          <p class="sub">Where Reflect Mode&nbsp;fits</p>
+          <div class="fitmap">
+            <ul class="fitlist rv">
+              <li><b><img class="lg" src="../assets/reflect/logos/replika.jpg" alt="" aria-hidden="true">Replika<span class="ty">AI companion</span></b><span>Offers comfort and validation, which can reinforce one-sided&nbsp;perspectives.</span></li>
+              <li><b><img class="lg" src="../assets/reflect/logos/rosebud.png" alt="" aria-hidden="true">Rosebud<span class="ty">AI journal</span></b><span>Helps users recognize patterns, but only within a separate journaling&nbsp;app.</span></li>
+              <li><b><img class="lg" src="../assets/reflect/logos/chatgpt.png" alt="" aria-hidden="true">ChatGPT<span class="ty">Built-in safety</span></b><span>Makes AI responses less overly agreeable, but doesn’t help users notice how they frame their own&nbsp;questions.</span></li>
+              <li><b><img class="lg" src="../assets/reflect/logos/yar.jpg" alt="" aria-hidden="true">Yar<span class="ty">Chrome plug-in</span></b><span>Evaluates the AI’s response, rather than helping users reflect on what they&nbsp;asked.</span></li>
+              <li class="me"><b><i class="lg-me" aria-hidden="true"></i>Reflect Mode</b><span>Helps users notice how they are framing a situation, directly within the&nbsp;conversation.</span></li>
+            </ul>
+            <div class="map rv" style="--d:.08s">
+              <span class="ax x"></span><span class="ax y"></span>
+              <span class="al t">Inside your AI&nbsp;chat</span><span class="al b">Separate app</span><span class="al l">General purpose</span><span class="al r">Emotional conversations</span>
+              <span class="pt lgp" style="left:21%;top:30%"><img class="lg" src="../assets/reflect/logos/yar.jpg" alt="" aria-hidden="true"><em>Yar</em></span>
+              <span class="pt lgp" style="left:41%;top:15%"><img class="lg" src="../assets/reflect/logos/chatgpt.png" alt="" aria-hidden="true"><em>ChatGPT</em></span>
+              <span class="pt lgp" style="left:64%;top:83%"><img class="lg" src="../assets/reflect/logos/rosebud.png" alt="" aria-hidden="true"><em>Rosebud</em></span>
+              <span class="pt lgp" style="left:86%;top:66%"><img class="lg" src="../assets/reflect/logos/replika.jpg" alt="" aria-hidden="true"><em>Replika</em></span>
+              <span class="pt me" style="left:75%;top:26%"><i></i>Reflect Mode</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="lab mono"><span>Solution logic</span></div>
+      <div class="body">
+        <h2>From research to Reflect&nbsp;Mode</h2>
+        <p class="lede">I turned the research into four signals that suggest when a moment of reflection may&nbsp;help.</p>
+        <div class="grid g4 blk">
+          <div class="tile rv"><span class="mono k">Signal 01</span><h3>Assumed perspective</h3><p>Does the message treat someone else’s thoughts or intentions as&nbsp;known?</p></div>
+          <div class="tile rv" style="--d:.06s"><span class="mono k">Signal 02</span><h3>Level of&nbsp;certainty</h3><p>How strongly is an interpretation presented as&nbsp;fact?</p></div>
+          <div class="tile rv" style="--d:.12s"><span class="mono k">Signal 03</span><h3>Emotional framing</h3><p>How much is it shaped by an emotional&nbsp;reaction?</p></div>
+          <div class="tile rv" style="--d:.18s"><span class="mono k">Signal 04</span><h3>Conversation pattern</h3><p>Does the same interpretation keep returning for&nbsp;reassurance?</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="lab mono"><span>Prototype</span></div>
+      <div class="body">
+        <h2>A working Chrome&nbsp;extension</h2>
+        <div class="pstage blk rv">
+          <div class="ps-anno">
+            <figure class="ps-fig"><img src="../assets/reflect/reflect-01.webp" alt="Reflect Mode extension panel, switched on and connected to the chat" loading="lazy"></figure>
+            <ul class="ps-notes">
+              <li class="a1"><b>Works inside ChatGPT, Claude, and&nbsp;Gemini</b><p>Reflect Mode runs directly alongside the chat, so users can keep their normal conversation flow without switching to another&nbsp;app.</p></li>
+              <li class="a3"><b>Keeps conversations&nbsp;private</b><p>All checks happen locally in the browser. Messages are not sent elsewhere and are cleared when the tab&nbsp;closes.</p></li>
+              <li class="a2"><b>Explains every&nbsp;nudge</b><p>Instead of relying on a hidden judgment, Reflect Mode points to the specific wording that triggered the nudge and explains what it&nbsp;noticed.</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="lab mono"><span>User flow</span></div>
+      <div class="body">
+        <h2>How a conversation moves through Reflect&nbsp;Mode</h2>
+        <p class="lede">The message always stays intact. A nudge appears only when signals show up, and the next move stays with the&nbsp;user.</p>
+        <div class="blk rv flow">
+          <p class="flow-label">While typing</p>
+          <div class="steps">
+            <div class="step"><b>Turn on Reflect&nbsp;Mode</b></div>
+            <div class="step"><b>Type a&nbsp;message</b></div>
+            <div class="step on"><b>Signals detected?</b></div>
+          </div>
+          <div class="branch">
+            <div class="tile"><span class="chip">No</span><b style="font-weight:500">Send normally</b></div>
+            <div class="tile"><span class="chip to">Yes</span><b style="font-weight:500">A small nudge&nbsp;appears</b><p>Tap to see what was flagged and why.<br class="dk"> Use a suggestion, rewrite it yourself,<br class="dk"> or continue without&nbsp;changes.</p></div>
+          </div>
+          <p class="flow-label" style="margin-top:28px">After sending</p>
+          <div class="steps">
+            <div class="step"><b>One-sided conflict?</b></div>
+            <div class="step on"><b>Perspective Check</b></div>
+            <div class="step"><b>AI responds</b></div>
+            <div class="step"><b>Same interpretation&nbsp;repeats?</b></div>
+            <div class="step on"><b>Pattern Check</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="lab mono"><span>Iteration</span></div>
+      <div class="body">
+        <h2>Early prototype&nbsp;testing</h2>
+        <p class="lede">An early round showed where Reflect Mode felt too literal, corrective, or disruptive. Each fix became a design&nbsp;principle.</p>
+        <div class="iters blk">
+          <div class="itc rv"><h3>Detect patterns, not words</h3><dl><dt>Before</dt><dd>Detection relied too much on keywords</dd><dt>After</dt><dd>Looks for patterns across signals, not isolated “bad words”</dd></dl></div>
+          <div class="itc rv" style="--d:0.06s"><h3>Suggest, don’t correct</h3><dl><dt>Before</dt><dd>Reflection cards felt corrective</dd><dt>After</dt><dd>Shifted from instant rewriting to interactive self&#8209;reflection</dd></dl></div>
+          <div class="itc rv" style="--d:0.12s"><h3>One intervention at a time</h3><dl><dt>Before</dt><dd>Multiple checks could overlap</dd><dt>After</dt><dd>Added a priority order so only one shows at a time</dd></dl></div>
+          <div class="itc rv" style="--d:0.18s"><h3>Noticeable, not disruptive</h3><dl><dt>Before</dt><dd>Large pop-ups felt disruptive</dd><dt>After</dt><dd>A small nudge first, deeper reflection only when opened</dd></dl></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="lab mono"><span>Final interaction</span></div>
+      <div class="body">
+        <h2>Three check-ins, each for a different&nbsp;moment</h2>
+        <p class="lede">Reflect Mode steps in at three moments, not on every&nbsp;message.</p>
+        <ol class="moments3 blk">
+          <li class="rv"><button class="mv" type="button" aria-label="Enlarge Assumption Check demo"><video data-auto muted loop playsinline preload="metadata" src="../assets/reflect/reflect-02.mp4"></video><span class="mv-x" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><span class="mono k">01 · While&nbsp;typing</span><h3>Assumption Check</h3><p>Separates what happened from what it might&nbsp;mean.</p></li>
+          <li class="rv" style="--d:0.08s"><button class="mv" type="button" aria-label="Enlarge Perspective Check demo"><video data-auto muted loop playsinline preload="metadata" src="../assets/reflect/reflect-03.mp4"></video><span class="mv-x" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><span class="mono k">02 · After&nbsp;sending</span><h3>Perspective Check</h3><p>Reminds the user that AI only heard their&nbsp;side.</p></li>
+          <li class="rv" style="--d:0.16s"><button class="mv" type="button" aria-label="Enlarge Pattern Check demo"><video data-auto muted loop playsinline preload="metadata" src="../assets/reflect/reflect-04.mp4"></video><span class="mv-x" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><span class="mono k">03 · After&nbsp;repetition</span><h3>Pattern Check</h3><p>Appears when the same worry keeps coming&nbsp;back.</p></li>
+        </ol>
+        <dialog class="mv-box" aria-label="Demo"><button class="mv-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><video muted loop playsinline></video><p class="mv-cap"></p></dialog>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="lab mono"><span>Testing</span></div>
+      <div class="body">
+        <h2>Final validation</h2>
+                <p class="cap">Sep 2026 · Moderated test · Young adults who use AI for&nbsp;advice</p>
+        <div class="tests blk">
+          <div class="ts-head"><span>Feature</span><span>User feedback</span><span>What we&nbsp;learned</span></div>
+          <div class="ts-row rv"><h3>Assumption Check</h3><blockquote>“Seeing the assumption next to what actually happened showed me how much I was filling&nbsp;in.”</blockquote><p>Helped users recognize when they were treating assumptions like&nbsp;facts.</p></div>
+          <div class="ts-row rv"><h3>Perspective Check</h3><blockquote>“It reminded me I was only giving my side of the&nbsp;story.”</blockquote><p>Helped users notice when another perspective was&nbsp;missing.</p></div>
+          <div class="ts-row rv"><h3>Pattern Check</h3><blockquote>“I didn’t notice I kept going back to the same point until it pointed it&nbsp;out.”</blockquote><p>Helped users recognize when they were repeating the same worry or thought&nbsp;pattern.</p></div>
+        </div>
+        <p class="rm-note fin blk rv"><span class="mono k">Takeaway</span>Across all three checks, the nudges were most useful when they made users<br class="dk"> <mark>more aware of their own framing</mark> without interrupting the&nbsp;conversation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEXT ================= -->
+  <section class="sheet">
+    <a class="next" href="beli.html" style="--pc:#E04A33">
+      <span class="mono k">Next project</span>
+      <h2>Beli</h2>
+      <span class="go"><svg width="20" height="20" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 10L10 2M4 2h6v6"/></svg></span>
+    </a>
+    <footer class="foot mono">
+      <a href="../index.html#work">← All&nbsp;work</a>
+      <span>© 2026 Minseo Ella&nbsp;Jang</span>
+      <a href="#top">Back to top&nbsp;↑</a>
+    </footer>
+  </section>
+</div>
+<script src="case.js"></script>
+</body>
+</html>

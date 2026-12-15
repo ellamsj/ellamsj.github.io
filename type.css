@@ -1,0 +1,67 @@
+/* ===================================================================
+   ELLA JANG DESIGN SYSTEM
+   Shared by every page. Change a token here and the whole site follows.
+
+   Type     Geist for everything people read. Geist Mono only for small
+            labels, always in sentence case, never all caps, no tracking.
+   Scale    display   one per page: the hero line or page title
+            title     section titles, project names
+            stat      big standalone numbers in case studies
+            body      everything people read in a block: lead lines,
+                      item names, quotes, paragraphs. Names stand out
+                      by weight or color, never by size.
+            (md is kept only as an alias of body)
+            small     meta, pills, captions
+            label     mono labels
+   Marker   none. Titles stand on their own, mint is kept for actions
+            (chips, highlights) so it always means "you can do something".
+   Space    label→title 10, title→lede 12, lede→caption 8, header→content
+            28–40, block→block 32–48, subheading→content 14 (tokens --sp-*).
+   Lines    one hairline: 1px solid var(--line). Dashed lines only mark
+            the old or "before" state inside case study diagrams.
+   Buttons  primary is a dark pill with the arrow inside a round chip.
+            Secondary is an outlined pill. Text links get a mint underline.
+   Arrows   one thin arrow, 1.6 stroke.  ->  moves within the site,
+            ↗ leaves it, ↓ scrolls down the page.
+   Corners  10px cards and media, 8px inner boxes and buttons, 6px tags.
+            Full round pills only in the top navigation.
+   Color    ink, grays and one accent: mint (--lime, name kept). Each case study adds its own
+            project color on its own page only.
+   =================================================================== */
+:root{
+  --fs-display: clamp(36px, 4.4vw, 66px);
+  --fs-title:   clamp(22px, 2vw, 30px);
+  --fs-stat:    clamp(30px, 2.9vw, 42px);
+  --fs-md:      var(--fs-body);
+  --fs-body:    16px;
+  --fs-small:   14px;
+  --fs-label:   12px;
+
+  --hair: 1px solid var(--line);
+  --r-card: 18px;
+  --r-in: 12px;
+  --mark: 7px;
+
+  /* Section spacing: tight inside the header, one clear step to the content.
+     label -> title -> lede -> cap form one group; content sits a full step below. */
+  --sp-label: 10px;                     /* section label to title */
+  --sp-lede:  12px;                     /* title to lede */
+  --sp-cap:   8px;                      /* lede (or title) to caption line */
+  --sp-head:  clamp(28px, 3vw, 40px);   /* header group to first content */
+  --sp-block: clamp(32px, 3.4vw, 48px); /* between content blocks */
+  --sp-sub:   14px;                     /* small subheading to its content */
+}
+@media (max-width: 700px){
+  :root{
+    --fs-display: clamp(34px, 9.6vw, 46px);
+    --fs-title:   21px;
+    --fs-stat:    28px;
+    --fs-md:      var(--fs-body);
+    --fs-body:    15px;
+    --fs-small:   13.5px;
+  }
+}
+
+/* No widows: the last line of any text block never holds a single word */
+p,li,dd,blockquote,figcaption,cite,.sum,.lede,.cap,td,span,b{text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance}
