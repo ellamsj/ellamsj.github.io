@@ -3157,7 +3157,7 @@ tbody th{font-size:var(--fs-small) !important}
 .ma-find .k{color:#0866FF;font-size:var(--fs-label);margin-top:18px}
 .ma-find h3{font-size:var(--fs-body);font-weight:600;line-height:1.35;margin:6px 0 4px}
 .ma-find p{font-size:var(--fs-body);line-height:1.4;color:var(--ink-2);margin:0}
-.mf-vis{height:clamp(150px,13vw,180px);border-radius:10px;background:#F4F5F7;display:flex;padding:22px;overflow:hidden}
+.p-meta .mf-vis{height:clamp(150px,13vw,180px);border-radius:10px;background:#F4F5F7;display:flex;padding:22px;overflow:hidden}
 .mf-terms{flex-direction:column;justify-content:center;align-items:flex-start;gap:8px}
 .mf-terms span{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 6px 0 14px;border-radius:999px;background:#fff;font-size:var(--fs-small);color:#1C1E21;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .mf-terms span:nth-child(2){margin-left:28px}.mf-terms span:nth-child(3){margin-left:10px}
