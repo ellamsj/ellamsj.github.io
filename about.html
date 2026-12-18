@@ -195,7 +195,7 @@
   .edu small,.xp-row .role,.pill,.chip,.seg button{font-size:var(--fs-small)}
   @media (max-width: 700px){ .hello{font-size:var(--fs-display)} }
 </style>
-<link rel="stylesheet" href="modern.css?v=20261218d">
+<link rel="stylesheet" href="modern.css?v=20261218f">
 <style>
   /* ===== About redesign (Dec 2026): fewer boxes, big type, the landing page's gradient ===== */
   .hello .hl{background:var(--grad) no-repeat 0 68% / 100% .28em !important;color:var(--ink) !important}
@@ -913,10 +913,9 @@
     .abg2{grid-template-columns:minmax(0,1.3fr) minmax(0,1.55fr) minmax(0,1.15fr) minmax(0,.9fr);margin-top:12px}
     .abg2 .bx-cta{background:radial-gradient(120% 70% at 100% 0%,rgba(196,186,255,.55),transparent 60%),radial-gradient(110% 60% at 0% 100%,rgba(150,226,196,.45),transparent 60%),#F1F2F0}
   }
-  /* tall screens: keep boxes at their natural size and center the page instead of stretching */
+  /* tall screens: boxes keep their natural size, centered below the nav; the nav and name stay at the top */
   @media (min-width: 1180px) and (min-height: 900px){
-    .page{grid-template-rows:auto;align-content:center}
-    .abg2{flex:none}
+    .abg2{flex:none;margin-top:auto !important;margin-bottom:auto}
   }
   /* friction log: an app-style icon tile beside each note's name (Dec 18) */
   .fl-top{display:flex;align-items:center;gap:10px}
