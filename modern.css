@@ -1290,3 +1290,12 @@ h1 .hl .w,h1 .hl.swap .w{padding:0 !important}
 @media (min-width: 1001px){ .col-intro .nav .nav-mid{margin-left:0 !important} }
 @media (max-width: 1179px){ .nav.ab-nav .nav-mid{margin-left:0 !important} }
 @media (max-width: 700px){ .nav .nav-mid{margin-left:0 !important} }
+/* wide screens: landing page uses the same 1480px frame as About and the project pages, so the name never shifts (Dec 18) */
+.page.split{max-width:1480px}
+/* landing intro: headline, text and links start at the name's left edge (Dec 18) */
+@media (min-width: 1001px){
+  .col-intro .hero{padding-left:0 !important}
+  .col-intro .nav{margin-left:0 !important}
+  .col-intro .lead{padding-left:0 !important}
+}
+@media (max-width: 1000px){ .hero .headline,.hero .intro{padding-left:0 !important} }
