@@ -17,8 +17,8 @@
   const timelines = {
     pseq: { end: 7, steps: [[250, 1], [1550, 2], [3000, 3], [3700, 4], [4400, 5], [5500, 6], [6500, 7]], click: 1250 },
     mseq: { end: 6, steps: [[900, 1], [1700, 2], [4000, 3], [6600, 4], [7600, 5], [8900, 6]], click: 8600 },
-    kseq: { end: 5, steps: [[700, 1], [2700, 3], [3500, 4], [6600, 5]], click: 2250 },
-    sseq: { end: 2, steps: [[600, 1], [8600, 2]], click: 0 }
+    kseq: { end: 5, steps: [[500, 1], [2000, 3], [2600, 4], [4900, 5]], click: 1650 },
+    sseq: { end: 2, steps: [[450, 1], [6100, 2]], click: 0 }
   };
   document.querySelectorAll('.pseq, .mseq, .kseq, .sseq').forEach(seq => {
     const tl = timelines[['mseq', 'kseq', 'sseq'].find(k => seq.classList.contains(k)) || 'pseq'];

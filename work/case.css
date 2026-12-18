@@ -3534,7 +3534,143 @@ tbody th{font-size:var(--fs-small) !important}
 .ws-gal .b2 img{object-position:35% 88%}
 .ws-gal .b5 img{object-position:50% 50%}
 /* Whose Streets: accent matches the orange installation wall; wider photo grid, tighter gutter */
-.p-streets{--lime:#C4431A;--on-lime:#FFFFFF;--lime-soft:#FBEDE6;--lime-edge:#EDB8A3;--sel:#C4431A;--neo:#C4431A}
+.p-streets{--lime:#FF5B14;--on-lime:#FFFFFF;--lime-soft:#FFF0E8;--lime-edge:#FFC2A3;--sel:#FF5B14;--neo:#FF5B14}
 @media (min-width: 1001px){
   .ws-split{grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr);column-gap:clamp(16px,1.6vw,24px)}
 }
+
+/* ===== Mobile pass (Dec 18 2026): phone-only fixes, desktop untouched ===== */
+.nw{white-space:nowrap}
+@media (max-width: 700px){
+  /* headings that hold words together on desktop can wrap on phones */
+  .nw{white-space:normal}
+  /* next project: keep the arrow clear of long titles */
+  .next h2,.next h2.nx-sm{padding-right:60px}
+  .next .go{width:48px;height:48px}
+  /* Meeting Finder comparison: no sideways scrolling.
+     Tool names across the top, each feature gets its own line with the marks underneath */
+  .mf-cmp{overflow:visible}
+  .mf-cmp table{min-width:0}
+  .mf-cmp thead tr,.mf-cmp tbody tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .mf-cmp thead th:first-child{display:none}
+  .mf-cmp th,.mf-cmp td{padding:10px 4px;border-bottom:0}
+  .mf-cmp thead th{padding:14px 2px 12px;line-height:1.25;align-self:end;border-bottom:1px solid var(--line)}
+  .mf-cmp tbody th{grid-column:1 / -1;padding:14px 14px 0;text-align:left;border-top:1px solid var(--line)}
+  .mf-cmp tbody tr:first-child th{border-top:0}
+  .mf-cmp td{padding:8px 2px 12px}
+  .mf-cmp th.me{border-radius:8px 8px 0 0}
+  /* Whose Streets: two columns of bigger photos instead of a tiny mosaic */
+  .ws-split .ws-gal{aspect-ratio:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:8px}
+  .ws-split .ws-gal > figure[class*="b"]{grid-column:auto;grid-row:auto;aspect-ratio:3 / 4}
+  .ws-split .ws-gal > figure.b1{grid-column:1 / -1;aspect-ratio:4 / 3}
+}
+@media (max-width: 700px){
+  /* comparison headers: sans so tool names fit their column; Meeting Finder marks read as one tinted column */
+  .mf-cmp thead th{font-family:var(--sans);letter-spacing:-.01em;padding:14px 1px 12px}
+  .mf-cmp thead th.me{background:none;color:var(--sel);font-weight:600}
+  .mf-cmp td.me{background:none;color:var(--sel)}
+  .mf-cmp td.me.y{color:var(--sel);font-weight:700}
+  .mf-cmp tbody tr{position:relative}
+  .mf-cmp tbody tr::after{content:"";position:absolute;right:4px;bottom:6px;width:calc(20% - 8px);height:34px;border-radius:8px;background:var(--lime-soft,#ECEEFB);z-index:-1}
+  .mf-cmp table{isolation:isolate}
+}
+@media (max-width: 700px){ .mf-cmp thead th{white-space:normal;overflow-wrap:normal;word-break:normal} }
+@media (max-width: 700px){
+  .mf-cmp thead tr,.mf-cmp tbody tr{column-gap:4px;padding:0 4px}
+  .mf-cmp thead th{font-size:11px !important;line-height:1.2}
+  .mf-cmp tbody tr::after{right:4px;width:calc((100% - 24px) / 5)}
+}
+@media (max-width: 700px){ .mf-cmp thead th{border-bottom:0} .mf-cmp thead tr{border-bottom:1px solid var(--line)} }
+
+/* ===== Beli demos a bit faster (Dec 18, desktop + mobile) ===== */
+.kseq .cursor{transition:opacity .4s ease,transform 1s var(--ease)}
+.kseq .kc21{transition:opacity .6s ease,transform 1.5s cubic-bezier(.22,.7,.25,1)}
+.kseq .kc22{transition:opacity .4s ease,transform 1.3s cubic-bezier(.33,0,.25,1) .2s}
+.kseq[data-step="3"] .kc22{transition:opacity .45s ease}
+.kseq[data-step="4"] .kc22 .v22,.kseq[data-step="5"] .kc22 .v22{transition-delay:.75s}
+.kseq[data-step="0"] .kc,.kseq[data-step="0"] .kc22 .v22{transition:none}
+
+/* ===== Mobile pass 2 (Dec 18): phone-only, desktop untouched ===== */
+@media (max-width: 700px){
+  /* sections: a gray band between sections so each one reads as its own block */
+  .sheet > .sec{position:relative;border-top:0}
+  .sheet > .sec + .sec{margin-top:10px}
+  .sheet > .sec + .sec::before{content:"";position:absolute;left:-16px;right:-16px;top:-10px;height:10px;background:var(--bg,#EBEBE9)}
+
+  /* Meeting Finder comparison: one card per feature, tools that offer it shown as chips */
+  .mf-cmp table,.mf-cmp tbody{display:block}
+  .mf-cmp thead{display:none}
+  .mf-cmp tbody tr{display:flex !important;flex-wrap:wrap;align-items:center;gap:6px;padding:16px 16px 18px !important;border-top:1px solid var(--line)}
+  .mf-cmp tbody tr:first-child{border-top:0}
+  .mf-cmp tbody tr::after{display:none !important}
+  .mf-cmp tbody th{order:-2;flex:0 0 100%;padding:0 0 6px !important;border:0 !important;font-weight:500;line-height:1.35}
+  .mf-cmp td{display:none !important}
+  .mf-cmp td.y,.mf-cmp td.pt{display:inline-flex !important;align-items:center;gap:5px;padding:5px 10px !important;border:0;border-radius:999px;font-size:var(--fs-small) !important;font-weight:500 !important;line-height:1.3;white-space:nowrap}
+  .mf-cmp td.me.y{order:-1;background:var(--sel) !important;color:#fff !important}
+  .mf-cmp td.y:not(.me){background:#EFEFF3;color:var(--ink-2)}
+  .mf-cmp td.pt{background:none;color:var(--ink-3);box-shadow:inset 0 0 0 1px var(--line)}
+  .mf-cmp td.pt::after{content:"(partly)";margin-left:-2px}
+  .mf-cmp td.pt{font-size:0 !important}
+  .mf-cmp td.pt::before,.mf-cmp td.pt::after{font-size:var(--fs-small)}
+  .mf-cmp td:nth-child(2)::before{content:"Group chat"}
+  .mf-cmp td:nth-child(3)::before{content:"When2meet"}
+  .mf-cmp td:nth-child(4)::before{content:"Outlook"}
+  .mf-cmp td:nth-child(5)::before{content:"Timeful"}
+  .mf-cmp td.me::before{content:"Meeting Finder"}
+
+  /* Meeting Finder UI system: small square swatches, two cards per row */
+  .p-meet .mf-sw{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px}
+  .p-meet .mf-c::before{width:32px;height:32px !important;margin:16px 14px 0;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(17,17,17,.08)}
+  .p-meet .mf-c span{padding:12px 14px 0;letter-spacing:.02em}
+  .p-meet .mf-c span .sep{display:block;height:0;overflow:hidden}
+  .p-meet .mf-c b{padding:4px 14px 0;font-size:var(--fs-body)}
+  .p-meet .mf-c p{padding:4px 14px 16px}
+
+  /* Meeting Finder testing: before and after side by side, arrow pointing right */
+  .rf2.rows .rf2-v{flex-direction:row !important;align-items:center;justify-content:center;gap:8px !important}
+  .rf2.rows .rf2-v figure{flex:1 1 0 !important;width:auto !important;min-width:0;max-width:200px}
+  .rf2.rows .rf2-ar{flex:none;width:18px !important;height:12px !important;margin:22px 0 0 !important;transform:none !important}
+
+  /* Beli typography: its own card, description sits right on top of its chart, weights list dropped */
+  .p-beli .bsys{background:none;gap:12px}
+  .p-beli .bsys > .tile{background:#F5F5F6;border-radius:var(--r)}
+  .p-beli .bt-in .tfam:first-of-type{border-top:0;margin-top:0;padding-top:0}
+  .p-beli .bt-in .ttab .tw,.p-beli .bt-in .ttab .th span:nth-child(4){display:none !important}
+  .p-beli .bt-in .ttab .tr{grid-template-columns:1fr .6fr .6fr !important;padding-top:8px;padding-bottom:8px}
+  .p-beli .bt-in .tfam h4{margin-bottom:2px}
+
+  /* Beli rating + ranking: as-is and to-be side by side in one card, to-be larger */
+  .p-beli .rate,.p-beli .rate.rank{display:grid !important;grid-template-columns:minmax(0,.5fr) minmax(0,1fr) !important;column-gap:14px;row-gap:0;align-items:start;padding:18px 14px 22px;border-radius:var(--r);background:#FEEFEC}
+  .p-beli .rate .r-asis,.p-beli .rate .r-tobe,.p-beli .rate .r-notes{display:contents}
+  .p-beli .rate .r-asis > .chip{grid-column:1;grid-row:1;justify-self:start;margin:0 0 12px}
+  .p-beli .rate .r-notes > .chip{grid-column:2;grid-row:1;justify-self:start;margin:0 0 12px}
+  .p-beli .rate .r-asis > figure{grid-column:1;grid-row:2;align-self:start;display:flex !important;flex-direction:column;gap:8px;width:100% !important;height:auto !important;min-height:0 !important;margin:6% 0 0 !important;padding:0 !important;container-type:normal;opacity:.85}
+  .p-beli .rate .r-asis > figure img{position:static !important;display:block;width:100% !important;height:auto !important;max-width:none !important;max-height:none !important;transform:none !important;margin:0 !important}
+  .p-beli .rate .r-tobe > figure{grid-column:2;grid-row:2;padding:0 !important;margin:0 !important;display:flex;flex-direction:column;align-items:center}
+  .p-beli .rate .r-tobe > figure .phone{width:100% !important}
+  .p-beli .rate .r-notes > h3{grid-column:1 / -1;order:1;margin:18px 0 4px}
+  .p-beli .rate figure .preplay{flex-direction:row !important;gap:6px !important;margin:10px 0 0 !important;transform:none !important}
+  .p-beli .rate figure .preplay svg{width:30px !important;height:30px !important;padding:8px !important}
+  .p-beli .rate .r-notes > .note{grid-column:1 / -1;order:1;margin:12px 0 0}
+  .p-beli .rate .r-asis > h3,.p-beli .rate .r-asis > p{grid-column:1 / -1;order:2;color:var(--ink-3)}
+  .p-beli .rate .r-asis > h3{margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(17,17,17,.08)}
+  .p-beli .rate .r-asis > h3::before{content:"As is · ";font-weight:400}
+  .p-beli .rate .r-asis > p{margin-top:4px}
+}
+@media (max-width: 1000px){
+  /* Reflect Mode: positioning map first, then the list of tools */
+  .fitmap .map{order:-1}
+}
+.mf-c .sep{font-style:normal}
+/* next project, long title: two lines on phones (Dec 18) */
+@media (max-width: 700px){
+  .next h2.nx-sm{font-size:min(32px,calc((100vw - 124px) / 8.4)) !important;padding-right:0;padding-bottom:58px;letter-spacing:-.05em}
+}
+/* Meeting Finder comparison, desktop: tool names easier to read (Dec 18) */
+@media (min-width: 701px){
+  .mf-cmp thead th:not(:first-child){font-family:var(--sans);font-size:var(--fs-small) !important;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-transform:none}
+  .mf-cmp thead th.me{color:#fff}
+}
+/* sharper corners (Dec 18): nav pills match the rest of the site */
+.pill{border-radius:10px}
+.pill .dot{border-radius:7px}

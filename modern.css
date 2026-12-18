@@ -666,7 +666,7 @@ h1 .hl:not(.swap) .w{animation:wordUp .55s cubic-bezier(.2,.8,.2,1)}
   .col-main .wcard.tall{grid-column:span 5;grid-row:span 2}
   .col-main .wcard .media,.col-main .wcard:first-child .media,.col-main .wcard.wide .media,.col-main .wcard.tall .media,.col-main .wcard.banner .media{flex:1 1 auto;min-height:0;aspect-ratio:auto}
   .col-main .wcard .cap{flex:none}
-  .col-main .wcard .desc{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .col-main .wcard .desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .col-main .m-demo .phone.rl{width:auto;height:min(100%,640px)}
 }
 @media (min-width: 1001px){ .col-main .wcard .t{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} }
@@ -1142,14 +1142,14 @@ h1 .hl .w,h1 .hl.swap .w{padding:0 !important}
 .wsb-bg{filter:blur(1.6px) saturate(1.25) contrast(1.05)}
 
 /* Whose Names card v4 (option A): crisp poster on a vivid orange wall, stat chips floating over it */
-.wcard .media.m-streets{background:#D85A2E;isolation:isolate;container-type:size}
+.wcard .media.m-streets{background:#FF5B14;isolation:isolate;container-type:size}
 .wcard .media.m-streets::before{content:"";position:absolute;inset:-15%;z-index:0;filter:blur(36px);pointer-events:none;
   background:
-    radial-gradient(40% 45% at 80% 15%,#FFB089 0%,rgba(255,176,137,0) 100%),
-    radial-gradient(45% 50% at 15% 25%,#F07A45 0%,rgba(240,122,69,0) 100%),
-    radial-gradient(50% 50% at 25% 90%,#B93D16 0%,rgba(185,61,22,0) 100%),
-    radial-gradient(40% 40% at 90% 85%,#E5592A 0%,rgba(229,89,42,0) 100%),
-    #D85A2E}
+    radial-gradient(40% 45% at 80% 15%,#FFB27A 0%,rgba(255,178,122,0) 100%),
+    radial-gradient(45% 50% at 15% 25%,#FF7A33 0%,rgba(255,122,51,0) 100%),
+    radial-gradient(50% 50% at 25% 90%,#DC420B 0%,rgba(220,66,11,0) 100%),
+    radial-gradient(40% 40% at 90% 85%,#FF6A1F 0%,rgba(255,106,31,0) 100%),
+    #FF5B14}
 .m-streets::after{content:none}
 .wsa-art{position:absolute;inset:0;z-index:1;--e:cubic-bezier(.2,.8,.2,1)}
 .wsa-poster{position:absolute;left:50%;top:50%;height:74cqh;aspect-ratio:3 / 4;overflow:hidden;background:#FBFAF6;border-radius:3px;transform:translate(-50%,-50%);
@@ -1252,3 +1252,28 @@ h1 .hl .w,h1 .hl.swap .w{padding:0 !important}
 .wcard:hover .wsa-sheet.s1{transform:rotate(5deg) translate(5%,0)}
 .wcard:hover .wsa-sheet.s2{transform:rotate(14deg) translate(19%,0)}
 .wcard:hover .wsa-sheet.s3{transform:rotate(23deg) translate(33%,0)}
+
+/* ===== Mobile pass (Dec 18 2026): Work / About / Resume stay reachable on phones ===== */
+@media (max-width: 700px){
+  .nav{flex-wrap:wrap;row-gap:6px}
+  .nav .brand{flex-basis:100%}
+  .nav .nav-mid{display:flex !important;margin-left:-14px;gap:2px}
+  .nav.ab-nav .nav-mid{margin-left:-10px}
+  .nav .nav-mid .pill{padding:7px 10px}
+}
+@media (max-width: 700px){ .nav.ab-nav .brand{flex-basis:100%} }
+
+/* ===== Sharper corners (Dec 18): less rounded, more modern ===== */
+:root{--r:8px;--r-card:12px;--r-in:8px}
+.wcard .media{border-radius:12px}
+.pill,.wcta .wc-btn,.wcard .cs,.ag-chips button,.ag-in,.lg-add,.lg-btn,.cur-pill,.sf-miss,.itags span,.wx-try,.toast,.switch{border-radius:10px}
+.pill .dot,.wcta .wc-btn .dot,.lg-btn i{border-radius:7px}
+.ag-in button{border-radius:8px}
+.soon-tag,.wcard .live,.row .kind,.tg,.pst-tags li{border-radius:6px}
+.ag-say,.col-intro .ag-say{border-radius:10px}
+.ag-msg{border-radius:10px}
+.cl{border-radius:10px}
+.lg-invite{border-radius:10px}
+/* Work link: stop where the work panel lines up with the intro panel */
+#work{scroll-margin-top:14px}
+@media (max-width: 1000px){ #work{scroll-margin-top:8px} }

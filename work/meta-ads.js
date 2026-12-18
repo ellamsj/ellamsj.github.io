@@ -479,7 +479,7 @@
 
   /* ---------- side panel ---------- */
   const INFO = [
-    { k: 'Step 1 of 6', t: 'Goal', n: 'Choose a goal in everyday language. Small tags introduce<br class="dk">Meta’s advertising terminology without making it a prerequisite.' },
+    { k: 'Step 1 of 6', t: 'Goal', n: 'Choose a goal in everyday language. Small tags introduce <br class="dk">Meta’s advertising terminology without making it a prerequisite.' },
     { k: 'Step 2 of 6', t: 'Media', n: 'Create new ad content or promote an existing post,<br class="dk">with optional support for writing captions.' },
     { k: 'Step 3 of 6', t: 'Audience', n: 'Review targeting criteria, adjust or remove selections, and save audiences for future ads. A visual indicator helps communicate audience fit.' },
     { k: 'Step 4 of 6', t: 'Budget', n: 'Set a total budget and review maximum spending before continuing.' },
@@ -490,7 +490,7 @@
   const TIPS = {
     goal: 'Pick a different goal to open its follow-up questions.',
     media: 'Tap Add media to open the photo album, then type a headline.',
-    audience: 'Drag the distance slider or remove an interest and watch the audience<br class="dk">meter react.',
+    audience: 'Drag the distance slider or remove an interest and watch the audience <br class="dk">meter react.',
     budget: 'Slide the budget, or open Choose specific dates and pick days on the calendar.',
     preview: 'Tap a preview to turn that placement off, or tap Preview to see the ad in place.',
     review: 'Every choice is summarized here. Tap Edit to jump back to a step.',

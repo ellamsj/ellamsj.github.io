@@ -373,7 +373,7 @@
   .hero{padding-bottom:clamp(14px,2vw,32px)}
   @media (max-width: 700px){ .headline{transform:none} .statement{font-size:var(--fs-display)} .row .t{font-size:var(--fs-title)} .row .desc{font-size:var(--fs-body)} }
 </style>
-<link rel="stylesheet" href="modern.css?v=20261214u">
+<link rel="stylesheet" href="modern.css?v=20261218d">
 </head>
 <body>
 <div class="page split" id="top">
@@ -492,22 +492,22 @@
   const projects = [
     {title:'Meta Ads', url:'work/meta-ads.html', kind:'Product design', sub:'Mobile app · 2026', color:'#0866FF', size:'wide',
      media:{type:'meta'},
-     desc:'Six plain steps that help small business owners create an ad on Facebook and Instagram.'},
+     desc:'Six simple steps to a small business’s first\u00A0ad.'},
     {title:'Meeting Finder', url:'work/meeting-finder.html', kind:'Product design', sub:'Mobile app · 2026', color:'#B4588A', size:'tall',
      media:{type:'mfbrand', src:'assets/meeting-finder/prototype.html'},
-     desc:'An app that finds a time that fits a whole group’s calendars and books it.'},
+     desc:'Finds a time for the whole group and books\u00A0it.'},
     {title:'Reflect Mode', url:'work/reflect-mode.html', kind:'AI interaction', sub:'Chrome extension · 2026', color:'#4B5EDB', size:'wide',
      media:{type:'video', src:'assets/reflect/reflect-02.mp4', zoom:true},
-     desc:'A Chrome extension that adds moments of reflection to AI advice conversations.'},
+     desc:'Moments of reflection inside AI advice\u00A0chats.'},
     {title:'Beli', url:'work/beli.html', kind:'App redesign', sub:'Mobile · 2026', color:'#E04A33', size:'wide',
      media:{type:'phone', src:'assets/beli/beli-rate-s1.webp', second:'assets/beli/beli-recap-screen.webp', tabs:'assets/beli/beli-recap-tabs.webp'},
-     desc:'Ratings, rankings and recaps connected into a food memory people can revisit.'},
-    {title:'Whose Names Line Our Streets?', url:'work/whose-streets.html', kind:'Data viz', sub:'Web · 2026', color:'#C4431A', size:'std',
+     desc:'Ratings, rankings and recaps that build a food\u00A0memory.'},
+    {title:'Whose Names Line Our Streets?', url:'work/whose-streets.html', kind:'Data viz', sub:'Web · 2026', color:'#FF5B14', size:'std',
      media:{type:'streets', src:'assets/whose-streets/map-close.jpg'},
-     desc:'An interactive map of 13,583 streets in ten European cities, showing how few honour women.'},
+     desc:'Mapping 13,583 streets to show how few honour\u00A0women.'},
     {title:'Factor', url:'work/factor.html', kind:'Product UX', sub:'Web · 2026', color:'#038C55', size:'wide', hidden:true,
      media:{type:'img', src:'assets/factor.jpg'},
-     desc:'Restructured a meal subscription journey so people reach the menu sooner and choose with less friction.'},
+     desc:'Gets people to the meal menu sooner, with less\u00A0friction.'},
   ].filter(p => !p.hidden);
   const mediaHTML = m => m.type==='video'
       ? `<div class="win lap"><span class="lid"><video data-auto ${m.zoom?'data-zoom ':''}muted loop playsinline preload="metadata" src="${m.src}" aria-hidden="true"></video></span><span class="base" aria-hidden="true"></span></div>`
@@ -656,7 +656,7 @@
       contact: {w:['contact','email','reach','linkedin','talk','connect','message'], a:'Email me at ella.j@wustl.edu, or find me on LinkedIn. I usually reply within a day or two.', link:['Email me','mailto:ella.j@wustl.edu'], next:['resume','avail','start']},
       resume:  {q:'Can I see your resume?', w:['resume','résumé','cv'], a:'Of course. It covers my internships, campus design work and leadership roles.', link:['Open my resume','assets/Ella_Jang_Resume.pdf'], next:['xp','avail','start']},
       why:     {q:'What makes you different?', w:['why should','why hire','why you','strength','different','unique','stand out','good at'], a:'I notice the small frictions most people have learned to live with, and I don’t stop at mockups. I build working prototypes so ideas can be tested with real people early.', next:['start','process','avail']},
-      fun:     {q:'What do you do outside design?', w:['fun','hobb','free time','outside','personal','interest','weekend'], a:'Photography, pungmul (Korean drumming), badminton, fencing, ballet and weight training. And noticing tiny frictions everywhere I go.', next:['start','school','avail']},
+      fun:     {q:'What do you do outside design?', w:['fun','hobb','free time','outside','personal','interest','weekend'], a:'Photography, pungmul (Korean drumming), badminton, fencing, ballet, weight training, cooking and rock climbing. And noticing tiny frictions everywhere I go.', next:['start','school','avail']},
     };
     const START = ['start','process','avail'];
     function match(text){
