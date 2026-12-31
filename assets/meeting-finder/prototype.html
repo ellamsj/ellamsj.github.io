@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meeting Finder</title>
+<title>OpenVenn</title>
 <style>
 :root{
  --bg:#F7F5F0;--card:#FFFFFF;--ink:#1C1D3A;--mute:#6C6D80;--faint:#A3A3B3;--line:#E4E2DC;
@@ -397,6 +397,125 @@ body{font-size:15px;line-height:1.45}
 .dtile b{font-size:20px;font-weight:600;line-height:1.1;margin:2px 0}.dtile small{font-size:11.5px;color:var(--mute);font-weight:500}
 .dtile.on{background:var(--ink);color:#fff;box-shadow:none}.dtile.on small{color:#B9BBCC}
 .autobox{padding:14px 16px}.duerow{gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.duelbl{font-weight:600;font-size:14px;white-space:nowrap;flex:none}.duerow .duesel{flex:1;min-width:0;width:auto;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.duerow .duetime{flex:none}.duesel{width:auto;height:40px;padding:0 34px 0 12px;font-size:14px;font-weight:500;background-position:right 12px center}.duetime{font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap}
+
+.resp{display:flex;align-items:center;gap:4px;margin-top:12px}
+.ra{position:relative;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.ra.yes{background:#DFE2FA;color:var(--ink)}
+.ra.wait{background:transparent;color:var(--faint);box-shadow:inset 0 0 0 1.5px #CFD1DE;border:0}
+.ra.wait{background-image:none}
+.ra.no{background:#EEEFF3;color:var(--faint);text-decoration:line-through}
+.ra.you{background:#fff;color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.ra i{position:absolute;right:-3px;bottom:-3px;width:13px;height:13px;border-radius:50%;font-style:normal;font-size:8.5px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px #fff}
+.ra.yes i{background:var(--pri);color:#fff}.ra.no i{background:var(--mute);color:#fff}
+.rtxt{font-size:12.5px;color:var(--mute);margin-left:8px;white-space:nowrap}
+.resp.big .ra{width:34px;height:34px;font-size:12px}.resp.big .rtxt{font-size:14px}
+.when2{font-size:14px;color:var(--ink);margin-top:2px}
+.rfoot{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.rfoot{flex-wrap:wrap}.rfoot .due{flex:0 0 100%;font-size:12.5px;font-weight:600;color:var(--acc);white-space:nowrap;margin-bottom:2px}.rfoot .btn{flex:1;white-space:nowrap}
+.newbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;white-space:nowrap}
+.tabbar{align-items:center}
+.tabbar button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;line-height:1;vertical-align:middle}
+.tabbar .badge{position:static;margin:0;top:auto;right:auto;transform:none}
+.rsum{font-size:12.5px;color:var(--mute);margin-top:6px}
+.mcard .row2{margin-bottom:2px}
+
+/* ===== Spacing & type system =====
+   Space  4 · 8 · 12 · 16 · 24 · 32
+   Type   Display 30/36 · H1 24/30 · H2 19/24 · Title 16/22 · Body 15/22 · Small 13/18 · Caption 12/16 */
+.sechead{font-size:16px;line-height:22px;font-weight:600;margin:32px 2px 12px}
+.lbl,.day{font-size:13px;line-height:18px;margin:24px 2px 8px}
+.ritems{gap:8px}.rail{gap:16px}
+.card,.mcard,.opt{padding:16px}
+.opt+.opt,.alt+.alt,.card+.card{margin-top:8px}
+.mcard .top1{font-size:12px;line-height:16px}
+.mcard .row2{margin:8px 0 0}
+.mcard .row2 .t,.opt .a .t{font-size:16px;line-height:22px}
+.mcard .tm,.opt .a .tm{font-size:14px;line-height:20px}
+.when2{font-size:14px;line-height:20px;margin-top:2px}
+.sm{font-size:13px;line-height:18px}
+/* time options: single row, vertically centered */
+.opt{display:flex;align-items:center;min-height:56px}.opt .a{margin:0;width:100%;align-items:center}
+/* detail tiles keep their size when values change */
+.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tile{height:62px;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.tile b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile b{display:flex;align-items:center;gap:6px}.tile b .gicon{margin:0}
+/* reply progress: quiet dots + count */
+.rsum{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:var(--mute);margin-top:8px}
+.dots{display:inline-flex;gap:3px}.dots i{width:6px;height:6px;border-radius:50%;display:block}
+.dots .y{background:var(--pri)}.dots .w{box-shadow:inset 0 0 0 1.2px #BFC2D3}.dots .n{background:#C9CBD6}
+.grid{grid-template-columns:76px repeat(5,1fr)}.grid .tm{font-size:10.5px}
+.rsum{color:var(--pri);font-weight:600;font-size:12.5px}
+.gsec{font-size:16px;line-height:22px;font-weight:600;margin:32px 2px 12px}
+.top+.h1+.gsec{margin-top:20px}
+
+:root{--warn:#D2453F}
+.rsum{color:var(--warn)}
+.s-wait{color:var(--warn)}
+.promptlink{display:flex;align-items:center;gap:8px;width:100%;margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--pri);font-weight:600;font-size:14px}.promptlink:after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);transform:rotate(-45deg)}
+.avrow{display:flex;gap:8px}.avrow .av{width:36px;height:36px}
+.caltbl .li{gap:16px}
+.pend{color:var(--warn)}
+
+/* ===== Color system (final) =====
+   Ink #15161F       main text, primary buttons, selected chips & tabs
+   Gray #6E7085      secondary text, metadata, info counts
+   Periwinkle #4F5BD5  confirmed state, links, AI sparkle, toggles
+   Red #D2453F       not confirmed yet: waiting, pending counts, reply deadlines, badges, “no time works”
+   Lime #E4F48A      AI tag only
+   Surfaces          white 72% glass cards on #F4F5FA with soft washes
+   Rule: one red item per card, so the thing that still needs to happen is obvious.
+   ===== Text system =====
+   Display 30/36 500 · H1 24/30 600 · H2 19/24 600 · Title 16/22 600 · Body 15/22 400 · Small 13/18 400 · Caption 12/16 600 (status, counts) */
+:root{--acc:#D2453F;--warn:#D2453F}
+.mcard.reply{box-shadow:inset 0 0 0 1.5px rgba(210,69,63,.35),0 10px 30px -20px rgba(21,22,31,.25)}
+.rsum{font-size:12px;line-height:16px;font-weight:600;color:var(--warn)}
+.rsum.info{color:var(--mute);font-weight:500}
+.rfoot .due{font-size:12px;line-height:16px;font-weight:600;color:var(--warn)}
+.status{font-size:12px;line-height:16px;font-weight:600}
+.s-turn,.s-wait{color:var(--warn)}.s-booked{color:var(--pri)}
+.nofit{background:#FCEDEC;box-shadow:inset 0 0 0 1px #F3C9C6}.nofit .ic{background:var(--warn)}.nofit b{color:#B3352F}.nofit p{color:#7A4744}
+.orgtag{background:var(--tint);color:var(--pri)}
+.wel.light{padding-bottom:4px}.wel.light .wtext2 .btn{margin-top:56px}
+.tile b{padding-right:0;margin-right:16px;min-width:0}.tile .tv{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scan{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:28px}
+.scan .rings{position:relative;width:132px;height:112px}
+.scan .rings i{position:absolute;width:68px;height:68px;border-radius:50%;border:2.5px solid var(--pri);animation:ovRing 1.8s ease-in-out infinite}
+.scan .rings i:nth-child(1){left:14px;top:0}.scan .rings i:nth-child(2){left:50px;top:0;animation-delay:.3s}.scan .rings i:nth-child(3){left:32px;top:36px;animation-delay:.6s;background:rgba(228,244,138,.55)}
+@keyframes ovRing{50%{transform:scale(.88);opacity:.5}}
+.scanlist{width:100%;padding:4px 16px;text-align:left}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 0}.srow+.srow{border-top:1px solid var(--line)}
+.srow .nm{font-size:15px;font-weight:500}
+.srow .st{margin-left:auto;position:relative;font-size:13px;min-width:76px;text-align:right}
+.srow .w{color:var(--mute);animation:ovHide .2s ease forwards;animation-delay:var(--d)}
+.srow .ok{position:absolute;right:0;top:0;opacity:0;color:var(--pri);font-weight:600;animation:ovShow .25s ease forwards;animation-delay:var(--d)}
+@keyframes ovHide{to{opacity:0}}@keyframes ovShow{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.scan .rings i{animation:none}}
+.sumc{padding:16px}
+.sumh{display:flex;align-items:center;gap:12px}.sumh .sm{font-size:13px}.sumh .st{font-size:16px;font-weight:600;line-height:22px}
+.suml{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.suml dt{font-size:12px;line-height:16px;color:var(--mute);font-weight:500}.suml dd{margin:2px 0 0;font-size:14px;line-height:20px;font-weight:600;color:var(--ink)}
+/* ===== Spacing system (final): 4 · 8 · 12 · 16 · 24 · 32 =====
+   Screen edges 20 · header to content 16 · card padding 16 · gap between stacked items 8
+   Small section label: 24 above, 8 below · Section heading: 32 above, 12 below · Label inset 4 */
+.hdr{margin-bottom:16px}
+.hdr+.mt8,.hdr+.mt12,.hdr+.mt16,.hdr+.mt24{margin-top:0}
+.card,.mcard,.opt,.sumc,.nofit,.alt{padding:16px}
+.list{padding:0 16px}.li{padding:12px 0}
+.tile{padding:0 16px}
+.card+.card,.opt+.opt,.alt+.alt,.mcard+.mcard{margin-top:8px}
+.tiles,.chips,.ritems{gap:8px}
+.tiles+.card{margin-top:8px}
+.lbl,.day,.flabel{margin:24px 4px 8px}
+.sechead,.gsec{margin:32px 4px 12px}
+.top+.h1+.gsec{margin-top:24px}
+.note{margin-top:12px;padding:12px 16px}
+.nofit{margin-top:24px}
+.ask{margin-top:24px}
+.foot{gap:8px}
+.sheet:before{margin-bottom:16px}
+.scan{padding-top:16px}
+.scanlist{padding:0 16px}.srow{padding:12px 0}
 </style>
 </head>
 <body>
@@ -440,7 +559,7 @@ const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec
 const fd=d=>`${DN[dow(d)]}, ${MN[d.getMonth()]} ${d.getDate()}`;
 const md=d=>`${MN[d.getMonth()]} ${d.getDate()}`;
 const ft=m=>{let h=Math.floor(m/60),mi=m%60,ap=h>=12?'PM':'AM';h=h%12||12;return mi?`${h}:${String(mi).padStart(2,'0')} ${ap}`:`${h} ${ap}`};
-const fr=(s,dur)=>{const e=s+dur,ap1=s>=720?'PM':'AM',ap2=e>=720?'PM':'AM';const st=x=>{let h=Math.floor(x/60)%12||12,mi=x%60;return mi?`${h}:${String(mi).padStart(2,'0')}`:`${h}`};return ap1===ap2?`${st(s)} – ${st(e)} ${ap2}`:`${ft(s)} – ${ft(e)}`};
+const fr=(s,dur)=>{const e=s+dur,ap1=s>=720?'PM':'AM',ap2=e>=720?'PM':'AM';const st=x=>{let h=Math.floor(x/60)%12||12,mi=x%60;return mi?`${h}:${String(mi).padStart(2,'0')}`:`${h}`};return ap1===ap2?`${st(s)}–${st(e)} ${ap2}`:`${ft(s)}–${ft(e)}`};
 const DURS=[['30 min',30],['1 hr',60],['1.5 hr',90],['2 hr',120]];
 const durLbl=n=>(DURS.find(x=>x[1]===n)||[n+' min'])[0];
 const dayStr=d=>d.every((x,j)=>x===(j<5?1:0))?'Weekdays':d.every(x=>x)?'Every day':d.every((x,j)=>x===(j>=5?1:0))?'Weekends':DN.filter((_,j)=>d[j]).join(', ');
@@ -532,7 +651,7 @@ function alternatives(o){const out=[];
  if(shorter)tryIt(`Try ${durLbl(shorter)} instead`,{dur:shorter},`Now showing ${durLbl(shorter)} meetings`);
  if(!o.days.slice(0,5).every(x=>x))tryIt('Search every weekday',{days:[1,1,1,1,1,o.days[5],o.days[6]]},'Now searching every weekday');
  const nf=Math.max(420,o.from-120),nt=Math.min(1380,o.to+180);
- if(nf<o.from||nt>o.to)tryIt(`Widen hours to ${ft(nf)} – ${ft(nt)}`,{from:nf,to:nt},`Now searching ${ft(nf)} – ${ft(nt)}`);
+ if(nf<o.from||nt>o.to)tryIt(`Widen hours to ${fr(nf,nt-nf)}`,{from:nf,to:nt},`Now searching ${fr(nf,nt-nf)}`);
  tryIt(`Try the week of ${md(weekMonday(o.week+1))}`,{week:o.week+1},`Now searching the week of ${md(weekMonday(o.week+1))}`);
  return out;
 }
@@ -547,21 +666,27 @@ function progState(m){ // one segment per member, confirmed first
  if(r[U]===null)out.push('you');
  return out;
 }
+function respHTML(m,big){const r=m.responses,c=counts(m);
+ const order=Object.keys(r).sort((a,b)=>({yes:0,no:1}[r[a]]??2)-({yes:0,no:1}[r[b]]??2));
+ const txt=m.status==='booked'?`All ${c.n} confirmed`:`${c.yes} of ${c.n} confirmed${c.no?`, ${c.no} can’t`:''}`;
+ if(!big)return m.status==='booked'?'':`<p class="rsum info">${txt}</p>`;
+ return `<div class="resp${big?' big':''}">${order.map(k=>{const st=r[k]==='yes'?'yes':r[k]==='no'?'no':k===U?'you':'wait';return `<span class="ra ${st}" title="${esc(P(k).name)}">${ini(k)}${st==='yes'?'<i>✓</i>':st==='no'?'<i>×</i>':''}</span>`}).join('')}<span class="rtxt">${txt}</span></div>`}
+function freeHTML(gid,who){return '';const ms=G(gid).members,ok=ms.filter(k=>!who.includes(k));return `<div class="resp">${[...ok,...who].map(k=>`<span class="ra ${who.includes(k)?'no':'yes'}">${ini(k)}${who.includes(k)?'<i>×</i>':'<i>✓</i>'}</span>`).join('')}<span class="rtxt">${ok.length} of ${ms.length} free</span></div>`}
 const progHTML=(st,big)=>`<div class="prog${big?' big':''}">${st.map(s=>`<span class="${s}"></span>`).join('')}</div>`;
 function statusOf(m){
- if(m.status==='booked')return {w:'Booked',c:'s-booked'};
+ if(m.status==='booked')return {w:'Confirmed',c:'s-booked'};
  const r=m.responses;
- if(r[U]===null)return {w:'Needs your reply',c:'s-turn'};
+ if(r[U]===null)return {w:'Awaiting your response',c:'s-turn'};
  const no=Object.keys(r).filter(k=>r[k]==='no');
  if(no.length)return {w:no.length===1?`${cap(first(no[0]))} can’t make it`:`${no.length} can’t make it`,c:'s-wait'};
  const p=Object.keys(r).filter(k=>r[k]===null);
- return {w:p.length===1?`Waiting on ${first(p[0])}`:`Waiting on ${p.length} people`,c:'s-wait'};
+ return {w:p.length===1?`Waiting for ${first(p[0])}`:`Waiting for ${p.length} people`,c:'s-wait'};
 }
 function when(m){const d=parse(m.dates[0]);return m.type==='weekly'?`Every ${DNL[dow(d)]}, ${fr(m.start,m.dur)}`:`${fd(d)}, ${fr(m.start,m.dur)}`}
 function book(m){
  m.status='booked';
  if(cur().s==='meeting'&&cur().p.id===m.id){NAV[NAV.length-1]={s:'booked',p:{id:m.id}};render(true);return}
- toast(`${m.title} is booked`,`${G(m.gid).name}, ${when(m)}`);rerender();
+ toast(`${m.title} is confirmed`,`${G(m.gid).name}, ${when(m)}`);rerender();
 }
 function respond(m,k,v){
  m.responses[k]=v;
@@ -614,7 +739,7 @@ function parseAsk(text){
  if(rest.length>2)o.title=rest[0].toUpperCase()+rest.slice(1);
  return o;
 }
-function chipsOf(o){return [['group',G(o.gid).name],['title',o.title],['dur',durLbl(o.dur)],['days',dayStr(o.days)],['hours',`${ft(o.from)} – ${ft(o.to)}`],['week',o.type==='weekly'?`Weekly from ${md(weekMonday(o.week))}`:`Week of ${md(weekMonday(o.week))}`]]}
+function chipsOf(o){return [['group',G(o.gid).name],['title',o.title],['dur',durLbl(o.dur)],['days',dayStr(o.days)],['hours',fr(o.from,o.to-o.from)],['week',o.type==='weekly'?`Weekly from ${md(weekMonday(o.week))}`:`Week of ${md(weekMonday(o.week))}`]]}
 
 /* =========================== nav + render =========================== */
 const cur=()=>NAV[NAV.length-1];
@@ -650,39 +775,37 @@ let TT;function toast(t,b){TOAST={t,b};clearTimeout(TT);rerender();TT=setTimeout
 const V={};
 V.welcome=()=>({body:`<div class="wel light"><div class="wart">
  <div class="orb o1"></div><div class="orb o2"></div>
- <div class="gpill p1">${i('check','width:14px;height:14px')}Reads your calendars</div>
- <div class="gpill p2">${i('spark','width:14px;height:14px')}Finds a time that works</div>
- <div class="gpill p3">${i('check','width:14px;height:14px')}Books it for everyone</div></div>
- <div class="wtext2"><div class="wlogo">Meeting Finder</div><div class="display">Group meetings,<br><span>booked in minutes.</span></div>
+ <div class="gpill p1">${i('check','width:14px;height:14px')}Connects your calendars</div>
+ <div class="gpill p2">${i('spark','width:14px;height:14px')}Finds a time for everyone</div>
+ <div class="gpill p3">${i('check','width:14px;height:14px')}Books meetings automatically</div></div>
+ <div class="wtext2"><div class="wlogo">OpenVenn</div><div class="display">Group meetings,<br><span>booked in minutes.</span></div>
   <p class="sm mt12" style="font-size:15.5px">Built for clubs, project teams, and study groups.</p>
   <button class="btn mt24" data-a="signin">Continue with Google${i('arrow','width:18px;height:18px')}</button>
-  <p class="sm mt12" style="text-align:center;font-size:13px">We only see when you’re busy, never what you’re doing.</p></div></div>`});
+  <p class="sm mt12" style="text-align:center;font-size:13px">Only your availability is shared.<br>Event details stay private.</p></div></div>`});
 let SRC=new Set(['google']);
-V.sources=()=>({body:hdr('back','')+`<div class="h1 mt8">Where’s your schedule?</div><p class="sm mt8" style="font-size:15px">Pick one or more.</p>
- <div class="list mt24">${[['google','Google Calendar','ella.j@wustl.edu'],['apple','Calendars on this iPhone','iCloud, school Outlook, and more'],['inapp','In-app schedule','Tap the hours you’re busy each week']].map(([k,t,s])=>`<button class="li" data-a="src" data-k="${k}"><div class="grow"><div style="font-weight:600">${t}</div><div class="sm">${s}</div></div><span class="tog ${SRC.has(k)?'on':''}"></span></button>`).join('')}</div>`,
+V.sources=()=>({body:hdr('back','')+`<div class="h1 mt8">Set up your availability</div><p class="sm mt8" style="font-size:15px">Select one or more options.</p>
+ <div class="list mt24">${[['google','Google Calendar','ella.j@wustl.edu'],['apple','iPhone Calendars','iCloud, Outlook, and other connected calendars'],['inapp','In-app schedule','Manually enter your weekly busy hours.']].map(([k,t,s])=>`<button class="li" data-a="src" data-k="${k}"><div class="grow"><div style="font-weight:600">${t}</div><div class="sm"${k==='google'?' style="color:var(--pri)"':''}>${s}</div></div><span class="tog ${SRC.has(k)?'on':''}"></span></button>`).join('')}</div>`,
  foot:`<button class="btn" data-a="srcDone" ${SRC.size?'':'disabled'}>Continue</button>`});
 
 V.home=()=>{
  const need=DB.meetings.filter(m=>m.status==='proposed'&&m.responses[U]===null&&G(m.gid).members.includes(U));
  const occ=occurrences().filter(o=>!need.includes(o.m)),wkEnd=addD(DB.now,7);
  const thisWk=occ.filter(o=>o.d<=wkEnd),later=occ.filter(o=>o.d>wkEnd);
- const card=(o,rq)=>{const m=o.m,s=(rq||m.responses[U]===null)&&m.status==='proposed'&&m.deadline?{w:`Reply by ${DN[dow(m.deadline)]} ${ft(m.deadline.getHours()*60)}`,c:'s-turn'}:statusOf(m),turn=m.status==='proposed'&&m.responses[U]===null;
+ const card=(o,rq)=>{const m=o.m,s=(rq||m.responses[U]===null)&&m.status==='proposed'&&m.deadline?{w:`Respond by ${DN[dow(m.deadline)]}, ${ft(m.deadline.getHours()*60)}`,c:'s-turn'}:statusOf(m),turn=m.status==='proposed'&&m.responses[U]===null;
   return `<div class="mcard"><button style="display:block;width:100%" data-a="open" data-id="${m.id}">
    <div class="top1">${clubTag(m.gid)}<span class="status ${s.c}">${s.w}</span></div>
-   <div class="row2"><span class="t">${esc(m.title)}</span><span class="tm">${fr(m.start,m.dur)}</span></div>${progHTML(progState(m))}</button>
-   ${turn?`<div class="btnrow"><button class="btn sm" data-a="resp" data-id="${m.id}" data-v="yes">I can come</button><button class="btn sm ghost" data-a="resp" data-id="${m.id}" data-v="no">Can’t make it</button></div>`:''}</div>`};
+   <div class="row2"><span class="t">${esc(m.title)}</span><span class="tm">${fr(m.start,m.dur)}</span></div>${respHTML(m)}</button>
+   ${turn?`<div class="btnrow"><button class="btn sm" data-a="resp" data-id="${m.id}" data-v="yes">Accept</button><button class="btn sm ghost" data-a="resp" data-id="${m.id}" data-v="no">Can’t attend</button></div>`:''}</div>`};
  // agenda rail: big date on the left, that day's meetings on the right
  const section=list=>{const days=[];list.forEach(o=>{let d=days.find(x=>x.dk===o.dk);if(!d)days.push(d={dk:o.dk,d:o.d,items:[]});d.items.push(o)});
   return `<div class="rail">${days.map(d=>`<div class="rday"><div class="rdate"><b>${d.d.getDate()}</b><span>${DN[dow(d.d)]}</span></div><div class="ritems">${d.items.map(o=>card(o)).join('')}</div></div>`).join('')}</div>`};
- const digest=dow(DB.now)===6?`<button class="digest" data-a="go" data-v="digest">${i('spark','width:16px;height:16px;color:#F0A7C0')}<div style="flex:1"><div style="font-weight:700">Your Sunday digest</div><div class="sm">The week across ${myGroups().length} clubs, plus a heads-up</div></div>${i('chev')}</button>`:'';
- return {tab:'home',  body:`<div class="heroglow"><div class="orb o5"></div><div class="orb o6"></div></div><div class="top"></div><div class="hero"><div class="eyebrow">${DNL[dow(DB.now)]}, ${MNL[DB.now.getMonth()]} ${DB.now.getDate()}</div>
+/* digest removed */ const _digest=false&&dow(DB.now)===6?`<button class="digest" data-a="go" data-v="digest">${i('spark','width:16px;height:16px;color:#F0A7C0')}<div style="flex:1"><div style="font-weight:700">Your Sunday digest</div><div class="sm">The week across ${myGroups().length} clubs, plus a heads-up</div></div>${i('chev')}</button>`:'';
+ return {tab:'home',  body:`<div class="heroglow"><div class="orb o5"></div><div class="orb o6"></div></div><div class="top"></div><div class="hero"><div class="rowc"><div class="eyebrow" style="flex:1">${DNL[dow(DB.now)]}, ${MNL[DB.now.getMonth()]} ${DB.now.getDate()}</div><button class="newbtn" data-a="manual" aria-label="Schedule a meeting">${i('plus','width:16px;height:16px')}New meeting</button></div>
   <div class="display mt8">${thisWk.length} meeting${thisWk.length===1?'':'s'}<br><span>this week, Ella.</span></div>
-  <button class="cta mt24" data-a="manual"><span class="plus">${i('plus','width:22px;height:22px')}</span><span style="flex:1"><b>Schedule a meeting</b><small>Pick a group, a length, and when</small></span>${i('chev')}</button>
-  <form class="homeask mt12" data-f="homeAsk">${i('spark','width:16px;height:16px;color:var(--pri)')}<input id="homeAskIn" placeholder="Or just describe it" autocomplete="off"><button class="go" type="submit" aria-label="Find times">${i('arrow','width:16px;height:16px')}</button></form></div>
-  ${need.length?`<div class="sechead rowc"><span style="flex:1">Needs your reply</span></div><div class="ritems">${need.map(m=>card({m,d:parse(m.dates[0]),dk:m.dates[0]},true).replace('<div class="mcard">',`<div class="mcard reply"><div class="when">${fd(parse(m.dates[0]))}</div>`)).join('')}</div>`:''}
+ <form class="homeask mt16" data-f="homeAsk">${i('spark','width:16px;height:16px;color:var(--pri)')}<input id="homeAskIn" placeholder="Describe a meeting to get started…" autocomplete="off"><button class="go" type="submit" aria-label="Find times">${i('arrow','width:16px;height:16px')}</button></form></div>
+  ${need.length?`<div class="sechead">Awaiting your response</div><div class="ritems">${need.map(m=>`<div class="mcard reply"><button style="display:block;width:100%" data-a="open" data-id="${m.id}">${clubTag(m.gid)}<div class="t mt8" style="font-size:17px">${esc(m.title)}</div><div class="when2">${fd(parse(m.dates[0]))}, ${fr(m.start,m.dur)}</div>${respHTML(m)}</button><div class="rfoot"><span class="due">${m.deadline?`Respond by ${DN[dow(m.deadline)]}, ${ft(m.deadline.getHours()*60)}`:'Respond when you can'}</span><button class="btn sm ghost" data-a="resp" data-id="${m.id}" data-v="no">Can’t attend</button><button class="btn sm" data-a="resp" data-id="${m.id}" data-v="yes">Accept</button></div></div>`).join('')}</div>`:''}
   <div class="sechead">This week</div>
   ${thisWk.length?section(thisWk):`<p class="sm mt12">Nothing booked this week yet.</p>`}
-  ${digest}
   ${later.length?`<div class="sechead">Next week</div>${section(later)}`:''}`};
 };
 
@@ -700,7 +823,7 @@ V.digest=()=>{
  <div class="dcard mt16"><div class="t">${occ.length} meetings</div><div class="sm">${DNL[dow(days[busiest])]} is your busiest day.</div></div>
  ${need.map(o=>`<button class="dcard" data-a="open" data-id="${o.m.id}"><div class="t" style="color:#F0A7C0">Needs your answer</div><div class="sm">${esc(G(o.m.gid).name)} ${esc(o.m.title.toLowerCase())}, ${fd(o.d)}</div></button>`).join('')}
  ${heads?`<div class="dcard"><div class="t">Heads up</div><div class="sm">${esc(heads)}</div></div>`:''}
- <div style="margin-top:22px">${clubs.map(([g,n,k])=>`<div class="rowc" style="padding:7px 0"><span class="club" style="color:#fff">${gi(k,20)}${esc(g.name)}</span><span style="margin-left:auto;color:var(--nmute);font-size:14px">${n} meeting${n===1?'':'s'}</span></div>`).join('')}</div>`,
+ <div style="margin-top:24px">${clubs.map(([g,n,k])=>`<div class="rowc" style="padding:8px 0"><span class="club" style="color:#fff">${gi(k,20)}${esc(g.name)}</span><span style="margin-left:auto;color:var(--nmute);font-size:14px">${n} meeting${n===1?'':'s'}</span></div>`).join('')}</div>`,
  foot:`<button class="btn white" data-a="back">See my week</button>`};
 };
 
@@ -710,9 +833,9 @@ function resultsHTML(){
  const opt=(r,j)=>{const on=F.sel===r;const who=[...new Set(r.conf.map(c=>c[1]))];
   const st=[];G(F.gid).members.forEach(k=>st.push(who.includes(k)?'no':'y'));st.sort((a,b)=>a==='y'?-1:1);
   const label=!who.length?(wk?'All 4 weeks':'Everyone'):wk?(()=>{const n=new Set(r.conf.map(c=>c[0])).size;return who.length===1?`${cap(first(who[0]))} misses ${n} wk${n>1?'s':''}`:`${n} wks clash`})():who.length===1?`${cap(first(who[0]))} can’t make it`:`${who.length} can’t make it`;
-  return `<button class="opt ${on?'on':''}" data-a="pick" data-j="${j}"><div class="a"><span class="t">${wk?DNL[r.d]+'s':fd(parse(r.dates[0]))}</span><span class="tm">${fr(r.s,F.dur)}</span><span class="who" style="color:${who.length?'var(--mute)':'var(--pri)'}">${label}</span></div>${progHTML(st)}</button>`};
+  return `<button class="opt ${on?'on':''}" data-a="pick" data-j="${j}"><div class="a"><span class="t">${wk?DNL[r.d]+'s':fd(parse(r.dates[0]))}</span><span class="tm">${fr(r.s,F.dur)}</span><span class="who" style="color:${who.length?'var(--mute)':'var(--pri)'}">${label}</span></div>${freeHTML(F.gid,who)}</button>`};
  const all=[...R.good,...R.close];
- let h=R.none?`<div class="nofit"><span class="ic">!</span><div><b>No time works for everyone</b><p>Here are the closest options. Pick one, or try a suggestion below.</p></div></div><div class="lbl">Closest options</div>`:`<div class="lbl">Best times, from ${n} calendars</div>`;
+ let h=R.none?`<div class="nofit"><span class="ic">!</span><div><b>No time works for everyone</b><p>Here are the closest options. Pick one, or try a suggestion below.</p></div></div><div class="lbl">Closest options</div>`:`<div class="lbl">Suggested times across ${n} calendars</div>`;
  if(F.applied)h+=`<div class="note" style="margin:0 0 12px">${i('spark','width:16px;height:16px;color:var(--pri)')}<span>${esc(F.applied)}</span></div>`;
  
  h+=all.map((r,j)=>opt(r,j)).join('');
@@ -726,72 +849,84 @@ function search(){F.res=findTimes(F);F.sel=F.res.good[0]||null;F.alts=F.res.none
 function dueDates(d0){const out=[];for(let d=addD(DB.now,0);d<d0;d=addD(d,1)){const x=new Date(d);x.setHours(20);if(x>DB.now)out.push(ymd(d))}return out}
 const proposeFoot=()=>F.sel?`<button class="btn" data-a="proposeSheet">Propose ${F.type==='weekly'?DNL[F.sel.d]+'s':fd(parse(F.sel.dates[0]))}, ${fr(F.sel.s,F.dur)}</button>`:`<button class="btn" disabled>Pick a time</button>`;
 V.typeit=()=>({body:hdr('x','New meeting')+`<div class="bubble mt8">${esc(F.text)}</div>
- <div class="rowc mt24">${i('spark','width:16px;height:16px;color:var(--pri)')}<span style="font-weight:600">Here’s what I understood</span><span class="sm" style="margin-left:auto">Tap to change</span></div>
+ <div class="rowc mt24">${i('spark','width:16px;height:16px;color:var(--pri)')}<span style="font-weight:600">Here’s what I understood</span><span class="sm" style="margin-left:auto">Tap to edit</span></div>
  <div class="chips mt12">${chipsOf(F).map(([k,v])=>`<button class="chip soft" data-a="edit" data-k="${k}">${k==='group'?gi(F.gid,18):''}${esc(v)}</button>`).join('')}</div>${resultsHTML()}`,foot:proposeFoot()});
 
 /* ---- step by step ---- */
 const ctl={
  group:()=>`<div class="chips">${ownGroups().map(([k,g])=>`<button class="chip ${F.gid===k?'on':''}" data-a="setGroup" data-k="${k}">${gi(k,20)}${esc(g.name)}</button>`).join('')}</div>`,
- title:()=>`<input class="field" id="titleIn" data-in="title" value="${esc(F.title)}" placeholder="e.g. Weekly sync">`,
+ title:()=>`<input class="field" id="titleIn" data-in="title" value="${esc(F.title)}" placeholder="e.g., Weekly sync">`,
  dur:()=>`<div class="seg">${DURS.map(([l,v])=>`<button class="${F.dur===v?'on':''}" data-a="set" data-k="dur" data-v="${v}">${l}</button>`).join('')}</div>`,
  days:()=>`<div class="days">${'MTWTFSS'.split('').map((d,j)=>`<button class="${F.days[j]?'on':''}" data-a="day" data-j="${j}">${d}</button>`).join('')}</div>`,
  hours:()=>`<div class="hrs"><select class="field" data-sel="from">${HOURS.map(h=>`<option value="${h}" ${h===F.from?'selected':''}>${ft(h)}</option>`).join('')}</select><span class="sm">to</span><select class="field" data-sel="to">${HOURS.map(h=>`<option value="${h}" ${h===F.to?'selected':''}>${ft(h)}</option>`).join('')}</select></div>`,
- week:()=>`<button class="card rowc" data-a="weekly"><div style="flex:1"><div style="font-weight:600">Repeats every week</div><div class="sm">${F.type==='weekly'?'We’ll check the next 4 weeks. Turn off for a one-time meeting.':'One-time meeting'}</div></div><span class="tog ${F.type==='weekly'?'on':''}"></span></button>
-  <div class="chips mt12">${[0,1,2].map(n=>`<button class="chip ${F.week===n?'on':''}" data-a="set" data-k="week" data-v="${n}">${n===0?'This week':n===1?'Next week':'Week of '+md(weekMonday(n))}</button>`).join('')}</div>`
+ week:(only)=>`<div class="chips">${[0,1,2].map(n=>`<button class="chip ${F.week===n?'on':''}" data-a="set" data-k="week" data-v="${n}">${DN[dow(weekMonday(n))]}, ${md(weekMonday(n))}</button>`).join('')}</div>${only?'':repeatRow()}`,
+ repeat:()=>repeatRow()
 };
-const LBL={group:'Which group (you organize)',title:'Meeting name',dur:'How long',days:'Which days',hours:'Between',week:'How often, and starting when'};
-V.manual=()=>({body:hdr('x','Schedule a meeting')+(F.fixed?`<div class="card rowc mt8">${gi(F.gid,36)}<div style="flex:1"><div class="sm">For</div><div class="t">${esc(G(F.gid).name)}</div></div></div>`:'')+(F.fixed?['title','dur','days','hours','week']:['group','title','dur','days','hours','week']).map(k=>`<span class="lbl">${LBL[k]}</span>${ctl[k]()}`).join('')+
- `<button class="rowc link mt24" style="margin:24px auto 0;display:flex" data-a="toType">${i('spark','width:15px;height:15px')}Or describe it in a few words</button>`,
- foot:`<button class="btn" data-a="find" ${F.gid&&F.days.some(x=>x)&&F.to>F.from?'':'disabled'}>${F.gid?'Find times':'Choose a group first'}</button>`});
-V.results=()=>({body:hdr('back','Suggested times')+`<div class="chips mt8">${chipsOf(F).map(([k,v])=>`<span class="chip soft">${k==='group'?gi(F.gid,18):''}${esc(v)}</span>`).join('')}</div>${resultsHTML()}`,foot:proposeFoot()});
+const repeatRow=()=>`<button class="card rowc mt12" data-a="weekly"><div style="flex:1"><div style="font-weight:600">Repeat weekly</div><div class="sm">${F.type==='weekly'?'Checks availability for the next 4 weeks':'One-time meeting'}</div></div><span class="tog ${F.type==='weekly'?'on':''}"></span></button>`;
+const LBL={group:'Select a group',title:'Meeting title',dur:'Duration',days:'Preferred days',hours:'Time range',week:'Start date'};
+V.manual=()=>({body:hdr('x','')+`<div class="h1 light">New meeting</div><button class="promptlink" data-a="toType">${i('spark','width:15px;height:15px')}Schedule with a prompt</button>`+(F.fixed?`<div class="card rowc mt8">${gi(F.gid,36)}<div style="flex:1"><div class="sm">For</div><div class="t">${esc(G(F.gid).name)}</div></div></div>`:'')+(F.fixed?['title','dur','week','days','hours']:['group','title','dur','week','days','hours']).map(k=>`<span class="lbl">${LBL[k]}</span>${ctl[k]()}`).join('')+
+ '',
+ foot:`<button class="btn" data-a="find" ${F.gid&&F.days.some(x=>x)&&F.to>F.from?'':'disabled'}>${F.gid?'Find available times':'Select a group first'}</button>`});
+let SCANT;function scanThen(){clearTimeout(SCANT);go('scan');SCANT=setTimeout(()=>{if(cur().s==='scan'){search();go('results',{},true)}},2700)}
+V.scan=()=>{const ms=G(F.gid).members;return {body:hdr('back','')+`<div class="scan"><div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div class="h1 light mt24">Checking ${ms.length} calendars</div><p class="sm mt8" style="font-size:15px">Finding times that work for everyone in ${esc(G(F.gid).name)}</p>
+ <div class="card scanlist mt24">${ms.map((k,j)=>`<div class="srow" style="--d:${(.45+j*.45).toFixed(2)}s"><span class="av">${ini(k)}</span><span class="nm">${esc(P(k).name)}${k===U?' (you)':''}</span><span class="st"><span class="w">Checking…</span><span class="ok">Checked</span></span></div>`).join('')}</div></div>`}};
+V.results=()=>({body:hdr('back','Suggested times')+(()=>{const c=Object.fromEntries(chipsOf(F));return `<div class="card sumc mt8"><div class="sumh">${gi(F.gid,34)}<div><div class="sm">${esc(c.group)}</div><div class="st">${esc(c.title)}</div></div></div><dl class="suml"><div><dt>Duration</dt><dd>${esc(c.dur)}</dd></div><div><dt>Days</dt><dd>${esc(c.days)}</dd></div><div><dt>Time range</dt><dd>${esc(c.hours)}</dd></div><div><dt>${F.type==='weekly'?'Repeats':'Week'}</dt><dd>${esc(c.week)}</dd></div></dl></div>`})()+`${resultsHTML()}`,foot:proposeFoot()});
 
 /* ---- meeting ---- */
 V.meeting=({id})=>{const m=DB.meetings.find(x=>x.id===id);if(!m)return V.home();
  if(m.status==='booked')return V.booked({id,quiet:true});
  const s=statusOf(m),c=counts(m),r=m.responses,mine=m.by===U;
  const pend=Object.keys(r).filter(k=>r[k]===null&&k!==U);
- const ppl=Object.keys(r).map(k=>`<div class="li"><div class="av">${ini(k)}</div><div class="grow" style="font-weight:500">${esc(P(k).name)}${k===U?' (you)':''}</div>${r[k]==='yes'?'<span class="yes">Can come</span>':r[k]==='no'?'<span class="nope">Can’t make it</span>':'<span class="pend">No reply yet</span>'}</div>`).join('');
+ const ppl=Object.keys(r).map(k=>`<div class="li"><div class="av">${ini(k)}</div><div class="grow" style="font-weight:500">${esc(P(k).name)}${k===U?' (you)':''}</div>${r[k]==='yes'?'<span class="yes">Accepted</span>':r[k]==='no'?'<span class="nope">Can’t attend</span>':'<span class="pend">No response yet</span>'}</div>`).join('');
  let foot='';
- if(r[U]===null)foot=`<button class="btn" data-a="resp" data-id="${m.id}" data-v="yes">I can come</button><button class="btn ghost" data-a="resp" data-id="${m.id}" data-v="no">Can’t make it</button>`;
+ if(r[U]===null)foot=`<button class="btn" data-a="resp" data-id="${m.id}" data-v="yes">Accept</button><button class="btn ghost" data-a="resp" data-id="${m.id}" data-v="no">Can’t attend</button>`;
  else if(c.no&&mine)foot=`<button class="btn" data-a="again" data-id="${m.id}">Find another time</button>`;
  else if(pend.length)foot=`<button class="btn" data-a="nudge" data-id="${m.id}">Nudge ${pend.length===1?first(pend[0]):pend.length+' people'} now</button>`;
  return {body:`<div class="band"><div class="top"></div><div class="hdr"><button class="ib" data-a="back">${i('back')}</button></div>
   <div class="mt8">${clubTag(m.gid)}</div><div class="h1 mt8" style="font-size:30px">${esc(m.title)}</div><div class="sm mt8" style="font-size:16px">${when(m)}</div>
-  <div class="rowc mt24"><span class="h2 ${s.c==='s-turn'?'s-turn':''}" style="flex:1">${s.w}</span><span class="sm" style="font-weight:600;font-size:15px">${c.yes} of ${c.n}</span></div><div class="mt12">${progHTML(progState(m),true)}</div></div>
+  <div class="mt24">${respHTML(m,true)}</div></div>
   <div class="list mt16">${ppl}</div>
-  ${pend.length?`<div class="card mt12"><div class="rowc">${i('spark','width:16px;height:16px;color:var(--pri)')}<span style="font-weight:700;flex:1">Smart nudge</span><button class="tog ${m.nudge?'on':''}" data-a="nudgeTog" data-id="${m.id}"></button></div><p class="sm mt8">${m.nudge?`I’ll remind ${listNames(pend)} tonight at 7, when replies usually come in.`:'Off. No automatic reminders.'}</p></div>`:''}
+  ${pend.length?`<div class="card mt12"><div class="rowc">${i('spark','width:16px;height:16px;color:var(--pri)')}<span style="font-weight:700;flex:1">Smart nudge</span><button class="tog ${m.nudge?'on':''}" data-a="nudgeTog" data-id="${m.id}"></button></div><p class="sm mt8">${m.nudge?`I’ll remind ${listNames(pend)} today at 12 PM.`:'Off. No automatic reminders.'}</p></div>`:''}
   ${m.deadline?`<p class="sm mt16" style="padding:0 4px">Replies due ${fd(m.deadline)} at ${ft(m.deadline.getHours()*60)}${m.autoBook?'. Books itself then if no one declines.':'.'}</p>`:''}`,foot};
 };
-V.booked=({id,quiet})=>{const m=DB.meetings.find(x=>x.id===id);const r=m.responses;const SRCL={google:'Google',apple:'iPhone',inapp:'In-app'};
- return {body:`${quiet?'':'<div class="bglow"><div class="orb o3"></div><div class="orb o4"></div></div>'}<div class="top"></div><div class="hdr"><button class="ib" data-a="${quiet?'back':'home'}">${i(quiet?'back':'x')}</button></div>
-  <div class="mt16">${clubTag(m.gid)}</div><div class="bigword mt16">Booked.</div><div class="h2 mt16" style="font-weight:600">${esc(m.title)}</div><div class="sm mt8" style="font-size:17px">${when(m)}</div>
-  <div class="mt24" style="font-weight:600;font-size:15px">${Object.keys(r).length} of ${Object.keys(r).length} can come</div><div class="mt12">${progHTML(progState(m),true)}</div>
-  <div class="card mt24"><div style="font-weight:700;font-size:16px">Added to everyone’s calendar</div><div class="mt12" style="display:grid;grid-template-columns:1fr 1fr;gap:10px 16px">${Object.keys(r).map(k=>`<div><span style="font-weight:500;margin-right:8px">${esc(P(k).name.split(' ')[0])}</span><span class="sm">${SRCL[P(k).sources[0]]}</span></div>`).join('')}</div></div>`,
-  foot:quiet?'':`<button class="btn" data-a="home">Back to my week</button>`};
+V.booked=({id,quiet})=>{const m=DB.meetings.find(x=>x.id===id);const r=m.responses,ks=Object.keys(r);const SRCL={google:'Google Calendar',apple:'iPhone Calendar',inapp:'In-app Calendar'};
+ return {body:`${quiet?'':'<div class="bglow"><div class="orb o3"></div><div class="orb o4"></div></div>'}<div class="top"></div><div class="hdr"><button class="ib" data-a="${quiet?'back':'home'}" aria-label="Close">${i(quiet?'back':'x')}</button></div>
+  <div class="mt8">${clubTag(m.gid)}</div>
+  <div class="h1 mt12" style="color:var(--pri)">Meeting confirmed</div>
+  <div class="t mt16" style="font-size:17px">${esc(m.title)}</div>
+  <div class="when2" style="font-size:15px">${when(m)}</div>
+  <div class="mt24" style="font-weight:600;font-size:15px">${ks.length} of ${ks.length} attending</div>
+  <div class="avrow mt12">${ks.map(k=>`<span class="av">${ini(k)}</span>`).join('')}</div>
+  <div class="gsec" style="margin-top:24px">Added to everyone’s calendar</div>
+  <div class="list caltbl">${ks.map(k=>`<div class="li"><span style="font-weight:600;min-width:56px">${esc(P(k).name.split(' ')[0])}</span><span class="sm">${SRCL[P(k).sources[0]]}</span></div>`).join('')}</div>`,
+  foot:`<button class="btn" data-a="${quiet?'back':'home'}">Done</button>`};
 };
 
 /* ---- groups ---- */
 V.groups=()=>({tab:'groups',body:`<div class="top"></div><div class="h1 mt8">Groups</div>
- ${reqCount()?`<div class="sechead rowc" style="margin-top:20px"><span style="flex:1">Requests</span></div><div class="list">${DB.invites.map(v=>`<div class="li">${gi(v.gid,34)}<div class="grow"><div style="font-weight:600">${esc(G(v.gid).name)}</div><div class="sm">${esc(P(v.from).name.split(' ')[0])} invited you. Joining shares your free/busy with this group.</div></div><button class="link" style="color:var(--mute);margin-right:10px" data-a="declineInv" data-k="${v.gid}">Decline</button><button class="btn sm" data-a="joinInv" data-k="${v.gid}">Join</button></div>`).join('')}${DB.requests.map(k=>`<div class="li"><div class="av">${ini(k)}</div><div class="grow"><div style="font-weight:600">${esc(P(k).name)}</div><div class="sm">Wants to be friends</div></div><button class="link" style="color:var(--mute);margin-right:10px" data-a="declineF" data-k="${k}">Decline</button><button class="btn sm" data-a="acceptF" data-k="${k}">Accept</button></div>`).join('')}</div>`:''}
- <div class="mt16">${myGroups().map(([k,g])=>{const nx=DB.meetings.filter(m=>m.gid===k&&m.status!=='cancelled').sort((a,b)=>a.dates[0]<b.dates[0]?-1:1)[0];
+${DB.requests.length?`<div class="gsec">Friend requests (${DB.requests.length})</div><div class="list">${DB.requests.map(k=>`<div class="li"><div class="av">${ini(k)}</div><div class="grow" style="font-weight:600">${esc(P(k).name)}</div><button class="link" style="color:var(--mute);margin-right:12px" data-a="declineF" data-k="${k}">Decline</button><button class="btn sm" data-a="acceptF" data-k="${k}">Accept</button></div>`).join('')}</div>`:''}
+ ${DB.invites.length?`<div class="gsec">Group invites (${DB.invites.length})</div><div class="list">${DB.invites.map(v=>`<div class="li">${gi(v.gid,34)}<div class="grow" style="font-weight:600">${esc(G(v.gid).name)}</div><button class="link" style="color:var(--mute);margin-right:12px" data-a="declineInv" data-k="${v.gid}">Decline</button><button class="btn sm" data-a="joinInv" data-k="${v.gid}">Join</button></div>`).join('')}</div>`:''}
+ <div class="gsec">My groups (${myGroups().length})</div>
+ <div>${myGroups().map(([k,g])=>{const nx=DB.meetings.filter(m=>m.gid===k&&m.status!=='cancelled').sort((a,b)=>a.dates[0]<b.dates[0]?-1:1)[0];
   return `<button class="card rowc" data-a="group" data-k="${k}"><span class="club" style="flex:1;color:var(--ink);font-weight:600;font-size:16px">${gi(k,32)}<span>${esc(g.name)}${g.owner===U?'<span class="orgtag">Organizer</span>':''}</span></span><span class="sm">${g.members.length} people</span>${i('chev','color:var(--faint)')}</button>`}).join('')}</div>
  <button class="btn line mt16" data-a="go" data-v="newgroup">${i('plus','width:18px;height:18px')}New group</button>
- <div class="lbl" style="margin-top:32px;font-size:15px;color:var(--ink);font-weight:700">Friends</div>
+ <div class="gsec">Friends</div>
  <button class="card rowc" data-a="go" data-v="friends"><div class="avs">${alpha(DB.friends).slice(0,4).map(k=>`<div class="av">${ini(k)}</div>`).join('')}</div><div style="flex:1"><div style="font-weight:600">${DB.friends.length} friends</div><div class="sm">${DB.requests.length?`<span style="color:var(--acc);font-weight:600">${DB.requests.length} friend request${DB.requests.length>1?'s':''}</span>`:'Only friends can be added to groups'}</div></div>${i('chev','color:var(--faint)')}</button>
- <div class="lbl" style="margin-top:32px;font-size:15px;color:var(--ink);font-weight:700">Your calendars</div>
+ <div class="gsec">Your calendars</div>
  <div class="list">${[['google','Google Calendar'],['apple','Calendars on this iPhone'],['inapp','In-app schedule']].map(([k,t])=>`<div class="li"><div class="grow" style="font-weight:500">${t}</div>${k==='inapp'?`<button class="link" data-a="go" data-v="grid">${P(U).sources.includes('inapp')?'Edit':'Set up'}</button>`:`<button class="tog ${P(U).sources.includes(k)?'on':''}" data-a="srcTog" data-k="${k}"></button>`}</div>`).join('')}</div>
- <p class="sm mt12" style="padding:0 4px">Groups only see when you’re busy, never what you’re doing.</p>`});
+ <p class="sm mt12" style="padding:0 4px">Groups can see your availability, but your event details stay private.</p>`});
 V.group=({k})=>{const g=G(k);const ms=DB.meetings.filter(m=>m.gid===k&&m.status!=='cancelled');
  return {body:hdr('back','')+`${clubTag(k)}<div class="h1 mt8">${esc(g.name)}</div>
- ${ms.length?`<span class="lbl">Meetings</span>${ms.map(m=>{const s=statusOf(m);return `<button class="card mcard" data-a="open" data-id="${m.id}"><div class="top1"><span class="sm">${when(m)}</span><span class="status ${s.c}">${s.w}</span></div><div class="row2"><span class="t">${esc(m.title)}</span></div>${progHTML(progState(m))}</button>`}).join('')}`:''}
- <div class="rowc" style="margin:22px 4px 10px"><span class="sm" style="font-weight:600;flex:1">Members</span>${g.owner===U?`<button class="link" data-a="addToGroup" data-k="${k}">+ Add friends</button>`:''}</div><div class="list">${g.members.map(p=>`<div class="li"><div class="av">${ini(p)}</div><div class="grow" style="font-weight:500">${esc(P(p).name)}${p===U?' (you)':''}</div>${p===g.owner?'<span class="sm">Organizer</span>':''}</div>`).join('')}</div>`,
+ ${ms.length?`<span class="lbl">Meetings</span>${ms.map(m=>{const s=statusOf(m);return `<button class="card mcard" data-a="open" data-id="${m.id}"><div class="top1"><span class="sm">${when(m)}</span><span class="status ${s.c}">${s.w}</span></div><div class="row2"><span class="t">${esc(m.title)}</span></div>${respHTML(m)}</button>`}).join('')}`:''}
+ <div class="rowc" style="margin:24px 4px 8px"><span class="sm" style="font-weight:600;flex:1">Members</span>${g.owner===U?`<button class="link" data-a="addToGroup" data-k="${k}">+ Add members</button>`:''}</div><div class="list">${g.members.map(p=>`<div class="li"><div class="av">${ini(p)}</div><div class="grow" style="font-weight:500">${esc(P(p).name)}${p===U?' (you)':''}</div>${p===g.owner?'<span class="sm">Organizer</span>':''}</div>`).join('')}</div>`,
  foot:g.owner===U?`<button class="btn" data-a="manualFor" data-k="${k}">Schedule for ${esc(g.name)}</button>`:`<p class="sm" style="text-align:center">${esc(P(g.owner).name.split(' ')[0])} organizes this group, so only they can schedule meetings or add people.</p>`};
 };
 let NG=null;
 V.newgroup=()=>{if(!NG)NG={name:'',on:new Set(),icon:'users',manual:false};const ppl=alpha(DB.friends);
  return {body:hdr('x','New group')+`<span class="lbl">Group name</span><input class="field" id="ngIn" data-in="ngname" value="${esc(NG.name)}" placeholder="e.g. Hackathon team">
- <div class="rowc mt12"><span class="gicon big" id="ngIcon">${i(NG.icon,'width:22px;height:22px')}</span><div style="flex:1"><div style="font-weight:600;font-size:14px">Group icon</div><div class="sm" id="ngIconNote">${NG.manual?'Chosen by you':`${i('spark','width:11px;height:11px;color:var(--pri);vertical-align:-1px')} Picked from the name`}</div></div><button class="btn sm ghost" data-a="iconSheet">Change</button></div>
- <div class="rowc" style="margin:22px 4px 10px"><span class="sm" style="font-weight:600;flex:1">Add friends</span><button class="link" data-a="go" data-v="friends">Find more friends</button></div><div class="list">${ppl.map(k=>`<button class="li" data-a="ngp" data-k="${k}"><div class="av">${ini(k)}</div><div class="grow" style="font-weight:500">${esc(P(k).name)}</div><span class="tog ${NG.on.has(k)?'on':''}"></span></button>`).join('')}</div><p class="sm mt12" style="padding:0 4px">Only friends can be added. Each person agrees to share their free/busy times when they join.</p>`,
+ <div class="rowc mt12"><span class="gicon big" id="ngIcon">${i(NG.icon,'width:22px;height:22px')}</span><div style="flex:1"><div class="rowc" style="gap:6px;font-weight:600;font-size:14px">${NG.manual?'':i('spark','width:12px;height:12px;color:var(--pri)')}Group icon</div><div class="sm" id="ngIconNote" style="white-space:nowrap;font-size:12px">${NG.manual?'Chosen by you':'Suggested based on group name'}</div></div><button class="btn sm ghost" data-a="iconSheet">Change</button></div>
+ <div class="rowc" style="margin:24px 4px 8px"><span class="sm" style="font-weight:600;flex:1">Add members</span><button class="link" data-a="go" data-v="friends">Find friends</button></div><div class="list">${ppl.map(k=>`<button class="li" data-a="ngp" data-k="${k}"><div class="av">${ini(k)}</div><div class="grow" style="font-weight:500">${esc(P(k).name)}</div><span class="tog ${NG.on.has(k)?'on':''}"></span></button>`).join('')}</div><p class="sm mt12" style="padding:0 4px">Only friends can join the group. Members agree to share their availability when they join.</p>`,
  foot:`<button class="btn" data-a="ngCreate" ${NG.name.trim()&&NG.on.size?'':'disabled'}>Create group</button>`};
 };
 let FQ='';
@@ -801,23 +936,24 @@ V.friends=()=>{const q=FQ.trim().toLowerCase().replace(/^@/,'');
  const row=(k,right)=>`<div class="li"><div class="av">${ini(k)}</div><div class="grow"><div style="font-weight:600">${esc(P(k).name)}</div><div class="sm">${handle(k)}</div></div>${right}</div>`;
  return {body:hdr('back','Friends')+`<div class="card rowc mt8" style="background:var(--tint)"><div style="flex:1"><div class="sm">Your username</div><div style="font-weight:700;font-size:17px">${handle(U)}</div></div><button class="btn sm" data-a="shareHandle">Share</button></div>
  <span class="lbl">Add a friend</span><input class="field" id="frq" data-in="frq" value="${esc(FQ)}" placeholder="Search by name or @username" autocomplete="off">
- ${q?`<div class="list mt12">${found.length?found.map(k=>row(k,DB.sent.includes(k)?'<span class="pend">Requested</span>':DB.requests.includes(k)?`<button class="btn sm" data-a="acceptF" data-k="${k}">Accept</button>`:`<button class="btn sm" data-a="addF" data-k="${k}">Add</button>`)).join(''):`<p class="sm" style="padding:14px 0">No one found for “${esc(FQ)}”.</p>`}</div>`:''}
+ ${q?`<div class="list mt12">${found.length?found.map(k=>row(k,DB.sent.includes(k)?'<span class="pend">Requested</span>':DB.requests.includes(k)?`<button class="btn sm" data-a="acceptF" data-k="${k}">Accept</button>`:`<button class="btn sm" data-a="addF" data-k="${k}">Add</button>`)).join(''):`<p class="sm" style="padding:12px 0">No one found for “${esc(FQ)}”.</p>`}</div>`:''}
  ${DB.requests.length?`<span class="lbl" style="color:var(--acc)">Friend requests</span><div class="list">${DB.requests.map(k=>row(k,`<button class="link" style="color:var(--mute);margin-right:12px" data-a="declineF" data-k="${k}">Decline</button><button class="btn sm" data-a="acceptF" data-k="${k}">Accept</button>`)).join('')}</div>`:''}
  <span class="lbl">Your friends (${DB.friends.length})</span><div class="list">${alpha(DB.friends).map(k=>row(k,'')).join('')}</div>`};
 };
 const hr12=h=>h%12||12;
+const slotLbl=h=>{const a=h<12?'AM':'PM',b=(h+1)<12||(h+1)===24?'AM':'PM';return a===b?`${hr12(h)}–${hr12(h+1)} ${a}`:`${hr12(h)} ${a}–${hr12(h+1)} ${b}`};
 V.grid=()=>{const p=P(U),H=[8,9,10,11,12,13,14,15,16,17,18,19,20,21];
- return {body:hdr('back','In-app schedule')+`<div class="h2 mt8">When are you busy?</div><p class="sm mt8">Tap your usual classes and work. It repeats every week. Each box is one hour, so the 4–5p box means 4:00 to 5:00 PM.</p>
- <div class="card mt16" style="padding:14px"><div class="grid"><div></div>${DN.slice(0,5).map(d=>`<div class="h">${d}</div>`).join('')}${H.map(h=>`<div class="tm">${hr12(h)}${h<12&&h+1>=12?'a':''}–${hr12(h+1)}${h+1>=12?'p':'a'}</div>`+[0,1,2,3,4].map(d=>`<button class="${p.grid.includes(d+'-'+h)?'on':''}" data-a="cell" data-k="${d}-${h}"></button>`).join('')).join('')}</div></div>`,
+ return {body:hdr('back','In-app schedule')+`<div class="h2 mt8">When are you busy?</div><p class="sm mt8">Select the hours you’re usually unavailable. Each slot represents one hour and repeats weekly.</p>
+ <div class="card mt16" style="padding:16px"><div class="grid"><div></div>${DN.slice(0,5).map(d=>`<div class="h">${d}</div>`).join('')}${H.map(h=>`<div class="tm">${slotLbl(h)}</div>`+[0,1,2,3,4].map(d=>`<button class="${p.grid.includes(d+'-'+h)?'on':''}" data-a="cell" data-k="${d}-${h}"></button>`).join('')).join('')}</div></div>`,
  foot:`<button class="btn" data-a="saveGrid">Save schedule</button>`};
 };
 
 /* =========================== sheets =========================== */
 function sheetHTML(){const s=SHEET;
  if(s.t==='addto'){const g=G(s.k),cand=alpha(DB.friends.filter(k=>!g.members.includes(k)));
-  return `<div class="t" style="text-align:center">Add friends to ${esc(g.name)}</div>${cand.length?`<div class="list mt16">${cand.map(k=>`<button class="li" data-a="addMember" data-k="${k}"><div class="av">${ini(k)}</div><div class="grow" style="font-weight:600">${esc(P(k).name)}</div><span class="link">Add</span></button>`).join('')}</div>`:`<p class="sm mt16" style="text-align:center">All your friends are already in this group.</p>`}<button class="btn ghost mt16" data-a="go" data-v="friends">Find more friends</button>`}
+  return `<div class="t" style="text-align:center">Add members to ${esc(g.name)}</div>${cand.length?`<div class="list mt16">${cand.map(k=>`<button class="li" data-a="addMember" data-k="${k}"><div class="av">${ini(k)}</div><div class="grow" style="font-weight:600">${esc(P(k).name)}</div><span class="link">Add</span></button>`).join('')}</div>`:`<p class="sm mt16" style="text-align:center">All your friends are already in this group.</p>`}<button class="btn ghost mt16" data-a="go" data-v="friends">Find friends</button>`}
  if(s.t==='icon')return `<div class="t" style="text-align:center">Choose an icon</div><p class="sm mt8" style="text-align:center">${i('spark','width:12px;height:12px;color:var(--pri);vertical-align:-1px')} Suggested for “${esc(NG.name||'your group')}”: highlighted</p><div class="igrid mt16">${GICONS.map(ic=>`<button class="${NG.icon===ic?'on':''} ${autoIcon(NG.name)===ic?'sug':''}" data-a="pickIcon" data-v="${ic}">${i(ic,'width:22px;height:22px')}</button>`).join('')}</div><button class="btn mt16" data-a="closeSheet">Done</button>`;
- if(s.t==='edit')return `<div class="t" style="text-align:center">${LBL[s.k]}</div><div class="mt16">${ctl[s.k]()}</div><button class="btn mt24" data-a="editDone">Done</button>`;
+ if(s.t==='edit')return `<div class="t" style="text-align:center">${LBL[s.k]}</div><div class="mt16">${ctl[s.k](true)}</div><button class="btn mt24" data-a="editDone">Done</button>`;
  if(s.t==='propose'){const r=F.sel,wk=F.type==='weekly',d0=parse(r.dates[0]);
   const opts=dueDates(d0).slice(-3);
   if(!s.dk||!opts.includes(s.dk))s.dk=opts[opts.length-1];
@@ -835,20 +971,20 @@ function sheetHTML(){const s=SHEET;
 
 const EXAMPLES=['CSE 330 sync every week','CSE 330 mornings this week','Bouldering this weekend, 2 hrs','Climbing Club evenings, 2 hrs'];
 let ASKT='';
-const TILES=[['group','Group'],['title','Meeting'],['dur','Length'],['days','Days'],['hours','Hours'],['week','Week']];
-function tileVal(k){const c=Object.fromEntries(chipsOf(F));return c[k]}
+const TILES=[['group','Group'],['title','Meeting title'],['dur','Duration'],['week','Start date'],['days','Preferred days'],['hours','Time range']];
+function tileVal(k){if(k==='week')return `${DN[dow(weekMonday(F.week))]}, ${md(weekMonday(F.week))}`;const c=Object.fromEntries(chipsOf(F));return c[k]}
 function askOut(){
- if(ASKT.trim().length<4||!F)return `<div class="sm" style="margin:28px 4px 12px">Try one</div><div class="suggs">${EXAMPLES.map((x,j)=>`<button class="sugg" data-a="ex" data-j="${j}">${esc(x)}</button>`).join('')}</div>`;
+ if(ASKT.trim().length<4||!F)return `<div class="sm" style="margin:24px 4px 8px">Try one</div><div class="suggs">${EXAMPLES.map((x,j)=>`<button class="sugg" data-a="ex" data-j="${j}">${esc(x)}</button>`).join('')}</div>`;
  if(F.blocked)return `<div class="note warn mt24">${i('x','width:16px;height:16px;margin-top:1px')}<span>Only ${esc(P(G(F.blocked).owner).name.split(' ')[0])} can schedule for ${esc(G(F.blocked).name)}, since they organize it. You can schedule for ${ownGroups().map(([k,g])=>esc(g.name)).join(' or ')}.</span></div>`;
- return `<div class="rowc" style="margin:28px 4px 12px"><span class="sm" style="flex:1">Filled in for you</span><span class="sm">Tap to change</span></div>
- <div class="tiles">${TILES.map(([k,l])=>`<button class="tile" data-a="edit" data-k="${k}"><small>${l}</small><b>${k==='group'?gi(F.gid,18):''}${esc(tileVal(k))}</b></button>`).join('')}</div>${resultsHTML()}`;
+ return `<div class="rowc" style="margin:24px 4px 8px"><span class="sm" style="flex:1">Meeting details</span><span class="sm">Tap to edit</span></div>
+ <div class="tiles">${TILES.map(([k,l])=>`<button class="tile" data-a="edit" data-k="${k}"><small>${l}</small><b>${k==='group'?gi(F.gid,18):''}<span class="tv">${esc(tileVal(k))}</span></b></button>`).join('')}</div>${repeatRow()}`;
 }
 V.ask=()=>({body:`<div class="top"></div><div class="hdr"><button class="ib" data-a="back">${i('back')}</button><span class="ttl"></span><span class="ib ph"></span></div>
  <div class="h1 light mt8">Quick schedule</div>
- <p class="sm mt8" style="font-size:15px">We fill in the details and find times as you type.</p>
+ <p class="sm mt8" style="font-size:15px">Enter your meeting details to find available times.</p>
  <label class="flabel mt24" for="askIn">Describe your meeting</label><form class="hl" data-f="ask">${i('spark','width:16px;height:16px;color:var(--pri)')}<input id="askIn" placeholder="e.g. Design Club review next week, 1 hr" autocomplete="off" value="${esc(ASKT)}">${ASKT?`<button type="button" class="clear" data-a="askClear">Clear</button>`:''}</form>
  ${askOut()}`,
- foot:F&&ASKT.trim().length>=4?proposeFoot():'',
+ foot:F&&ASKT.trim().length>=4?(F.blocked?'':`<button class="btn" data-a="confirmAsk">Confirm details</button>`):'',
  after:()=>{if(!ASKT){setTimeout(()=>{const x=$('#askIn');x&&x.focus()},250)}}});
 const askRun=()=>{F={...parseAsk(ASKT),live:true};if(!F.blocked)search();else{F.res=null;F.sel=null}};
 let ASKD;function askChanged(v){ASKT=v;clearTimeout(ASKD);ASKD=setTimeout(()=>{if(ASKT.trim().length>=4)askRun();else F=null;rerender()},220)}
@@ -882,7 +1018,8 @@ const A={
  set:e=>{F[e.dataset.k]=+e.dataset.v;if(F.live)search();rerender()},
  day:e=>{F.days[+e.dataset.j]=F.days[+e.dataset.j]?0:1;if(F.live&&F.days.some(x=>x))search();rerender()},
  weekly:()=>{F.type=F.type==='weekly'?'once':'weekly';if(F.live)search();rerender()},
- find:()=>{F.applied=null;search();go('results')},
+ find:()=>{F.applied=null;scanThen()},
+ confirmAsk:()=>{F.applied=null;scanThen()},
  edit:e=>{SHEET={t:'edit',k:e.dataset.k};rerender()},
  editDone:()=>{SHEET=null;search();rerender()},
  pick:e=>{F.sel=[...F.res.good,...F.res.close][+e.dataset.j];rerender()},
