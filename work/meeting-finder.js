@@ -23,7 +23,7 @@
       await step(1300); click('[data-a=srcDone]');
       await step(1500);
       const inp = q('#homeAskIn'); if (!inp) return;
-      for (const c of 'CSE 330 project sync every week') { inp.value += c; await step(55); }
+      for (const c of 'CSE 330 project check-in weekly') { inp.value += c; await step(55); }
       await step(600); q('form[data-f=homeAsk]').requestSubmit();
       await step(300); if (D.activeElement) D.activeElement.blur();
       await step(2200); click('[data-a=confirmAsk]');

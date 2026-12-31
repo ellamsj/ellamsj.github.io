@@ -4718,3 +4718,10 @@ img.lg[src*="chatgpt"]{background:#fff !important}
 .mf-restart:hover{opacity:.8}
 .mf-restart:hover svg{animation:mfSpin .5s var(--ease)}
 @keyframes mfSpin{to{transform:rotate(-360deg)}}
+/* OpenVenn Try section: narrower phone panel so the steps sit closer in */
+@media (min-width: 901px){ .p-meet .mf-try{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)} }
+/* Reply status legend: equal gaps between the four items */
+@media (min-width: 701px){ .mf-leg.av{display:flex;justify-content:space-between;gap:24px} }
+/* OpenVenn: a slightly wider phone panel; legend items closer together */
+@media (min-width: 901px){ .p-meet .mf-try{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)} }
+@media (min-width: 701px){ .mf-leg.av{justify-content:flex-start;gap:clamp(28px,3vw,44px)} }
