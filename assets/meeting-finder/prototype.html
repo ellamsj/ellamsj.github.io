@@ -586,12 +586,12 @@ function seed(){
  },
  groups:{
   design:{icon:'palette',name:'Design Club',color:'#8E97C9',owner:'AN',members:['AN','EJ','AK','MN'],settings:{title:'Portfolio review',dur:60,days:[1,1,1,1,1,0,0],from:1020,to:1260,type:'once'}},
-  cse:{icon:'code',name:'CSE 330',color:'#7FA7A0',owner:'EJ',members:['EJ','JK','MN','SR'],settings:{title:'Weekly sync',dur:60,days:[1,1,1,1,1,0,0],from:600,to:1260,type:'weekly'}},
+  cse:{icon:'code',name:'CSE 330',color:'#7FA7A0',owner:'EJ',members:['EJ','JK','MN','SR'],settings:{title:'Project check-in',dur:60,days:[1,1,1,1,1,0,0],from:600,to:1260,type:'weekly'}},
   bio:{icon:'flask',name:'Bio Study',color:'#C9A27E',owner:'JK',members:['JK','MN','EJ'],settings:{title:'Study session',dur:90,days:[1,1,1,1,0,0,0],from:840,to:1320,type:'once'}},
   climb:{icon:'mountain',name:'Climbing Club',color:'#C88C9F',owner:'EJ',members:['LT','EJ','RP','DW','AK'],settings:{title:'Bouldering night',dur:120,days:[1,1,1,1,1,0,0],from:1080,to:1320,type:'once'}}
  },
  meetings:[
-  {id:'m1',gid:'cse',title:'Weekly sync',type:'weekly',start:960,dur:60,dates:['2026-10-28','2026-11-04','2026-11-11','2026-11-18'],status:'booked',by:'EJ',responses:{EJ:'yes',JK:'yes',MN:'yes',SR:'yes'}},
+  {id:'m1',gid:'cse',title:'Project check-in',type:'weekly',start:960,dur:60,dates:['2026-10-28','2026-11-04','2026-11-11','2026-11-18'],status:'booked',by:'EJ',responses:{EJ:'yes',JK:'yes',MN:'yes',SR:'yes'}},
   {id:'m2',gid:'design',title:'Portfolio review',type:'once',start:1140,dur:60,dates:['2026-10-27'],status:'proposed',by:'AN',responses:{AN:'yes',EJ:null,AK:'yes',MN:'yes'},deadline:D(2026,10,26,20),autoBook:true,nudge:true},
   {id:'m3',gid:'bio',title:'Midterm review',type:'once',start:1050,dur:90,dates:['2026-10-28'],status:'proposed',by:'JK',responses:{JK:'yes',MN:null,EJ:'yes'},deadline:D(2026,10,27,20),autoBook:true,nudge:true},
   {id:'m4',gid:'climb',title:'Bouldering night',type:'once',start:1080,dur:120,dates:['2026-10-30'],status:'booked',by:'LT',responses:{LT:'yes',EJ:'yes',RP:'yes',DW:'yes',AK:'yes'}}
@@ -714,7 +714,7 @@ function parseAsk(text){
  const gs=myGroups();
  let gid=null;
  for(const [k,g] of gs){const n=g.name.toLowerCase();const key=n.split(' ')[0];if(t.includes(n)||t.includes(' '+key+' ')||t.includes(' '+key)){gid=k;break}}
- if(!gid){const AL={climb:['climbing','bouldering','boulder','climb'],bio:['biology','midterm'],design:['portfolio','crit'],cse:['330','sync','project']};for(const [k,g] of gs){if((AL[k]||[]).some(w=>t.includes(w))){gid=k;break}}}
+ if(!gid){const AL={climb:['climbing','bouldering','boulder','climb'],bio:['biology','midterm'],design:['portfolio','crit'],cse:['330','sync','project','check-in']};for(const [k,g] of gs){if((AL[k]||[]).some(w=>t.includes(w))){gid=k;break}}}
  let blocked=null;if(gid&&G(gid).owner!==U){blocked=gid;gid=null}
  gid=gid||(ownGroups()[0]||gs[0])[0];
  const s=G(gid).settings;
@@ -969,7 +969,7 @@ function sheetHTML(){const s=SHEET;
  return '';
 }
 
-const EXAMPLES=['CSE 330 sync every week','CSE 330 mornings this week','Bouldering this weekend, 2 hrs','Climbing Club evenings, 2 hrs'];
+const EXAMPLES=['CSE 330 project check-in weekly','CSE 330 mornings this week','Bouldering this weekend, 2 hrs','Climbing Club evenings, 2 hrs'];
 let ASKT='';
 const TILES=[['group','Group'],['title','Meeting title'],['dur','Duration'],['week','Start date'],['days','Preferred days'],['hours','Time range']];
 function tileVal(k){if(k==='week')return `${DN[dow(weekMonday(F.week))]}, ${md(weekMonday(F.week))}`;const c=Object.fromEntries(chipsOf(F));return c[k]}
