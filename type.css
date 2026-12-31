@@ -35,7 +35,7 @@
   --fs-md:      var(--fs-body);
   --fs-body:    16px;
   --fs-small:   14px;
-  --fs-label:   12px;
+  --fs-label:   13px;
 
   --hair: 1px solid var(--line);
   --r-card: 18px;
@@ -46,7 +46,7 @@
      label -> title -> lede -> cap form one group; content sits a full step below. */
   --sp-label: 10px;                     /* section label to title */
   --sp-lede:  12px;                     /* title to lede */
-  --sp-cap:   8px;                      /* lede (or title) to caption line */
+  --sp-cap:   12px;                     /* lede (or title) to caption line */
   --sp-head:  clamp(28px, 3vw, 40px);   /* header group to first content */
   --sp-block: clamp(32px, 3.4vw, 48px); /* between content blocks */
   --sp-sub:   14px;                     /* small subheading to its content */

@@ -17,8 +17,8 @@
   const timelines = {
     pseq: { end: 7, steps: [[250, 1], [1550, 2], [3000, 3], [3700, 4], [4400, 5], [5500, 6], [6500, 7]], click: 1250 },
     mseq: { end: 6, steps: [[900, 1], [1700, 2], [4000, 3], [6600, 4], [7600, 5], [8900, 6]], click: 8600 },
-    kseq: { end: 5, steps: [[500, 1], [2000, 3], [2600, 4], [4900, 5]], click: 1650 },
-    sseq: { end: 2, steps: [[450, 1], [6100, 2]], click: 0 }
+    kseq: { end: 5, steps: [[400, 1], [1600, 3], [2080, 4], [3900, 5]], click: 1320 },
+    sseq: { end: 2, steps: [[360, 1], [4880, 2]], click: 0 }
   };
   document.querySelectorAll('.pseq, .mseq, .kseq, .sseq').forEach(seq => {
     const tl = timelines[['mseq', 'kseq', 'sseq'].find(k => seq.classList.contains(k)) || 'pseq'];
@@ -26,11 +26,13 @@
     if (reduce) { set(tl.end); seq.dataset.done = '1'; return; }
     let timers = [];
     const cursor = seq.querySelector('.cursor');
+    const sp = parseFloat(seq.dataset.speed) || 1;
     const play = () => {
       timers.forEach(clearTimeout); timers = [];
       set(0); delete seq.dataset.done;
-      tl.steps.forEach(([ms, n]) => timers.push(setTimeout(() => set(n), ms)));
+      tl.steps.forEach(([ms, n]) => timers.push(setTimeout(() => set(n), ms * sp)));
       timers.push(setTimeout(() => { seq.dataset.done = '1'; }, tl.steps[tl.steps.length - 1][0] + 1400));
+      if (seq.dataset.loop) timers.push(setTimeout(play, tl.steps[tl.steps.length - 1][0] * sp + 3000));
       if (cursor) timers.push(setTimeout(() => cursor.animate([{ transform: 'scale(1)' }, { transform: 'scale(.8)' }, { transform: 'scale(1)' }], { duration: 300 }), tl.click));
     };
     const seen = new IntersectionObserver(es => es.forEach(e => {
@@ -104,4 +106,53 @@
   box.querySelector('.mv-close').addEventListener('click', close);
   box.addEventListener('click', e => { if (e.target === box) close(); });
   box.addEventListener('close', () => bv.pause());
+})();
+
+/* sideways tracks (.rfx): arrow buttons below the track, keep buttons in sync while scrolling */
+(() => {
+  document.querySelectorAll('.rfx').forEach(tr => {
+    const bar = tr.nextElementSibling;
+    if (!bar || !bar.classList.contains('rfx-nav')) return;
+    const cards = [...tr.children], [prev, next] = bar.querySelectorAll('.rfx-b');
+    const idx = () => {
+      const left = tr.getBoundingClientRect().left;
+      let best = 0, d = Infinity;
+      cards.forEach((c, i) => { const x = Math.abs(c.getBoundingClientRect().left - left); if (x < d) { d = x; best = i; } });
+      return best;
+    };
+    const sync = () => {
+      const end = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4;
+      prev.disabled = tr.scrollLeft < 4; next.disabled = end;
+    };
+    const go = d => {
+      const i = Math.max(0, Math.min(cards.length - 1, idx() + d));
+      tr.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+    let t; tr.addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(sync); }, { passive: true });
+    addEventListener('resize', sync); sync();
+  });
+})();
+
+/* Beli: Rating / Ranking tabs. Panels share one grid cell so the height never jumps; switching restarts that demo. */
+(() => {
+  document.querySelectorAll('.rr').forEach(rr => {
+    const tabs = [...rr.querySelectorAll('.rr-t')];
+    const show = (t, focus) => {
+      tabs.forEach(b => {
+        const on = b === t, p = document.getElementById(b.getAttribute('aria-controls'));
+        b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+        p.classList.toggle('on', on); p.setAttribute('aria-hidden', !on);
+        if (on) { const r = p.querySelector('.preplay'); if (r) r.click(); }
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { if (!t.classList.contains('on')) show(t); });
+      t.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault(); show(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+      });
+    });
+  });
 })();

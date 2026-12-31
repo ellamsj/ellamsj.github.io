@@ -1299,3 +1299,8 @@ h1 .hl .w,h1 .hl.swap .w{padding:0 !important}
   .col-intro .lead{padding-left:0 !important}
 }
 @media (max-width: 1000px){ .hero .headline,.hero .intro{padding-left:0 !important} }
+
+/* ===== Feedback pass (Dec 28) ===== */
+/* no custom cursor pill on project cards: normal pointer */
+.cur-pill{display:none !important}
+#rows .wcard:not(.soon){cursor:pointer !important}

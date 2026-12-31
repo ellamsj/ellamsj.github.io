@@ -430,7 +430,7 @@
     next: () => go(FLOW[FLOW.indexOf(cur) + 1]),
     publish: () => go('done'),
     restart: () => { S = fresh(); go('goal', 1); },
-    goal: v => { S.goal = v; curEl.querySelectorAll('.mp-card').forEach(c => c.classList.toggle('on', c.dataset.g === v)); },
+    goal: v => { S.goal = v; curEl.querySelectorAll('.mp-card').forEach(c => { c.classList.toggle('on', c.dataset.g === v); c.querySelector('.mp-radio')?.classList.toggle('on', c.dataset.g === v); }); tipFor(); },
     fshow: v => { const key = v === 'Facebook' ? 'fb' : 'ig'; S.fShow[key] = S.fShow[key] ? 0 : 1; },
     inq: v => { S.inq = v; }, inqch: v => { S.inqCh = v; }, sell: v => { S.sell = v; },
     tab: v => { S.tab = v; }, post: v => { S.post = +v; },
@@ -479,30 +479,39 @@
 
   /* ---------- side panel ---------- */
   const INFO = [
-    { k: 'Step 1 of 6', t: 'Goal', n: 'Choose a goal in everyday language. Small tags introduce <br class="dk">Meta’s advertising terminology without making it a prerequisite.' },
+    { k: 'Step 1 of 6', t: 'Goal', n: 'Select a business goal in everyday language. Supporting tags introduce Meta’s advertising terminology as users&nbsp;progress.' },
     { k: 'Step 2 of 6', t: 'Media', n: 'Create new ad content or promote an existing post,<br class="dk">with optional support for writing captions.' },
     { k: 'Step 3 of 6', t: 'Audience', n: 'Review targeting criteria, adjust or remove selections, and save audiences for future ads. A visual indicator helps communicate audience fit.' },
     { k: 'Step 4 of 6', t: 'Budget', n: 'Set a total budget and review maximum spending before continuing.' },
-    { k: 'Step 5 of 6', t: 'Preview', n: 'See how the ad appears on Facebook and Instagram,<br class="dk">with automatic placement clearly communicated.' },
+    { k: 'Step 5 of 6', t: 'Preview', n: 'See how your ad appears across Facebook and Instagram and how your budget is shared across&nbsp;placements.' },
     { k: 'Step 6 of 6', t: 'Review', n: 'Check the ad details and return to individual settings before submitting.' },
     { k: 'Submitted', t: 'A clear finish', n: 'The ad goes into review, usually in under 24 hours,<br class="dk">and owners are notified on Facebook and Instagram.' },
   ];
   const TIPS = {
-    goal: 'Pick a different goal to open its follow-up questions.',
-    media: 'Tap Add media to open the photo album, then type a headline.',
-    audience: 'Drag the distance slider or remove an interest and watch the audience <br class="dk">meter react.',
-    budget: 'Slide the budget, or open Choose specific dates and pick days on the calendar.',
-    preview: 'Tap a preview to turn that placement off, or tap Preview to see the ad in place.',
-    review: 'Every choice is summarized here. Tap Edit to jump back to a step.',
-    done: 'That’s the whole flow.<br class="dk">Tap Done to start again.',
-    placements: 'Turn placements off to see the new reach. The budget stays the same.',
-    pv: 'Drag the sheet down or tap the dimmed area to close.',
-    album: 'Pick the croissant photo and tap Add.',
+    goal: 'Pick a different <b>goal</b> to open its follow-up questions.',
+    media: 'Tap <b>Add media</b> to open the photo album,<br class="dk"> then type a <b>headline</b>.',
+    audience: 'Drag the <b>distance slider</b> or remove an <b>interest</b> and watch<br class="dk"> the audience meter&nbsp;react.',
+    budget: 'Slide the <b>budget</b>, or open <b>Choose specific dates</b> and pick days on the&nbsp;calendar.',
+    preview: 'Tap a <b>placement</b> to enable or disable it, or select <b>Preview</b> to view your ad in full&nbsp;screen.',
+    review: 'Every choice is summarized here. Tap <b>Edit</b> to jump back to a&nbsp;step.',
+    done: 'That’s the whole flow.<br class="dk">Tap <b>Done</b> to start&nbsp;again.',
+    placements: 'Turn <b>placements</b> off to see the new reach. The budget stays the&nbsp;same.',
+    pv: '<b>Drag the sheet down</b> or tap the dimmed area to&nbsp;close.',
+    album: 'Pick the <b>croissant photo</b> and tap <b>Add</b>.',
   };
   const info = root.querySelector('.pr-info');
   const tipEl = root.querySelector('.pr-tip p');
   const list = root.querySelector('.pr-steps');
-  const tipFor = () => { tipEl.innerHTML = sheetId ? (TIPS[sheetId] || TIPS.pv) : TIPS[cur]; };
+  const ACTGOAL = new Set(['inquiries', 'sell']);
+  const tipFor = () => {
+    if (sheetId) { tipEl.innerHTML = TIPS[sheetId] || TIPS.pv; return; }
+    if (ACTGOAL.has(S.goal)) {
+      tipEl.innerHTML = cur === 'goal' ? 'This goal shows its setup questions only. The next steps in this prototype follow the Get Noticed&nbsp;flow.'
+        : cur === 'done' ? TIPS[cur] : 'You’re seeing the Get Noticed flow, the focus of this prototype. ' + TIPS[cur];
+      return;
+    }
+    tipEl.innerHTML = TIPS[cur];
+  };
   STEPS.forEach((t, i) => {
     const li = document.createElement('li');
     li.innerHTML = `<button type="button"><span>${i < 6 ? i + 1 : '✓'}</span>${t}</button>`;
@@ -526,7 +535,6 @@
   };
   root.querySelector('[data-go="next"]').addEventListener('click', () => { const i = FLOW.indexOf(cur); if (i < FLOW.length - 1) go(FLOW[i + 1]); });
   root.querySelector('[data-go="prev"]').addEventListener('click', () => ACT.back());
-  root.querySelector('.pr-show').addEventListener('click', () => { app.classList.remove('hint'); void app.offsetWidth; app.classList.add('hint'); setTimeout(() => app.classList.remove('hint'), 1300); });
   // preload images
   [...new Set(Object.values(IMG).flat())].forEach(s => { const i = new Image(); i.src = s; });
   go('goal');

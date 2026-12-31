@@ -2184,7 +2184,7 @@ img.lg{display:inline-block;width:20px;height:20px;border-radius:6px;object-fit:
 .ps-notes li{display:flex;flex-direction:column;gap:4px;height:auto}
 .ps-notes li b{line-height:1.35;height:auto}
 .ps-notes{align-content:center;align-self:center;gap:22px}
-@media (max-width: 800px){ .ts-row p::before{content:"What we learned"} }
+@media (max-width: 800px){ .ts-row p::before{content:"Key Finding"} }
 
 /* ================= Steps as a stepper (all projects) =================
    Nodes on a thin rail instead of boxes with arrow badges.
@@ -3654,7 +3654,7 @@ tbody th{font-size:var(--fs-small) !important}
   .p-beli .rate .r-notes > .note{grid-column:1 / -1;order:1;margin:12px 0 0}
   .p-beli .rate .r-asis > h3,.p-beli .rate .r-asis > p{grid-column:1 / -1;order:2;color:var(--ink-3)}
   .p-beli .rate .r-asis > h3{margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(17,17,17,.08)}
-  .p-beli .rate .r-asis > h3::before{content:"As is · ";font-weight:400}
+  .p-beli .rate .r-asis > h3::before{content:"Before · ";font-weight:400}
   .p-beli .rate .r-asis > p{margin-top:4px}
 }
 @media (max-width: 1000px){
@@ -3674,3 +3674,1047 @@ tbody th{font-size:var(--fs-small) !important}
 /* sharper corners (Dec 18): nav pills match the rest of the site */
 .pill{border-radius:10px}
 .pill .dot{border-radius:7px}
+
+/* ===== Feedback pass (Dec 28) ===== */
+/* top of each project: no "Selected work" link or filled category tag (the nav and the details already say this) */
+.head > .back,.head > .kind{display:none !important}
+.head > h1{margin-top:clamp(28px,4vw,48px)}
+.p-meet .head > .hero-art{grid-row:5 !important}
+/* one shadow rule for every project: content cards are flat with a thin outline; only phones and floating UI cast shadows */
+.p-meet .grid > .tile,.p-meet .mf-c,.p-meet .mf-status,.p-meet .tbl-wrap,.p-meet .map,.p-meet .mf-flat,.p-meet .mf-dig,
+.p-meet .tl-rows > li,.p-meet .steps > .step,.p-meet .rf2-c{box-shadow:0 0 0 1px var(--line) !important}
+
+/* Meeting Finder testing: the four refinements scroll sideways, one card each */
+.rfx-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(20px,2.4vw,32px)}
+.rfx-n{font-size:var(--fs-label);color:var(--ink-3);letter-spacing:.04em}
+.rfx-btns{display:flex;gap:6px}
+.rfx-b{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,opacity .2s}
+.rfx-b:hover:not(:disabled){background:var(--card)}
+.rfx-b:disabled{opacity:.3;cursor:default}
+.rf2.rows.rfx{display:flex !important;gap:var(--gap);margin-top:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.rf2.rows.rfx::-webkit-scrollbar{display:none}
+.rf2.rows.rfx .rf2-c,.rf2.rows.rfx .rf2-c:first-child{flex:0 0 min(88%,980px);scroll-snap-align:start;padding:clamp(22px,3vw,40px) !important;border-radius:12px;background:var(--card);box-shadow:none !important}
+@media (min-width: 901px){
+  .rf2.rows.rfx .rf2-c{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(28px,4vw,56px)}
+  .rf2.rows.rfx .rf2-v figure{width:clamp(150px,15vw,220px)}
+}
+@media (max-width: 700px){
+  .rf2.rows.rfx .rf2-c,.rf2.rows.rfx .rf2-c:first-child{flex-basis:88%;padding:18px !important}
+  .rfx-b{width:36px;height:36px}
+}
+.rfx br.dk{display:none}
+
+/* ===== Layout variety (Dec 28): each project opens up its box grids differently ===== */
+/* Meeting Finder: ruled rows, open stats, numbered principles */
+.p-meet .tl-cards .tl-rows{display:block;border-top:1px solid var(--line)}
+.p-meet .tl-cards .tl-rows li,.p-meet .tl-cards .tl-rows li:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);column-gap:var(--gap);align-items:baseline;padding:clamp(18px,2vw,24px) 0 !important;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none !important;box-shadow:none !important}
+.p-meet .tl-cards .tl-rows .k{margin:0}
+.p-meet .mf-stats{gap:0}
+.p-meet .mf-stats > .tile{background:none !important;box-shadow:none !important;border-radius:0;padding:0 clamp(20px,2.4vw,32px);border-left:1px solid var(--line)}
+.p-meet .mf-stats > .tile:first-child{padding-left:0;border-left:0}
+.p-meet .mf-prin{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,4vw,64px);row-gap:0;border-top:1px solid var(--line)}
+.p-meet .mf-prin > .tile{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(16px,2vw,28px);align-content:start;padding:clamp(20px,2.4vw,28px) 0 !important;background:none !important;box-shadow:none !important;border-radius:0;border-bottom:1px solid var(--line)}
+.p-meet .mf-prin > .tile .k{grid-row:span 2;font-family:inherit;font-size:var(--fs-stat);font-weight:500;letter-spacing:-.045em;line-height:1;color:var(--sel);min-width:1.3em}
+.p-meet .mf-prin > .tile h3{margin:0 0 6px}
+@media (max-width: 700px){
+  .p-meet .tl-cards .tl-rows li,.p-meet .tl-cards .tl-rows li:first-child{grid-template-columns:1fr;row-gap:6px}
+  .p-meet .mf-stats > .tile,.p-meet .mf-stats > .tile:first-child{padding:16px 0;border-left:0;border-top:1px solid var(--line)}
+  .p-meet .mf-stats > .tile:last-child{border-bottom:1px solid var(--line)}
+  .p-meet .mf-prin{grid-template-columns:1fr}
+}
+/* Reflect Mode: iteration as a before and after table */
+.ith{display:none}
+@media (min-width: 801px){
+  .p-reflect .iters{display:block}
+  .p-reflect .ith{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);column-gap:var(--gap);padding-bottom:12px;border-bottom:1px solid var(--ink);font-size:var(--fs-label);font-family:var(--mono);color:var(--ink-3)}
+  .p-reflect .itc{grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--gap);align-items:baseline;padding:clamp(18px,2vw,24px) 0 !important;background:none !important;border-radius:0 !important;border-bottom:1px solid var(--line)}
+  .p-reflect .itc dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gap)}
+  .p-reflect .itc dt{display:none}
+  .p-reflect .itc dd:nth-of-type(1){color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line);text-decoration-thickness:1px}
+  .p-reflect .itc dd:nth-of-type(2){font-weight:500}
+}
+/* Beli: overview as an open split */
+.p-beli .grid.g2 > .tile.ovt{background:none !important;box-shadow:none !important;border-radius:0;padding:0 0 0 clamp(20px,2.4vw,36px) !important;border-left:2px solid var(--sel)}
+/* Meta Ads: strategy as open columns divided by hairlines */
+.ma-shift{gap:0}
+.ma-shift li{background:none !important;border-radius:0;padding:0 clamp(20px,2.4vw,32px) !important;border-left:1px solid var(--line)}
+.ma-shift li:first-child{padding-left:0 !important;border-left:0}
+@media (max-width: 800px){
+  .ma-shift li,.ma-shift li:first-child{padding:20px 0 !important;border-left:0;border-top:1px solid var(--line)}
+}
+.p-meet .tl-cards .tl-rows br.dk{display:none}
+@media (max-width: 800px){
+  .p-reflect .iters{gap:0;border-bottom:1px solid var(--line)}
+  .p-reflect .itc{background:none !important;border-radius:0 !important;padding:18px 0 !important;border-top:1px solid var(--line)}
+  .p-beli .grid.g2:has(> .tile.ovt){row-gap:32px}
+}
+
+/* ===== Hero motion (Dec 28): slow, small, uses the translate property so existing transforms stay ===== */
+@keyframes hBob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes hBobS{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes hTag{0%,22%{color:#E4F48A}30%,100%{color:rgba(255,255,255,.82)}}
+/* Meeting Finder: plain header, no purple box inside a purple box */
+.p-meet .head{background:none !important;padding-left:0;padding-right:0;margin-top:0}
+:root[data-theme="dark"] .p-meet .head{background:none !important}
+.p-meet .head .meta div{border-top-color:var(--line)}
+.p-meet .mb-phone .phone{animation:hBob 6s ease-in-out 1s infinite}
+.p-meet .mb-tag li,.p-meet .mb-tag li:last-child{color:rgba(255,255,255,.82);animation:hTag 6s linear infinite}
+.p-meet .mb-tag li:nth-child(2){animation-delay:2s}
+.p-meet .mb-tag li:nth-child(3){animation-delay:4s}
+.p-meet .mb-app.cal{animation:hBobS 6s ease-in-out 2.5s infinite}
+/* Beli: phone and recap drift out of step */
+.p-beli .head .tl-phone.two .phone{animation:hBob 7s ease-in-out infinite}
+.p-beli .head .tl-recap{animation:hBob 7s ease-in-out 3.5s infinite}
+/* Meta Ads: the steps float like loose pieces */
+.mh3-p,.mh3-ic{animation:hBobS 5s ease-in-out infinite}
+.mh3-row > :nth-child(2){animation-delay:-1.2s}
+.mh3-row > :nth-child(3){animation-delay:-2.5s}
+.mh3-row > :nth-child(4){animation-delay:-3.7s}
+.mh3-row:nth-child(2) > *{animation-duration:6s}
+.mh3-row:nth-child(3) > *{animation-duration:5.5s}
+@media (prefers-reduced-motion: reduce){
+  .p-meet .mb-phone .phone,.p-meet .mb-tag li,.p-meet .mb-app.cal,.p-beli .head .tl-phone.two .phone,.p-beli .head .tl-recap,.mh3-p,.mh3-ic{animation:none}
+  .p-meet .mb-tag li:last-child{color:#E4F48A}
+}
+
+/* ===== Meeting Finder dock at true iOS proportions (Dec 28)
+   Built in iPhone points: the screen is 393pt wide (iPhone 15/16) and 1pt = --u.
+   Dock 369x96 inset 12, icons 60 with 93 pitch, screen corner 55, Search pill above the dock.
+   The home indicator is hidden on the real home screen, so it is hidden here too. ===== */
+.mb-dock{container-type:inline-size;position:relative}
+.mb-corner{--u:calc(100cqw / 393);--bz:calc(7 * var(--u));box-sizing:content-box;left:12%;width:100cqw;border-width:0 0 var(--bz) var(--bz);border-radius:0 0 0 calc(55 * var(--u) + var(--bz))}
+.mb-tray{left:calc(12 * var(--u));bottom:calc(12 * var(--u));width:calc(369 * var(--u));height:calc(96 * var(--u));padding:0 calc(15 * var(--u));border-radius:calc(32 * var(--u));align-items:center;justify-content:space-between}
+.mb-app{width:calc(60 * var(--u));border-radius:calc(13.5 * var(--u))}
+.mb-app.cal{gap:calc(1 * var(--u))}
+.mb-app.cal small{font-size:calc(10 * var(--u));font-weight:500;line-height:1}
+.mb-app.cal b{font-size:calc(31 * var(--u));line-height:.95}
+.mb-search{left:calc(196.5 * var(--u));bottom:calc(124 * var(--u));height:calc(28 * var(--u));padding:0 calc(11 * var(--u));gap:calc(4 * var(--u));font-size:calc(13 * var(--u));box-sizing:border-box}
+.mb-search svg{width:calc(11 * var(--u));height:calc(11 * var(--u))}
+.mb-home{display:none}
+.mb-app.cal b{font-size:calc(29 * var(--u))}
+
+/* ===== Meeting Finder testing slider v2 (Dec 28): one label pair (Before / After), arrows under the track ===== */
+.rf2.rows.rfx{margin-top:clamp(28px,3vw,40px)}
+.rf2.rows.rfx .rf2-c,.rf2.rows.rfx .rf2-c:first-child{display:grid !important;grid-template-columns:1fr !important;grid-template-areas:none !important;row-gap:clamp(20px,2.4vw,32px);align-content:start;flex:0 0 min(86%,900px)}
+.rf2.rows.rfx .rf2-c h3{grid-area:auto;flex-direction:row;align-items:baseline;gap:12px;align-self:start}
+.rf2.rows.rfx .rf2-v{grid-area:auto;display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);align-items:start;gap:clamp(12px,2vw,28px);padding:0;background:none;border-radius:0}
+.rf2.rows.rfx .rf2-v figure,.rf2.rows.rfx .rf2-v figure{width:auto;display:grid;gap:10px;align-content:start}
+.rf2.rows.rfx .rf2-v .crop{width:min(100%,280px)}
+.rf2.rows.rfx .rf2-ar{margin-top:clamp(120px,12vw,180px);transform:none;width:32px;height:12px}
+.rf2.rows.rfx figcaption{font-size:var(--fs-body);line-height:1.45;color:var(--ink-2);max-width:36ch}
+.rf2.rows.rfx .rf2-a figcaption{color:var(--ink)}
+.rfx-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.rfx-b{width:44px;height:44px;border-radius:10px;box-shadow:none;background:var(--card);color:var(--ink)}
+.rfx-b:hover:not(:disabled){background:var(--line)}
+.rfx-b:disabled{opacity:.35}
+@media (max-width: 700px){
+  .rf2.rows.rfx .rf2-c,.rf2.rows.rfx .rf2-c:first-child{flex-basis:88%}
+  .rf2.rows.rfx .rf2-v{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);gap:8px}
+  .rf2.rows.rfx .rf2-ar{width:14px;margin-top:90px}
+  .rf2.rows.rfx figcaption{font-size:var(--fs-small)}
+  .rfx-b{width:40px;height:40px}
+}
+.rf2.rows.rfx .rf2-c,.rf2.rows.rfx .rf2-c:first-child{grid-template-rows:none !important;grid-auto-rows:auto;flex-basis:min(86%,720px)}
+.rf2.rows.rfx .rf2-v .crop{width:100%}
+.rf2.rows.rfx .rf2-ar{margin-top:3px !important;align-self:start}
+@media (max-width: 700px){
+  .rf2.rows.rfx .rf2-c,.rf2.rows.rfx .rf2-c:first-child{flex-basis:88%}
+  .rf2.rows.rfx .rf2-v{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);grid-template-areas:"lb ar la" "ib . ia" "cb cb cb" "ca ca ca";row-gap:8px}
+  .rf2.rows.rfx .rf2-v figure{display:contents}
+  .rf2-b > .mono{grid-area:lb} .rf2-a > .mono{grid-area:la} .rf2-b > .crop{grid-area:ib} .rf2-a > .crop{grid-area:ia}
+  .rf2.rows.rfx .rf2-ar{grid-area:ar;margin-top:4px !important}
+  .rf2-b > figcaption{grid-area:cb;margin-top:10px} .rf2-a > figcaption{grid-area:ca}
+  .rf2.rows.rfx figcaption{max-width:none}
+}
+
+/* ===== Meeting Finder testing as a block grid (Dec 28): two columns of different heights, read top to bottom ===== */
+.rf2.bento{display:grid !important;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:var(--gap);align-items:stretch}
+.bento .bcol{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.bento .bcol > .rf2-c:last-child{flex:1}
+.rf2.bento .rf2-c,.rf2.bento .rf2-c:first-child{display:grid !important;grid-template-columns:1fr !important;grid-template-areas:none !important;grid-template-rows:none !important;row-gap:clamp(18px,2vw,26px);align-content:start;padding:clamp(22px,2.6vw,36px) !important;border-radius:12px;background:var(--card);box-shadow:none !important}
+.rf2.bento .rf2-c h3{grid-area:auto;display:flex;flex-direction:row;align-items:baseline;gap:12px}
+.rf2.bento .rf2-v{grid-area:auto;display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);grid-template-areas:"lb ar la" "ib . ia" "cb . ca";column-gap:clamp(10px,1.4vw,18px);row-gap:10px;align-items:start;padding:0;background:none;border-radius:0}
+.rf2.bento .rf2-v figure{display:contents}
+.rf2.bento .rf2-b > .mono{grid-area:lb} .rf2.bento .rf2-a > .mono{grid-area:la}
+.rf2.bento .rf2-b > .crop{grid-area:ib} .rf2.bento .rf2-a > .crop{grid-area:ia}
+.rf2.bento .rf2-b > figcaption{grid-area:cb} .rf2.bento .rf2-a > figcaption{grid-area:ca}
+.rf2.bento .rf2-v .crop{width:100%}
+.rf2.bento .rf2-ar{grid-area:ar;width:28px;height:12px;margin:3px 0 0 !important;transform:none;align-self:start}
+.rf2.bento figcaption{margin-top:4px;font-size:var(--fs-small);line-height:1.45;color:var(--ink-2)}
+.rf2.bento .rf2-a > figcaption{color:var(--ink)}
+@media (max-width: 800px){
+  .rf2.bento{grid-template-columns:1fr}
+  .rf2.bento .rf2-v{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);grid-template-areas:"lb ar la" "ib . ia" "cb cb cb" "ca ca ca";column-gap:8px}
+  .rf2.bento .rf2-ar{width:14px}
+  .rf2.bento .rf2-b > figcaption{margin-top:10px}
+}
+/* testing grid reads across rows: 01 02 on top, 03 04 below. On phones the cards stack 01 to 04. */
+@media (max-width: 800px){
+  .bento .bcol{display:contents}
+  .bento .bcol:first-child > :first-child{order:1} .bento .bcol:last-child > :first-child{order:2}
+  .bento .bcol:first-child > :last-child{order:3} .bento .bcol:last-child > :last-child{order:4}
+}
+
+/* Meeting Finder hero: the phone plays the demo on its own; the button jumps to the prototype you can use */
+.try-btn{display:inline-flex;align-items:center;gap:10px;justify-self:start;align-self:start;margin-top:clamp(18px,2vw,24px);padding:8px 8px 8px 18px;border-radius:10px;background:var(--ink);color:var(--sheet);font-size:var(--fs-small);font-weight:500;transition:opacity .2s}
+.try-btn .ar{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.14)}
+.try-btn:hover{opacity:.85}
+.try-btn:hover .ar svg{animation:tryDn .6s var(--ease)}
+@keyframes tryDn{50%{transform:translateY(2px)}}
+@media (min-width: 901px){ .p-meet .head .try-btn{grid-column:1 / 8} }
+#try{scroll-margin-top:16px}
+.mf-demo .phone{pointer-events:none}
+.try-btn{white-space:nowrap}
+.p-meet .head > .try-btn{grid-row:5}
+.p-meet .head > .hero-art{grid-row:6 !important}
+
+/* ===== Meeting Finder testing as even rows (Dec 28): one refinement per row, screens sized to their shape so nothing leaves empty space ===== */
+.rf2.rlist{display:block !important;border-top:1px solid var(--line)}
+.rf2.rlist .rf2-c,.rf2.rlist .rf2-c:first-child{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) !important;grid-template-areas:none !important;grid-template-rows:none !important;column-gap:clamp(24px,4vw,64px);align-items:start;padding:clamp(28px,3vw,40px) 0 !important;border-radius:0;background:none;box-shadow:none !important;border-bottom:1px solid var(--line)}
+.rf2.rlist .rf2-c h3{grid-area:auto;display:flex;flex-direction:column;align-items:flex-start;gap:8px;align-self:start}
+.rf2.rlist .rf2-v{grid-area:auto;container-type:inline-size;display:flex;align-items:flex-start;gap:clamp(12px,1.6vw,20px);padding:0;background:none;border-radius:0}
+.rf2.rlist .rf2-v figure{--h:min(420px,calc((100cqw - 68px) / 2 / var(--ar)));width:calc(var(--h) * var(--ar));flex:none;display:grid;gap:10px;align-content:start;margin:0}
+.rf2.rlist .rf2-v .crop{width:100%}
+.rf2.rlist .rf2-ar{flex:none;width:28px;height:12px;margin:3px 0 0 !important;transform:none}
+.rf2.rlist figcaption{margin-top:4px;font-size:var(--fs-small);line-height:1.45;color:var(--ink-2)}
+.rf2.rlist .rf2-a > figcaption{color:var(--ink)}
+@media (max-width: 800px){
+  .rf2.rlist .rf2-c,.rf2.rlist .rf2-c:first-child{grid-template-columns:1fr !important;row-gap:18px}
+  .rf2.rlist .rf2-c h3{flex-direction:row;align-items:baseline;gap:12px}
+  .rf2.rlist .rf2-v{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);grid-template-areas:"lb ar la" "ib . ia" "cb cb cb" "ca ca ca";column-gap:8px;row-gap:8px}
+  .rf2.rlist .rf2-v figure{display:contents}
+  .rf2.rlist .rf2-b > .mono{grid-area:lb} .rf2.rlist .rf2-a > .mono{grid-area:la}
+  .rf2.rlist .rf2-b > .crop{grid-area:ib} .rf2.rlist .rf2-a > .crop{grid-area:ia}
+  .rf2.rlist .rf2-b > figcaption{grid-area:cb;margin-top:10px} .rf2.rlist .rf2-a > figcaption{grid-area:ca}
+  .rf2.rlist .rf2-ar{grid-area:ar;width:14px;margin-top:4px !important}
+}
+/* every screen at the same zoom: same width, height follows the crop */
+.rf2.rlist .rf2-v figure{width:min(300px,calc((100cqw - 68px) / 2))}
+/* testing rows: the words sit with the title on the left, each tied to its screen by the same line style as the screen frame */
+.rf2.rlist .rf2-c,.rf2.rlist .rf2-c:first-child{grid-template-areas:"h v" "t v" !important;grid-template-rows:auto 1fr !important;row-gap:clamp(18px,2vw,26px)}
+.rf2.rlist .rf2-c h3{grid-area:h}
+.rf2.rlist .rf-txt{grid-area:t;display:grid;gap:16px;align-content:start;max-width:40ch}
+.rf2.rlist .rf2-v{grid-area:v}
+.rf-txt p{margin:0;padding-left:14px;font-size:var(--fs-body);line-height:1.5}
+.rf-txt .was{color:var(--ink-3);border-left:2px solid var(--line)}
+.rf-txt .now{color:var(--ink);border-left:2px solid var(--sel)}
+@media (max-width: 800px){
+  .rf2.rlist .rf2-c,.rf2.rlist .rf2-c:first-child{grid-template-areas:"h" "v" "t" !important;grid-template-rows:none !important}
+  .rf2.rlist .rf2-v{grid-template-areas:"lb ar la" "ib . ia"}
+  .rf2.rlist .rf-txt{max-width:none;gap:12px}
+}
+
+/* ===== Numbers always sit next to their titles (Dec 28) ===== */
+h3.nh{display:flex;align-items:baseline;gap:10px}
+h3.nh > .mono.k{flex:none;margin:0 !important;font-family:var(--mono);font-size:var(--fs-label);font-weight:400;letter-spacing:0;color:var(--sel)}
+.rf2.rlist .rf2-c h3{flex-direction:row !important;align-items:baseline;gap:12px}
+.ov-steps li{display:flex;align-items:baseline;gap:8px}
+.ov-steps b{display:inline;margin:0;flex:none}
+
+/* ===== Meeting Finder hero v3 (Dec 28): the landing card's soft pink, one panel, the demo phone leads ===== */
+.p-meet .mf-brand{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:1fr auto;gap:0;border-radius:16px;background:radial-gradient(120% 85% at 18% 8%,#FFFFFF 0%,#FBEAF2 42%,#EDC3D8 100%)}
+.p-meet .mf-brand > div{background:none}
+.p-meet .mb-logo{aspect-ratio:auto;padding:clamp(28px,3vw,48px) clamp(20px,2.4vw,36px) 0;gap:14px}
+.p-meet .mb-word{font-size:var(--fs-title);color:#1C1E3A}
+.p-meet .mb-ic{box-shadow:none}
+.p-meet .mb-tag{max-width:260px;color:#5E6080}
+.p-meet .mb-tag li,.p-meet .mb-tag li:last-child{color:#5E6080}
+@keyframes hTag{0%,22%{color:#4F5BD5}30%,100%{color:#5E6080}}
+.p-meet .mb-dock{aspect-ratio:16 / 10}
+.p-meet .mb-phone{grid-column:2;grid-row:1 / span 2;display:grid;place-items:center;padding:clamp(32px,4vw,64px) 0}
+.p-meet .mb-phone .phone{position:relative;left:auto;top:auto;transform:none;width:min(60%,400px)}
+@media (max-width: 900px){
+  .p-meet .mf-brand{grid-template-columns:1fr;grid-template-rows:none}
+  .p-meet .mb-phone{grid-column:auto;grid-row:auto;aspect-ratio:auto;order:2;padding:8px 0 32px}
+  .p-meet .mb-dock{order:3}
+  .p-meet .mb-phone .phone{width:min(72%,340px)}
+}
+@media (prefers-reduced-motion: reduce){ .p-meet .mb-tag li:last-child{color:#4F5BD5} }
+.p-meet .mb-dock{width:82%;aspect-ratio:16 / 11;align-self:end;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 100%);mask-image:linear-gradient(90deg,#000 62%,transparent 100%)}
+.p-meet .mb-dock .mb-corner{top:-30%;height:108%}
+@media (max-width: 900px){
+  .p-meet .mb-logo{padding-bottom:8px}
+  .p-meet .mb-phone{padding:28px 0 32px}
+  .p-meet .mb-dock{width:70%}
+}
+.p-meet .mb-dock{-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 38%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 62%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 38%);mask-composite:intersect}
+/* hero v3b: crisp edges again, bigger logo and dock, thin lines between the three parts */
+.p-meet .mf-brand{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.p-meet .mb-dock{width:auto;aspect-ratio:16 / 9;-webkit-mask-image:none;mask-image:none;border-top:1px solid rgba(255,255,255,.85)}
+.p-meet .mb-dock .mb-corner{top:-40%;height:118%}
+.p-meet .mb-phone{border-left:1px solid rgba(255,255,255,.85)}
+.p-meet .mb-logo{padding:clamp(28px,3vw,48px);gap:18px}
+.p-meet .mb-word{font-size:var(--fs-stat)}
+.p-meet .mb-tag{max-width:330px}
+@media (max-width: 900px){
+  .p-meet .mb-phone{border-left:0;border-top:1px solid rgba(255,255,255,.85)}
+  .p-meet .mb-dock{width:auto}
+  .p-meet .mb-logo{padding:28px 20px}
+}
+@media (max-width: 900px){ .p-meet .mf-brand{grid-template-columns:1fr} }
+/* testing rows: the arrow sits between the two screens, centered on them */
+.rf2.rlist .rf2-v{align-items:stretch}
+.rf2.rlist .rf2-v figure{align-self:flex-start}
+.rf2.rlist .rf2-ar{align-self:center;margin:24px 0 0 !important}
+@media (max-width: 800px){
+  .rf2.rlist .rf2-v{grid-template-areas:"lb . la" "ib ar ia" !important}
+  .rf2.rlist .rf2-ar{grid-area:ar;align-self:center;margin:0 !important}
+}
+/* testing rows: Before screens step back (black and white, lighter), After stays full color */
+.rf2.rlist .rf2-b .crop{filter:grayscale(1);opacity:.6;transition:filter .4s,opacity .4s}
+.rf2.rlist .rf2-c:hover .rf2-b .crop{filter:grayscale(.4);opacity:.85}
+/* hero v3c: the demo phone is large and runs off the bottom edge, like a product shot */
+.p-meet .mb-phone{display:block;position:relative;overflow:hidden;padding:0}
+.p-meet .mb-phone .phone{position:absolute;left:50%;top:clamp(36px,5vw,72px);transform:translateX(-50%);width:min(70%,460px)}
+@media (max-width: 900px){
+  .p-meet .mb-phone{aspect-ratio:4 / 5;padding:0}
+  .p-meet .mb-phone .phone{top:28px;width:min(80%,380px)}
+}
+@media (min-width: 901px){ .p-meet .mf-brand{aspect-ratio:16 / 9} .p-meet .mb-phone .phone{width:min(72%,480px)} }
+@media (max-width: 900px){ .p-meet .mb-phone .phone{width:min(86%,400px)} }
+@media (min-width: 901px){ .p-meet .head .mb-phone.mf-demo .phone{width:min(72%,480px)} }
+@media (max-width: 900px){ .p-meet .head .mb-phone.mf-demo .phone{width:min(86%,400px)} }
+/* hero v3d: whole phone visible, still large */
+@media (min-width: 901px){ .p-meet .mf-brand{aspect-ratio:auto} }
+.p-meet .mb-phone{display:grid;place-items:center;padding:clamp(40px,4.4vw,64px) 0}
+.p-meet .mb-phone .phone,.p-meet .head .mb-phone.mf-demo .phone{position:relative;left:auto;top:auto;transform:none;width:min(62%,390px)}
+@media (max-width: 900px){
+  .p-meet .mb-phone{aspect-ratio:auto;padding:28px 0 36px}
+  .p-meet .mb-phone .phone,.p-meet .head .mb-phone.mf-demo .phone{width:min(80%,360px)}
+}
+
+/* ===== Project info lists (Dec 28): no line above the first row; on wide screens the list starts level with the description ===== */
+.head .meta > div:first-child{border-top:0 !important;padding-top:0 !important}
+@media (min-width: 1001px){
+  :is(.p-meet,.p-meta,.p-reflect) .head > .meta{grid-row:4 / span 2 !important;align-self:start !important;margin-top:0 !important}
+}
+@media (min-width: 1001px){
+  :is(.p-meet,.p-reflect) .head > .meta{margin-top:clamp(24px,3vw,40px) !important}
+  .p-meta .head > .meta{margin-top:clamp(16px,2vw,24px) !important}
+}
+/* hero v3e: a bit smaller overall */
+.p-meet .mb-phone{padding:clamp(28px,3vw,44px) 0}
+.p-meet .mb-phone .phone,.p-meet .head .mb-phone.mf-demo .phone{width:min(50%,310px)}
+@media (max-width: 900px){ .p-meet .mb-phone .phone,.p-meet .head .mb-phone.mf-demo .phone{width:min(66%,290px)} .p-meet .mb-phone{padding:24px 0 28px} }
+
+/* ===== Reflect Mode redesign (Dec 28): one text size per role, one accent, chat-like iteration ===== */
+/* feedback loop: four steps read left to right, numbers beside titles, the accent only on the step that loops */
+.rl-loop{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.rl-loop li{display:grid;gap:6px;align-content:start;padding-top:16px;border-top:1px solid var(--line)}
+.rl-loop li.on{border-top:2px solid var(--lime);padding-top:15px}
+.rl-loop h3{font-size:var(--fs-body);font-weight:600;line-height:1.35;color:var(--ink)}
+.rl-loop h3.nh > .mono.k{color:var(--ink-3)}
+.rl-loop li.on h3.nh > .mono.k{color:var(--sel)}
+.rl-loop p{margin:0;font-size:var(--fs-body);line-height:1.45;color:var(--ink-2)}
+.rl-again{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;font-size:var(--fs-body);color:var(--sel)}
+.rl-again svg{width:15px;height:15px;flex:none}
+@media (max-width: 800px){ .rl-loop{grid-template-columns:1fr;gap:0} .rl-loop li{padding:14px 0} .rl-loop li.on{padding-top:13px} }
+
+/* user flow: flat chips, questions outlined, Reflect checks filled */
+.rl-flow{display:grid;gap:14px}
+.rl-lab{margin:0;font-size:var(--fs-label);color:var(--ink-3)}
+.rl-lab ~ .rl-lab{margin-top:clamp(18px,2.4vw,30px)}
+.rl-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 0}
+.rl-st{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--card);font-size:var(--fs-body);font-weight:500;color:var(--ink);white-space:nowrap}
+.rl-st.q{background:none;box-shadow:inset 0 0 0 1.5px var(--lime-edge);color:var(--ink)}
+.rl-st.chk{background:var(--lime);color:var(--on-lime)}
+.rl-ar{flex:none;width:36px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 12'%3E%3Cpath d='M3 6h20M18.5 1.5L23 6l-4.5 4.5' fill='none' stroke='%23A3A3A3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/26px auto no-repeat}
+.rl-out{display:grid;gap:8px;flex:1 1 300px;min-width:0;max-width:460px}
+.rl-o{display:flex;gap:12px;align-items:baseline;padding:12px 16px;min-height:44px;box-sizing:border-box;border-radius:10px;background:var(--card);font-size:var(--fs-body)}
+.rl-o b{font-weight:500;color:var(--ink)}
+.rl-o .rl-k{flex:none;width:28px;font-size:var(--fs-small);font-weight:600;color:var(--ink-3)}
+.rl-o.yes{background:var(--lime-soft)}
+.rl-o.yes .rl-k{color:var(--sel)}
+.rl-o.yes p{margin:6px 0 0;font-size:var(--fs-body);line-height:1.5;color:var(--ink-2)}
+@media (max-width: 800px){
+  .rl-row{flex-direction:column;align-items:flex-start}
+  .rl-st{white-space:normal}
+  .rl-ar{width:44px;height:22px;transform:rotate(90deg);margin-left:2px}
+  .rl-out{max-width:none;width:100%}
+}
+
+/* iteration: each principle reads like a chat, the old reply crossed out, the new one in the accent bubble */
+.rl-iter{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(28px,4vw,64px)}
+.rl-iter li{display:grid;gap:10px;align-content:start}
+.rl-iter h3{font-size:var(--fs-title);font-weight:500;letter-spacing:-.025em;line-height:1.2;color:var(--ink);margin-bottom:8px}
+.rl-iter h3.nh{gap:12px}
+.rl-b{margin:0;max-width:82%;padding:12px 16px;font-size:var(--fs-body);line-height:1.45;border-radius:16px}
+.rl-b.was{justify-self:start;border-bottom-left-radius:4px;background:var(--card);color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(0,0,0,.25)}
+.rl-b.now{justify-self:end;border-bottom-right-radius:4px;background:var(--lime);color:var(--on-lime)}
+@media (max-width: 800px){ .rl-iter{grid-template-columns:1fr} .rl-b{max-width:90%} }
+@media (max-width: 800px){ .rl-out{flex:none} .rl-o{min-height:0} }
+/* Reflect iteration on the shared type scale: titles at body size, one accent */
+.rl-iter h3{font-size:var(--fs-body);font-weight:600;letter-spacing:-.01em;line-height:1.35;margin-bottom:4px}
+.rl-iter h3.nh{gap:10px}
+.rl-iter{gap:clamp(32px,3.4vw,44px) clamp(28px,4vw,64px)}
+.p-reflect .sec .body > .sub.blk + .pstage{margin-top:14px}
+
+/* ===== Reflect research + problem layout (Dec 28) ===== */
+/* positioning map leads, the list narrows */
+@media (min-width: 1001px){ .p-reflect .fitmap{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)} .p-reflect .fitmap .map{aspect-ratio:16 / 12} }
+/* survey: the two headline numbers stacked on the left, the bars beside them */
+.sv-split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,4vw,64px);align-items:start}
+.sv-split .svres{grid-template-columns:1fr !important;gap:clamp(22px,2.4vw,32px);margin-top:0}
+.sv-split .wants{margin-top:0}
+.sv-split .wants .sub{margin-top:0}
+@media (max-width: 800px){ .sv-split{grid-template-columns:1fr} }
+
+/* Reflect problem loop v3: no step labels, the repeat sits on the rail right after the last dot */
+.p-reflect .steps .step .lp-r{position:absolute;top:-6px;left:22px;display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:8px;background:var(--lime-soft);color:var(--sel);font-size:var(--fs-small);font-weight:500;white-space:nowrap}
+.p-reflect .steps .step .lp-r svg{width:13px;height:13px}
+@media (max-width: 1000px){ .p-reflect .steps .step .lp-r{position:static;align-self:flex-start;margin-top:8px;order:9} }
+/* MF principles without numbers */
+.p-meet .mf-prin > .tile{grid-template-columns:1fr}
+/* Reflect research: clear breaks between subsections */
+.p-reflect .sec .body > .sub.blk,.p-reflect .sec .body > .blk > .sub:first-child,.p-reflect .sv-split{margin-top:clamp(56px,6vw,88px)}
+.p-reflect .sec .body > .sub.blk + .sv-split,.p-reflect .sec .body > .sub.blk + .cap + .sv-split{margin-top:clamp(20px,2vw,28px)}
+.p-reflect .fitmap{align-items:start}
+.p-reflect .sec .body > .lede + .sub.blk{margin-top:clamp(28px,3vw,40px) !important}
+.p-reflect .sec .body > .rfs + .sub.blk{margin-top:clamp(56px,6vw,88px) !important}
+
+/* ===== Reflect problem: the feedback loop as a circle (Dec 28) ===== */
+.rl-circle{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,20vw,260px) minmax(0,1fr);grid-template-areas:". t ." "l c r" ". b .";max-width:900px;margin:clamp(8px,1vw,16px) auto 0;column-gap:clamp(16px,2vw,24px);row-gap:14px;align-items:center}
+.rc-ring{grid-area:c;position:relative;aspect-ratio:1}
+.rc-ring svg{display:block;width:100%;height:100%;overflow:visible}
+.rc-c{fill:none;stroke:var(--line-2,#D4D4D4);stroke-width:1.5}
+.rc-a path{fill:none;stroke:var(--ink-3);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rc-ring circle[class^="n"]{fill:var(--sheet);stroke:var(--ink-3);stroke-width:1.5}
+.rc-ring circle.n.on,.rc-ring circle.on{fill:var(--lime);stroke:var(--lime-soft);stroke-width:6;paint-order:stroke}
+.rc-mid{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:var(--fs-small);font-weight:500;color:var(--sel);text-align:center}
+.rc-mid svg{width:16px;height:16px}
+.rc-s{display:grid;gap:6px}
+.rc-s b{font-size:var(--fs-body);font-weight:600;line-height:1.35;color:var(--ink)}
+.rc-s p{margin:0;font-size:var(--fs-body);line-height:1.45;color:var(--ink-2)}
+.rc-s.on b{color:var(--sel)}
+.rc-s.t{grid-area:t;text-align:center;justify-items:center;align-self:end}
+.rc-s.b{grid-area:b;text-align:center;justify-items:center;align-self:start}
+.rc-s.r{grid-area:r;text-align:left;justify-self:start}
+.rc-s.l{grid-area:l;text-align:right;justify-self:end;justify-items:end}
+@media (max-width: 700px){
+  .rl-circle{grid-template-columns:1fr;grid-template-areas:"c" "t" "r" "b" "l";row-gap:0;margin-top:20px}
+  .rc-ring{width:180px;justify-self:center;margin-bottom:20px}
+  .rc-s,.rc-s.t,.rc-s.b,.rc-s.r,.rc-s.l{text-align:left;justify-self:stretch;justify-items:start;align-self:auto;padding:14px 0;border-top:1px solid var(--line)}
+}
+.rc-a path{stroke:var(--ink-2);stroke-width:1.75}
+
+@media (max-width: 700px){ .rc-ring{width:160px} }
+.rc-a path{fill:var(--ink-3);stroke:none}
+@media (min-width: 1001px){ .p-reflect .steps + .loop-note{margin-top:14px} }
+
+/* ===== Reflect signals: one real message, each signal points at what it caught (Dec 28) ===== */
+.rl-sig{display:grid;gap:clamp(28px,3vw,40px)}
+.sg-msg{margin:0;display:grid;gap:12px;padding:clamp(22px,2.6vw,32px) clamp(22px,2.6vw,36px);background:var(--lime-soft);border-radius:var(--r,10px)}
+.sg-k{color:var(--ink-3)}
+.sg-t{font-size:var(--fs-title);line-height:1.45;font-weight:500;color:var(--ink);letter-spacing:-.01em}
+.sg-t mark{background:none;color:inherit;padding:0 1px;border-bottom:2px solid var(--lime-edge);transition:background .2s,color .2s,border-color .2s}
+.sg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
+.sg{display:grid;align-content:start;gap:8px;padding-top:18px;border-top:2px solid var(--line)}
+.sg-q{justify-self:start;font-size:var(--fs-small);font-weight:500;color:var(--sel);margin-bottom:6px}
+.sg-q.m4{color:var(--ink-3);font-weight:400}
+.sg h3{margin:0;font-size:var(--fs-body);font-weight:600;line-height:1.35}
+.sg p{margin:0;font-size:var(--fs-body);line-height:1.5;color:var(--ink-2)}
+.sg{transition:border-color .2s}
+.rl-sig:has(.s1:hover) .sg-t .m1,.rl-sig:has(.s2:hover) .sg-t .m2,.rl-sig:has(.s3:hover) .sg-t .m3{background:var(--lime);color:#fff;border-color:var(--lime);border-radius:4px}
+.sg.s1:hover,.sg.s2:hover,.sg.s3:hover{border-top-color:var(--lime)}
+@media (max-width: 1000px){ .sg-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width: 600px){ .sg-grid{grid-template-columns:1fr;gap:28px} }
+.sg-msg{background:none;padding:0;border-radius:0}
+.sg-t mark{border-bottom-width:3px}
+.p-reflect .sec .body > .rl-sig + .sub.blk{margin-top:clamp(56px,6vw,88px) !important}
+
+/* ===== Reflect signals v2: annotated sentence, callout lines to each signal (Dec 28) ===== */
+.rl-ann{position:relative}
+.an-msg{margin:0;text-align:center;font-size:var(--fs-body);font-weight:500;line-height:1.6;color:var(--ink)}
+.an-msg span{display:inline-block;padding:14px 22px;border:1px solid var(--line);border-radius:var(--r,10px);background:var(--sheet)}
+.an-msg mark{background:var(--lime-soft);color:var(--sel);padding:2px 4px;border-radius:4px}
+.an-lines{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.an-lines path{fill:none;stroke:var(--lime-edge);stroke-width:1.5}
+.an-lines circle{fill:var(--lime)}
+.an-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,40px);margin-top:clamp(72px,7vw,96px)}
+.an{display:grid;align-content:start;gap:8px}
+.an-q{justify-self:start;font-size:var(--fs-small);font-weight:500;color:var(--sel);margin-bottom:4px}
+.an.x .an-q{color:var(--ink-3);font-weight:400}
+.an h3{margin:0;font-size:var(--fs-body);font-weight:600;line-height:1.35}
+.an p{margin:0;font-size:var(--fs-body);line-height:1.5;color:var(--ink-2)}
+.p-reflect .sec .body > .rl-ann ~ .sub.blk{margin-top:clamp(56px,6vw,88px) !important}
+@media (max-width: 1000px){
+  .an-lines{display:none}
+  .an-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}
+  .an-msg{text-align:left}
+}
+@media (max-width: 600px){ .an-grid{grid-template-columns:1fr;gap:28px} .an-msg span{padding:14px 16px} }
+.an-msg mark{padding:1px 3px}
+@media (min-width: 1001px){ .an .an-q:not(.x .an-q){display:none} .an.x .an-q{position:absolute;margin-top:-26px} .an{position:relative} }
+/* signals v3: calm. plain sentence, no card, no lines */
+.an-msg{text-align:left;font-weight:400;color:var(--ink-2)}
+.an-msg span{display:inline;padding:0;border:0;background:none}
+.an-msg mark{color:var(--ink);font-weight:500}
+.an-grid{margin-top:clamp(28px,3vw,40px)}
+@media (min-width: 1001px){ .an .an-q:not(.x .an-q){display:inline} .an.x .an-q{position:static;margin-top:0} }
+.an-msg mark{padding:1px 2px;margin:0 -1px}
+
+/* ===== Reflect Dec 29: research fits, solution flow ===== */
+/* survey: the two stats span the chart's height */
+@media (min-width: 801px){
+  .sv-split{align-items:stretch}
+  .sv-split .svres{display:flex !important;flex-direction:column;justify-content:space-between;gap:24px}
+  .sv-split .svres .tile{padding-top:0;padding-bottom:0}
+}
+/* positioning map: as tall as the list, bigger logos */
+@media (min-width: 1001px){
+  .p-reflect .fitmap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:clamp(32px,4vw,64px)}
+  .p-reflect .fitmap .map{aspect-ratio:auto;height:100%;min-height:0}
+}
+.p-reflect .map .pt.lgp img.lg{width:36px;height:36px;border-radius:9px}
+.p-reflect .map .pt.lgp{gap:6px}
+.p-reflect .fitmap + *, .p-reflect .blk > .sub + .fitmap{margin-top:clamp(20px,2vw,28px)}
+/* solution: product first, then the signals */
+.p-reflect .pstage + .sub.blk{margin-top:clamp(56px,6vw,88px) !important}
+.p-reflect .sec .body > .lede + .pstage{margin-top:clamp(28px,3vw,40px)}
+.p-reflect .sec .body > .lede + .sub.blk + .pstage{margin-top:clamp(16px,1.6vw,20px)}
+
+/* ===== Reflect simplify (Dec 29): one surface for visuals, open text, one solid accent ===== */
+/* research studies: open columns, no boxes */
+.p-reflect .grid > .tile.rf{background:none !important;border-radius:0;padding:20px 0 0;border-top:1px solid var(--line)}
+.p-reflect .grid:has(> .tile.rf){gap:clamp(28px,3vw,40px) clamp(32px,4vw,64px)}
+/* the product stage uses the same neutral surface as the map */
+.p-reflect .pstage,:root[data-theme="dark"] .p-reflect .pstage{background:var(--card)}
+/* user flow: plain steps, outlined questions, solid only for Reflect's checks */
+.p-reflect .rl-st{background:none;padding:0 4px;min-height:36px}
+.p-reflect .rl-st.q{padding:0 14px}
+.p-reflect .rl-st.chk{padding:0 14px}
+.p-reflect .rl-o{background:none;padding:10px 0 10px 16px;border-left:2px solid var(--line);border-radius:0}
+.p-reflect .rl-o.yes{background:none;border-left-color:var(--lime)}
+/* iteration: the fix reads as a soft reply, not a solid block */
+.p-reflect .rl-b.now{background:var(--lime-soft);color:var(--ink)}
+.p-reflect .rl-st.chk{background:var(--lime);color:var(--on-lime)}
+@media (max-width: 800px){ .p-reflect .rl-st:not(.q):not(.chk){padding:0} }
+
+/* ===== Fewer lines (Dec 29): lines only between sections; space does the rest ===== */
+.head .meta > div{border-top:0 !important;padding:0 !important}
+.head .meta{display:grid;gap:14px}
+.p-reflect .grid > .tile.rf{border-top:0;padding-top:0}
+.p-reflect .grid:has(> .tile.rf){row-gap:clamp(40px,4.4vw,56px)}
+.p-reflect .rl-o{border-left:0;padding-left:0}
+.p-reflect .ts-row,.p-reflect .ts-head{border-top:0 !important;border-bottom:0 !important}
+.p-reflect .ts-row{padding-top:clamp(18px,2vw,24px);padding-bottom:clamp(18px,2vw,24px)}
+.p-reflect .sec .body > .sub.blk + .rfs{margin-top:clamp(20px,2vw,28px)}
+
+/* ===== Fewer lines, all projects (Dec 29): dividers only between sections ===== */
+/* Meeting Finder */
+.p-meet .tl-rows{border-top:0 !important}
+.p-meet .tl-rows > li{border-bottom:0 !important}
+.p-meet .tile.stat{border-left:0 !important;padding-left:0 !important}
+.p-meet figure.hq{border-top:0 !important}
+.p-meet .mf-prin{border-top:0 !important}
+.p-meet .mf-prin > .tile{border-bottom:0 !important}
+.p-meet .rf2.rlist{border-top:0 !important}
+.p-meet .rf2-c{border-bottom:0 !important}
+.p-meet .rf-txt p.was,.p-meet .rf-txt p.now{border-left:0 !important;padding-left:0 !important}
+.p-meet table th,.p-meet table td{border-bottom:0 !important}
+/* Meta Ads */
+.p-meta .ma-shift > li{border-left:0 !important;padding-left:0 !important}
+.p-meta .ma-type > div{border-top:0 !important}
+.p-meta .mt-r{border-top:0 !important}
+.p-meta .ma-quote{border-left:0 !important;padding-left:0 !important}
+.p-meet .mf-cmp{box-shadow:none !important}
+.p-meet .mf-cmp tr,.p-meet .mf-cmp td,.p-meet .mf-cmp th{border:0 !important;box-shadow:none !important}
+@media (max-width: 1000px){
+  .p-meet .tile.stat{border-top:0 !important;border-bottom:0 !important}
+  .p-meta .ma-shift > li{border-top:0 !important}
+}
+@media (max-width: 700px){ .p-meet .mf-cmp tbody th{padding-left:0 !important} .p-meet .mf-cmp tbody tr{padding-left:0 !important} }
+/* studies: each one a tight group, clear space between groups */
+.p-reflect .grid > .tile.rf{display:flex;flex-direction:column;gap:6px;align-self:start}
+.p-reflect .grid > .tile.rf h3{margin:0}
+.p-reflect .grid > .tile.rf .rf-s{margin:4px 0 0}
+.p-reflect .grid > .tile.rf cite{margin-top:4px !important}
+.p-reflect .grid:has(> .tile.rf){row-gap:clamp(48px,5vw,64px);align-items:start}
+.p-reflect .sec .body > .sub.blk + .grid.rfs{margin-top:clamp(28px,3vw,36px) !important}
+
+/* ===== Soft tint groups (Dec 29): a faint surface, no border, marks each item in a group ===== */
+:root{--tint:color-mix(in srgb,var(--card) 60%,var(--sheet,#fff))}
+.p-reflect .grid > .tile.rf,
+.p-meet figure.hq,
+.p-meet .mf-prin > .tile,
+.p-meta .ma-shift > li{background:var(--tint) !important;border-radius:10px !important;padding:clamp(20px,2vw,26px) !important}
+.p-reflect .grid:has(> .tile.rf){gap:clamp(12px,1.2vw,16px) !important;align-items:stretch}
+.p-reflect .grid > .tile.rf{align-self:stretch}
+.p-reflect .grid > .tile.rf cite{margin-top:auto !important;padding-top:10px}
+.p-meet :is(.mf-prin, :has(> figure.hq)){gap:clamp(12px,1.2vw,16px) !important}
+.p-meta .ma-shift{gap:clamp(12px,1.2vw,16px) !important}
+/* Reflect: one lighter gray for every surface */
+.p-reflect{--surf:#F8F8F7}
+:root[data-theme="dark"] .p-reflect{--surf:var(--card)}
+.p-reflect .grid > .tile.rf,.p-reflect .map,.p-reflect .pstage,.p-reflect .rl-b.was{background:var(--surf) !important}
+.p-reflect .sec .body > .sub.blk + .grid.rfs{margin-top:clamp(14px,1.4vw,18px) !important}
+img.lg[src*="chatgpt"]{background:#fff !important}
+/* validation table: tighter feature column, more room before "What we learned", hairline rows */
+@media (min-width: 801px){
+  .p-reflect .ts-head,.p-reflect .ts-row{grid-template-columns:minmax(0,.48fr) minmax(0,1.2fr) minmax(0,1fr);column-gap:clamp(16px,2vw,28px)}
+  .p-reflect .ts-head > :nth-child(3),.p-reflect .ts-row > :nth-child(3){padding-left:clamp(24px,3.4vw,56px)}
+}
+.p-reflect .ts-row{border-top:1px solid var(--line) !important}
+/* studies: stat sits inside the sentence */
+.p-reflect .rf-s.in{display:block !important;font-size:var(--fs-body);line-height:1.5;color:var(--ink-2)}
+.p-reflect .rf-s.in b{display:inline;margin:0;vertical-align:baseline;font-size:inherit;font-weight:600;letter-spacing:0;line-height:inherit;color:var(--sel)}
+.p-reflect .rf-s.in b{margin:0 !important;padding:0 !important}
+.an-note{margin:clamp(28px,3vw,40px) 0 0;font-size:var(--fs-body);line-height:1.5;color:var(--ink)}
+/* flow: arrows into a check are labeled Yes, so each check reads as conditional */
+.rl-ar.yes{position:relative}
+.rl-ar.yes::before{content:"Yes";position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:var(--fs-label);font-weight:600;color:var(--sel);line-height:1}
+@media (max-width: 1000px){ .rl-ar.yes::before{transform:translateX(-50%) rotate(-90deg);top:50%;left:calc(50% + 18px)} }
+.rl-o.yes b.rl-st.chk{display:inline-flex;min-height:36px;padding:0 14px;border-radius:10px;margin-bottom:4px;white-space:nowrap}
+@media (max-width: 1000px){ .rl-ar.yes::before{left:50%;top:-6px;transform:translate(-50%,-100%) rotate(-90deg);transform-origin:50% 100%} }
+.rl-ar.yes::before{font-style:normal}
+
+/* ===== No tint boxes (Dec 29): open text, grouped by spacing ===== */
+.p-reflect .grid > .tile.rf,
+.p-meet figure.hq,
+.p-meet .mf-prin > .tile,
+.p-meta .ma-shift > li{background:none !important;border-radius:0 !important;padding:0 !important}
+.p-reflect .grid:has(> .tile.rf){gap:clamp(40px,4.4vw,56px) clamp(40px,5vw,80px) !important;align-items:start}
+.p-reflect .grid > .tile.rf cite{margin-top:2px !important;padding-top:0}
+.p-meet :is(.mf-prin, :has(> figure.hq)){gap:clamp(36px,4vw,48px) clamp(40px,5vw,80px) !important}
+.p-meta .ma-shift{column-gap:clamp(32px,4vw,56px) !important;row-gap:12px !important}
+@media (max-width: 800px){ .p-meta .ma-shift{row-gap:40px !important} .p-meta .ma-shift > li{row-gap:10px} }
+/* Reflect: subsection labels read as labels, not as another title */
+.p-reflect .sec .body .sub{font-family:var(--mono);font-size:var(--fs-label) !important;font-weight:400 !important;letter-spacing:0;color:var(--ink-3) !important;text-transform:none}
+.p-reflect .sec .body .sub{color:var(--ink-2) !important}
+/* Reflect type roles: sentences are body (16), metadata is small (14), labels are mono (12) */
+.p-reflect .sec .body .cap.rs-cap{font-size:var(--fs-body) !important;line-height:1.5;color:var(--ink-2)}
+.p-reflect .sec .body .cap{color:var(--ink-2)}
+@media (max-width: 1279px){ br.lg{display:none} }
+@media (min-width: 1001px){
+  .rl-ar.yes{width:58px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 12'%3E%3Cpath d='M3 6h38M36.5 1.5L41 6l-4.5 4.5' fill='none' stroke='%23A3A3A3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/43px auto no-repeat}
+  .rl-ar.yes::before{top:0}
+}
+/* in-content mono labels: readable gray, not the faintest one */
+.sec .body .mono.k,.sec .body .rl-lab,.sec .body .rm-note .k,.p-reflect .sec .body .sub{color:var(--ink-2) !important}
+
+/* ===== Beli (Dec 29): demos ~20% faster, To-be aligned with As-is, shared type roles ===== */
+.sseq .ss{transition-duration:.72s}
+.kseq .kc21{transition:opacity .3s ease,transform 1.7s cubic-bezier(.22,.7,.25,1)}
+.kseq .kc22{transition:opacity .3s ease,transform .95s cubic-bezier(.55,0,.25,1) .68s}
+.kseq .cursor{transition:opacity .32s ease,transform .72s var(--ease)}
+@media (min-width: 621px){
+  .p-beli .r-tobe .r-notes{align-self:start}
+}
+/* type roles: in-content titles are body 600, sub labels are mono labels */
+.p-beli .r-notes h3,.p-beli .r-tobe .r-notes h3{font-size:var(--fs-body) !important;font-weight:600 !important;line-height:1.35;letter-spacing:-.01em;margin-bottom:0;white-space:normal}
+.p-beli .sec .body .sub{font-family:var(--mono);font-size:var(--fs-label) !important;font-weight:400 !important;letter-spacing:0;color:var(--ink-2) !important}
+.p-beli table th span{font-size:var(--fs-label) !important}
+.p-beli .rc-t{font-size:var(--fs-body) !important}
+@media (max-width: 700px){ .p-beli .rate .r-asis > h3::before{content:"Before · "} }
+
+/* Beli visual design: simplified type specimens */
+.tspecs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,48px);padding-top:22px}
+.tsp{display:grid;gap:12px;align-content:start}
+.tsp h4{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(26px,2.2vw,32px);line-height:1;margin-bottom:6px}
+.tsp.roboto h4{font-family:'Roboto Condensed',sans-serif;font-weight:500;letter-spacing:-.01em}
+.tsp .tr{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.tsp.barlow .tn{font-family:'Barlow Condensed',sans-serif;font-weight:600;line-height:1.1}
+.tsp.roboto .tn{font-family:'Roboto Condensed',sans-serif;font-weight:400;line-height:1.2}
+.tsp .ts{font-family:var(--mono);font-size:var(--fs-label);color:var(--ink-2)}
+.bt-in{width:100%}
+@media (max-width: 620px){ .tspecs{grid-template-columns:1fr} }
+.tsp h4{font-size:var(--fs-small) !important;color:var(--ink-2);margin-bottom:4px;letter-spacing:.01em}
+.tsp h4{padding-bottom:10px;border-bottom:1px solid var(--line)}
+
+/* ===== Beli Dec 29: hero, visual design, before/after compare ===== */
+/* hero: orange runs to the sheet edges, phones sit still, big phone plays the rating demo */
+.p-beli .sheet:has(> .head){overflow:hidden;padding-bottom:0}
+.p-beli .head{margin-inline:calc(-1 * clamp(16px,1.8vw,24px));border-radius:0;margin-bottom:0}
+.p-beli .head .tl-phone.two .phone,.p-beli .head .tl-recap{animation:none !important;translate:none}
+.p-beli .head .tl-phone .pscreen > img{animation:none !important}
+.p-beli .head .tl-phone .pscreen > img.k1{opacity:1}
+
+/* visual design: color system across, typography underneath on the same three columns */
+@media (min-width: 701px){
+  .p-beli .bsys{grid-template-columns:1fr !important}
+  .p-beli .bsys{--cg:clamp(16px,2.2vw,32px)}
+  .p-beli .bsys .bcol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr auto;column-gap:var(--cg);row-gap:12px;padding-bottom:clamp(14px,1.6vw,20px)}
+  .p-beli .bsys .bcol > .ovk{grid-column:1 / -1;margin-bottom:4px}
+  .p-beli .bsys .bcol .bgrp{display:grid;grid-row:2 / span 3;grid-template-rows:subgrid;row-gap:12px;margin:0}
+  .p-beli .bsys .bcol .bgrp:first-of-type{grid-column:1}
+  .p-beli .bsys .bcol .bgrp + .bgrp{grid-column:2 / span 2;grid-template-columns:subgrid;column-gap:var(--cg)}
+  .p-beli .bsys .bcol .bgrp + .bgrp > .chip,.p-beli .bsys .bcol .bgrp + .bgrp > p{grid-column:1 / -1}
+  .p-beli .bsys .bcol .bgrp > .chip{justify-self:start;align-self:start}
+  .p-beli .bsys .bcol .bgrp:first-of-type .swb{display:flex;flex-direction:column}
+  .p-beli .bsys .bcol .bgrp:first-of-type .sw1{flex:1}
+  .p-beli .bsys .btype{padding:clamp(14px,1.6vw,20px) clamp(22px,2.6vw,36px) clamp(22px,2.6vw,36px) !important;display:block}
+  .p-beli .bt-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--cg);row-gap:12px;width:100%;margin:0}
+  .p-beli .bt-in > .ovk,.p-beli .bt-in > p{grid-column:1;margin:0}
+  .p-beli .bt-in > .ovk{align-self:end}
+  .p-beli .bt-in > .tspecs{grid-column:2 / span 2;grid-row:1 / span 2;grid-template-columns:subgrid;column-gap:var(--cg);padding-top:0}
+}
+
+/* rating + ranking: Before and After as matching panels, text on top, screens aligned below */
+.cmp{--vh:clamp(400px,36vw,520px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:clamp(12px,1.4vw,20px)}
+.cmp .cp{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:clamp(16px,1.6vw,22px);border-radius:12px;padding:clamp(22px,2.4vw,32px)}
+.cmp .cp.was{box-shadow:inset 0 0 0 1px var(--line)}
+.cmp .cp.now{background:#FEEFEC}
+.cmp .cp > .chip{justify-self:start;align-self:start}
+.cmp .cp-t{display:grid;gap:14px;align-content:start}
+.cmp .cp-t h3{font-size:var(--fs-body);font-weight:600;line-height:1.35;color:var(--ink);margin:0 0 4px}
+.cmp .cp-t p{font-size:var(--fs-body);line-height:1.5;color:var(--ink-2);margin:0;max-width:52ch}
+.cmp .cp-f{display:block}
+.cmp .cp-v{position:relative;margin:0;padding:clamp(8px,1.2vw,16px) 0 0;display:flex;align-items:flex-end;justify-content:center;gap:12px;align-self:end}
+.cmp .cp-v.duo img{height:var(--vh);width:auto;max-width:calc(50% - 6px);object-fit:contain;display:block}
+.cmp .cp-v.duo.one img{max-width:100%}
+.cmp .cp-v .phone{width:calc(var(--vh) * .494);flex:none}
+.cmp .cp-v .preplay{position:absolute;left:calc(50% + var(--vh) * .247 + 14px);bottom:4px;margin:0}
+.cmp .cp-v[data-done] .preplay{transform:none}
+@media (max-width: 1000px){ .cmp .cp-v .preplay{left:auto;right:0} }
+@media (max-width: 700px){
+  .cmp{--vh:min(420px,112vw);grid-template-columns:1fr;grid-template-rows:none;row-gap:12px}
+  .cmp .cp{grid-row:auto;grid-template-rows:none}
+  .cmp .cp-v{flex-direction:column;align-items:center}
+  .cmp .cp-v.duo{flex-direction:row}
+  .cmp .cp-v.duo img{height:auto;width:calc(50% - 6px);max-width:none}
+  .cmp .cp-v.duo.one img{width:min(70%,260px)}
+  .cmp .cp-v .phone{width:min(72%,260px)}
+  .cmp .cp-v .preplay{position:static;margin:8px 0 0}
+}
+
+/* ranking demo: Din Tai Fung starts sliding down as the #21 card rises */
+.kseq .kc22{transition:opacity .3s ease,transform 1.5s cubic-bezier(.22,.7,.25,1) 0s}
+.kseq[data-step="4"] .kc22 .v22,.kseq[data-step="5"] .kc22 .v22{transition-delay:.55s}
+.kseq[data-step="0"] .kc,.kseq[data-step="0"] .kc22 .v22{transition:none}
+.cmp .cp-t p{box-shadow:none !important;padding:0 !important;background:none !important;border-radius:0 !important}
+.p-beli .head{max-width:none}
+.p-beli .rc-alb figure img{width:70%}
+.p-beli .rc-map figure img{width:76%}
+.cmp .cp.was .cp-t{gap:0}
+@media (max-width: 620px){ .tspecs{row-gap:32px} }
+
+/* Beli: swatches same shape, After colors grouped tighter than Before/After */
+.p-beli .bsys .sw3 i.lt{box-shadow:none}
+@media (min-width: 701px){
+  .p-beli .bsys{--cg:clamp(10px,1vw,14px);--split:clamp(28px,3.6vw,56px)}
+  .p-beli .bsys .bcol,.p-beli .bt-in{grid-template-columns:minmax(0,1fr) var(--split) minmax(0,1fr) minmax(0,1fr)}
+  .p-beli .bsys .bcol .bgrp + .bgrp{grid-column:3 / span 2}
+  .p-beli .bt-in > .tspecs{grid-column:3 / span 2;column-gap:var(--cg)}
+  .p-beli .bsys .bcol .bgrp + .bgrp .swb{align-self:stretch;display:flex;flex-direction:column}
+  .p-beli .bsys .bcol .bgrp + .bgrp .sw1{flex:1}
+  .p-beli .bsys .bcol .bgrp + .bgrp .sw3{flex:none}
+}
+/* Beli: Design Opportunity sits under the map text, beside the chart */
+.p-beli .map-side{display:grid;gap:clamp(28px,3vw,40px);align-content:center}
+.p-beli .map-side .rm-note{margin:0}
+
+/* Beli compare v2: After is the wide, highlighted panel; Before is a smaller reference */
+@media (min-width: 701px){
+  .cmp{--vb:clamp(300px,28vw,400px);--vh:clamp(440px,42vw,600px);grid-template-columns:minmax(0,4.2fr) minmax(0,7.8fr)}
+  .cmp .cp.was{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+  .cmp .cp.was .cp-v.duo img{height:var(--vb)}
+  .cmp .cp.was .cp-t h3{color:var(--ink-2)}
+  .cmp .cp.now{background:#FEEFEC;padding:clamp(26px,2.8vw,40px)}
+  .cmp .cp.now .cp-t{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,2.4vw,36px);row-gap:18px}
+  .cmp.rank .cp.now .cp-t{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cmp .cp.now .cp-f{border-top:2px solid #F25A43;padding-top:12px}
+}
+@media (min-width: 701px){ .cmp{--vb:clamp(340px,32vw,470px)} .cmp .cp.was .cp-v{align-self:center} }
+
+/* Beli compare v3: Before only as tall as its content, smaller screens */
+@media (min-width: 701px){
+  .cmp{--vb:clamp(280px,25vw,360px)}
+  .cmp .cp.was{grid-template-rows:none;align-self:start;align-content:start}
+  .cmp .cp.was .cp-v{align-self:start;justify-content:flex-start}
+}
+/* map text + Design Opportunity: tighter, even rhythm */
+.p-beli .map-side{gap:clamp(24px,2.4vw,32px)}
+.p-beli .map-side .map-say{line-height:1.5}
+.p-beli .map-side .rm-note{line-height:1.45}
+.p-beli .map-side .rm-note .k{display:block;margin:0 0 8px}
+
+/* ===== Beli Rating/Ranking v4: one After panel, Before as a small inset ===== */
+.cmp2{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(32px,6vw,96px);align-items:center;background:#FEEFEC;border-radius:12px;padding:clamp(28px,3.6vw,56px) clamp(28px,5vw,80px)}
+.cmp2 .chip{justify-self:start;align-self:flex-start}
+.c2-txt{display:flex;flex-direction:column;gap:clamp(20px,2vw,28px);max-width:460px}
+.c2-f{display:grid;gap:clamp(18px,1.8vw,24px)}
+.cmp2 h3{font-size:var(--fs-body);font-weight:600;line-height:1.35;color:var(--ink);margin:0 0 4px}
+.cmp2 p{font-size:var(--fs-body) !important;line-height:1.5;color:var(--ink-2);margin:0;box-shadow:none !important;padding:0 !important;background:none !important}
+.c2-was{display:flex;gap:16px;align-items:center;margin-top:clamp(8px,1.4vw,20px);padding:12px 16px 12px 12px;background:rgba(255,255,255,.7);border-radius:10px}
+.c2-th{display:flex;gap:5px;margin:0;flex:none}
+.c2-th img{height:clamp(104px,9vw,128px);width:auto;display:block;border-radius:6px}
+.c2-wt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.c2-wt h3{margin:0}
+.c2-wt .chip{margin-bottom:2px}
+.cmp2 .c2-v{position:relative;margin:0;display:block}
+.cmp2 .c2-v .phone{width:clamp(240px,23vw,310px)}
+.cmp2 .c2-v .preplay{position:absolute;left:calc(100% + 16px);bottom:4px;margin:0;transform:none}
+.cmp2 .c2-v[data-done] .preplay{transform:none}
+@media (max-width: 1000px){ .cmp2{column-gap:28px;padding-inline:clamp(22px,3vw,36px)} .cmp2 .c2-v{margin-right:56px} }
+@media (max-width: 700px){
+  .cmp2{grid-template-columns:1fr;row-gap:22px;padding:24px 20px}
+  .c2-txt{display:contents}
+  .cmp2 > .c2-txt > .chip{order:1}
+  .c2-f{order:2}
+  .cmp2 .c2-v{order:3;justify-self:center;margin:0;display:flex;flex-direction:column;align-items:center}
+  .cmp2 .c2-v .phone{width:min(72%,270px)}
+  .cmp2 .c2-v .preplay{position:static;margin-top:10px}
+  .c2-was{order:4;margin-top:4px}
+  .c2-th img{height:96px}
+}
+@media (min-width: 1001px){ .cmp2{grid-template-columns:minmax(0,480px) auto;justify-content:center;column-gap:clamp(64px,9vw,150px)} }
+.c2-th img{height:clamp(120px,10vw,150px)}
+@media (max-width: 700px){ .cmp2 .c2-v{width:100%;justify-self:stretch} .c2-th img{height:110px} }
+@media (max-width: 700px){ .c2-was{flex-direction:column-reverse;align-items:flex-start;padding:14px} .c2-th img{height:130px} }
+.p-beli .rc-alb figure img,.p-beli .rc-map figure img{bottom:clamp(18px,2vw,28px)}
+
+/* Beli Dec 29 late: equal swatch heights, wider font gap */
+.p-beli .bsys .bcol .swb{margin:0 !important}
+@media (min-width: 701px){ .p-beli .bt-in > .tspecs{column-gap:clamp(40px,5vw,80px)} }
+/* Rating/Ranking: After title, Before label on top, group shifted left, replay level with Save */
+.cmp2 .c2-h{font-size:var(--fs-title);font-weight:500;line-height:1.2;letter-spacing:-.01em;color:var(--ink);margin:-4px 0 0}
+.c2-was{flex-direction:column;align-items:flex-start;gap:12px;padding:14px 16px 16px}
+.c2-row{display:flex;gap:16px;align-items:center}
+.c2-wt{gap:4px}
+@media (min-width: 1001px){ .cmp2{justify-content:start;padding-left:clamp(48px,6vw,96px)} }
+@media (min-width: 701px){ .cmp2 .c2-v .preplay{top:calc(91.5% - 19px);bottom:auto} }
+.cmp2 .c2-v .preplay{border-radius:999px}
+@media (max-width: 700px){
+  .cmp2 > .c2-txt > .chip{order:1} .cmp2 .c2-h{order:2;margin:0} .c2-f{order:3} .cmp2 .c2-v{order:4} .c2-was{order:5}
+}
+.p-beli .map-side{gap:clamp(40px,4vw,56px)}
+/* Rating/Ranking spacing pass: label hugs title, title one line, tight title/desc pairs */
+.c2-row{align-items:flex-start}
+.c2-wt h3{margin-top:-3px}
+@media (min-width: 701px){
+  .c2-txt{gap:0;max-width:580px}
+  .cmp2 > .c2-txt > .chip{margin-bottom:14px}
+  .cmp2 .c2-h{margin:0 0 clamp(26px,2.6vw,34px);white-space:nowrap}
+  .c2-f{gap:clamp(18px,1.6vw,22px)}
+  .c2-f h3{margin:0 0 2px}
+  .c2-was{margin-top:clamp(30px,3vw,40px)}
+}
+@media (min-width: 1001px){ .cmp2{grid-template-columns:minmax(0,580px) auto} }
+@media (max-width: 1100px){ .cmp2 .c2-h{white-space:normal} }
+@media (max-width: 700px){ .cmp2 .c2-h{margin-top:-8px} .c2-f h3{margin-bottom:2px} }
+@media (min-width: 701px){ .c2-was{align-self:flex-start} }
+@media (min-width: 1001px){ .cmp2{column-gap:clamp(40px,5vw,80px)} }
+@media (min-width: 1001px){ .cmp2{grid-template-columns:auto auto;justify-content:start} .c2-txt{max-width:560px} }
+
+/* Beli hero: text aligned with the page content line, like the other case studies */
+.p-beli .head{padding-left:max(clamp(22px,3.4vw,52px),calc((100vw - 28px - 1252px) / 2 + 6px));padding-right:max(clamp(22px,3.4vw,52px),calc((100vw - 28px - 1252px) / 2 + 6px))}
+@media (min-width: 1001px){ .p-meet .head > :not(.hero-art){margin-left:6px} }
+
+/* Beli hero: ranking cards swap beside the phone (Jack's Wife Freda rises to #21, Din Tai Fung slides to #22) */
+.p-beli .head .phone{position:relative}
+.h-rank{--w:clamp(118px,11vw,160px);position:absolute;right:calc(100% - 34px);top:36%;width:calc(var(--w) * 1.45);height:calc(var(--w) * 1.7);z-index:3;pointer-events:none}
+.h-rank img{display:block;width:100%;height:auto}
+.hr-j{position:absolute;right:0;top:0;width:100% !important;filter:drop-shadow(0 10px 22px rgba(80,20,10,.28));animation:hrJ 6.5s cubic-bezier(.22,.7,.25,1) infinite}
+.hr-d{position:absolute;right:calc(var(--w) * .12);top:0;width:var(--w);filter:drop-shadow(0 8px 18px rgba(80,20,10,.2));animation:hrD 6.5s cubic-bezier(.33,0,.25,1) infinite}
+.hr-d .b{position:absolute;left:0;top:0;opacity:0;animation:hrB 6.5s ease infinite}
+@keyframes hrJ{0%,12%{opacity:0;transform:translateY(70%)}20%{opacity:1}42%,86%{opacity:1;transform:translateY(0)}96%,100%{opacity:0;transform:translateY(0)}}
+@keyframes hrD{0%,12%{opacity:1;transform:translateY(8%)}42%,86%{opacity:1;transform:translateY(calc(var(--w) * 1.08))}96%{opacity:0;transform:translateY(calc(var(--w) * 1.08))}97%{opacity:0;transform:translateY(8%)}100%{opacity:1;transform:translateY(8%)}}
+@keyframes hrB{0%,26%{opacity:0}34%,92%{opacity:1}97%,100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){ .hr-j,.hr-d,.hr-d .b{animation:none} .hr-d{transform:translateY(calc(var(--w) * 1.08))} .hr-d .b{opacity:1} }
+@media (max-width: 700px){ .h-rank{--w:84px;right:calc(100% - 22px)} }
+.h-rank{right:calc(100% + clamp(12px,1.4vw,22px))}
+@media (max-width: 700px){ .h-rank{right:calc(100% + 8px)} }
+@media (max-width: 1279px){ .h-rank{display:none} }
+@media (max-width: 1359px){ .h-rank{display:none} }
+
+/* Beli positioning map: brand logos instead of dots */
+.p-beli .map .pt.lgp{gap:6px;color:var(--ink)}
+.p-beli .map .pt.lgp img.lg{width:36px;height:36px;border-radius:9px;box-shadow:0 0 0 1px var(--line),0 4px 10px -4px rgba(0,0,0,.3)}
+.p-beli .map .pt.lgp em{display:block}
+.p-beli .map .pt .bl{width:20px;height:20px;border-radius:5px;display:block;flex:none}
+.p-beli .map .pt.ghost,.p-beli .map .pt.me{gap:8px;padding:6px 12px 6px 6px}
+.p-beli .map .pt.ghost .bl{box-shadow:0 0 0 1px var(--line)}
+@media (max-width: 700px){ .p-beli .map .pt.lgp img.lg{width:30px;height:30px;border-radius:8px} }
+@media (max-width: 700px){ .p-beli .map .pt.lgp img.lg{width:26px;height:26px;border-radius:7px} .p-beli .map .pt.lgp{gap:4px} }
+
+/* Beli hero: only the #21 card, floating gently; rating demo runs ~28% faster */
+.h-rank{height:auto;width:calc(var(--w) * 1.45)}
+.h-rank .hr-j{position:relative;animation:hBob 5s ease-in-out infinite}
+.p-beli .head .sseq .st{transition:opacity .4s ease calc(var(--d) * .72),transform .48s cubic-bezier(.34,1.45,.5,1) calc(var(--d) * .72)}
+.p-beli .head .sseq .sn{transition:opacity .3s ease calc(var(--d) * .72)}
+.p-beli .head .sseq[data-step="1"] .ovn .n0,.p-beli .head .sseq[data-step="2"] .ovn .n0{animation:ovOut .25s ease calc(var(--z) * .72) forwards}
+.p-beli .head .sseq[data-step="1"] .ovn .nm,.p-beli .head .sseq[data-step="2"] .ovn .nm{animation:ovIn .25s ease calc(var(--a) * .72) forwards,ovOut .2s ease calc(var(--z) * .72) forwards}
+.p-beli .head .sseq[data-step="1"] .ovn .nf,.p-beli .head .sseq[data-step="2"] .ovn .nf{animation:ovIn .25s ease calc(var(--a) * .72) forwards}
+.p-beli .head .sseq[data-step="0"] .st,.p-beli .head .sseq[data-step="0"] .sn{transition:none}
+@media (prefers-reduced-motion: reduce){ .h-rank .hr-j{animation:none} }
+
+/* Beli: hero and body share one sheet */
+.p-beli .sheet:has(> .head){padding-bottom:clamp(16px,1.8vw,24px)}
+.p-beli .sheet > .head + *{margin-top:clamp(16px,2vw,28px)}
+
+/* hero #21 card tucks slightly over the phone */
+.h-rank{right:calc(100% - clamp(20px,2vw,30px)) !important;z-index:10}
+
+/* Rating/Ranking: roomier Before card, phones in the same spot further right */
+.c2-was{padding-right:clamp(26px,2.4vw,34px)}
+@media (min-width: 1001px){ .cmp2{grid-template-columns:560px auto;column-gap:clamp(64px,8vw,130px)} }
+
+/* map: Beli today / redesigned as logo tiles with labels, like the others */
+.p-beli .map .pt.lgp.ghost,.p-beli .map .pt.lgp.me{background:none;box-shadow:none;padding:0;flex-direction:column;gap:6px;border-radius:0}
+.p-beli .map .pt.lgp.ghost em{color:var(--ink-2)}
+.p-beli .map .pt.lgp.ghost img.lg{opacity:.75}
+.p-beli .map .pt.lgp.me em{color:var(--sel);font-weight:600}
+.p-beli .map .pt.lgp.me img.lg{box-shadow:0 0 0 2px var(--sel),0 6px 14px -4px rgba(242,90,67,.45)}
+.p-beli .sheet > .head + .sec{border-top:0;margin-top:0}
+
+/* ===== Beli: Rating & Ranking as one tabbed section ===== */
+.rr-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#F3F2F1;margin-bottom:clamp(14px,1.6vw,20px)}
+.rr-t{display:inline-flex;align-items:center;gap:10px;padding:10px 20px 10px 16px;border:0;border-radius:9px;background:none;color:var(--ink-2);font:inherit;font-size:var(--fs-body);font-weight:500;cursor:pointer;transition:background .25s ease,color .25s ease,box-shadow .25s ease}
+.rr-t .mono{font-size:var(--fs-label);color:var(--ink-3);transition:color .25s ease}
+.rr-t:hover{color:var(--ink)}
+.rr-t.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 12px -6px rgba(0,0,0,.18)}
+.rr-t.on .mono{color:#F25A43}
+.rr-t:focus-visible{outline:2px solid #F25A43;outline-offset:2px}
+.rr-ps{display:grid}
+.rr-ps > .rr-p{grid-area:1 / 1;transition:opacity .35s ease,visibility 0s linear .35s;opacity:0;visibility:hidden}
+.rr-ps > .rr-p.on{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+@media (max-width: 700px){ .rr-tabs{display:flex} .rr-t{flex:1;justify-content:center;padding:10px 12px} }
+@media (prefers-reduced-motion: reduce){ .rr-ps > .rr-p{transition:none} }
+
+/* Beli Rating & Ranking: both panels shown, stacked, each with a small numbered label */
+.rr-all .rr-ps{display:flex;flex-direction:column}
+.rr-all .rr-ps > .rr-p{opacity:1;visibility:visible;transition:none}
+.rr-all .rr-k{display:flex;gap:10px;align-items:baseline;margin:0 0 12px}
+.rr-all .rr-k span{color:#F25A43}
+.rr-all .rr-p + .rr-k{margin-top:clamp(36px,4vw,56px)}
+@media (max-width: 700px){ .c2-was{flex-direction:column;align-items:flex-start} .c2-row{flex-direction:column-reverse;align-items:flex-start;gap:12px} .c2-wt{min-width:0} }
+
+/* ===== Beli Rating & Ranking v5: two Recap-style columns ===== */
+.rr2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);column-gap:var(--gap)}
+.rr2-c{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;min-width:0}
+.rr2 .rr-k{display:flex;gap:10px;align-items:baseline;margin:0 0 12px}
+.rr2 .rr-k span{color:#F25A43}
+.rr2-v{position:relative;margin:0;border-radius:var(--r);background:var(--card);display:flex;justify-content:center;align-items:center;padding:clamp(28px,3.2vw,48px) 0}
+.rr2-v .phone{width:clamp(200px,17vw,248px)}
+.rr2-v .preplay{position:absolute;right:clamp(14px,1.4vw,20px);bottom:clamp(14px,1.4vw,20px);margin:0;transform:none}
+.rr2-v[data-done] .preplay{transform:none}
+.rr2-h{font-size:var(--fs-title);font-weight:500;line-height:1.25;letter-spacing:-.01em;color:var(--ink);margin:clamp(22px,2.2vw,28px) 0 clamp(14px,1.4vw,18px)}
+.rr2-f{display:grid;gap:14px;align-content:start}
+.rr2 .cp-f h3{font-size:var(--fs-body);font-weight:600;line-height:1.35;color:var(--ink);margin:0 0 2px}
+.rr2 p{font-size:var(--fs-body) !important;line-height:1.5;color:var(--ink-2);margin:0;box-shadow:none !important;padding:0 !important;background:none !important}
+.rr2-was{margin-top:clamp(24px,2.6vw,32px);display:flex;flex-direction:column;align-items:flex-start;gap:12px;align-self:start}
+.rr2-was .chip{justify-self:start}
+.rr2 .c2-row{display:flex;gap:16px;align-items:flex-start}
+.rr2 .c2-th{display:flex;gap:5px;margin:0;flex:none}
+.rr2 .c2-th img{height:clamp(104px,9vw,128px);width:auto;display:block;border-radius:6px}
+.rr2 .c2-wt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rr2 .c2-wt h3{font-size:var(--fs-body);font-weight:600;color:var(--ink-2);margin:-3px 0 0}
+@media (max-width: 1100px){ .rr2 .c2-wt br.dk{display:none} }
+@media (max-width: 700px){
+  .rr2{grid-template-columns:1fr;grid-template-rows:none;row-gap:clamp(44px,10vw,56px)}
+  .rr2-c{display:block}
+  .rr2-v .phone{width:min(62%,230px)}
+  .rr2-h{margin:20px 0 12px}
+  .rr2-was{margin-top:22px}
+  .rr2 .c2-row{flex-direction:column-reverse;gap:12px}
+}
+
+/* Rating & Ranking v6: title first, Before + After screens share one compact gray stage */
+.rr2-h{margin:0 0 clamp(14px,1.4vw,18px)}
+.rr2-st{display:flex;align-items:flex-end;justify-content:center;gap:clamp(18px,2.4vw,36px);padding:clamp(22px,2.4vw,32px) clamp(18px,2vw,28px);border-radius:var(--r);background:var(--card)}
+.rr2-b,.rr2-a{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.rr2-th{display:flex;gap:6px;margin:0}
+.rr2-th img{height:clamp(240px,21vw,300px);width:auto;display:block;border-radius:10px;opacity:.9}
+.rr2 .rr2-v{background:none;padding:0;border-radius:0;display:block}
+.rr2 .rr2-v .phone{width:clamp(180px,15.5vw,224px)}
+.rr2 .rr2-a{position:relative}
+.rr2 .rr2-v .preplay{position:absolute;left:calc(100% + 12px);right:auto;bottom:4px}
+.rr2-f{margin-top:clamp(20px,2vw,26px)}
+.rr2-was{margin-top:clamp(20px,2.2vw,28px) !important;display:block;max-width:56ch}
+.rr2-was .mono{display:block;font-size:var(--fs-label);color:var(--ink-2);margin-bottom:6px}
+.rr2-was b{display:block;font-weight:600;color:var(--ink-2)}
+@media (max-width: 1100px){ .rr2 .rr2-v .preplay{left:auto;right:0;bottom:-48px} .rr2-st{padding-bottom:64px} }
+@media (max-width: 700px){
+  .rr2-th img{height:auto;width:min(26vw,110px)}
+  .rr2-st{padding:20px 14px 60px;gap:14px}
+  .rr2 .rr2-v .phone{width:min(46vw,200px)}
+}
+@media (max-width: 700px){ .rr2-th img + img{display:none} }
+
+/* Before / After labels: quiet mono text with a dot instead of filled chips */
+.chip.ba{background:none !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important;min-width:0 !important;font-family:var(--mono);font-size:var(--fs-label) !important;font-weight:400;letter-spacing:0;color:var(--ink-3);gap:8px;line-height:1.2;justify-content:flex-start}
+.chip.ba::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}
+.chip.ba.to{color:var(--sel)}
+.chip.ba.to::before{background:currentColor;box-shadow:none}
+
+/* Rating & Ranking stage: After leads, Before steps back, Replay stays inside */
+.rr2-st{position:relative;gap:clamp(16px,2vw,28px);padding:clamp(24px,2.6vw,36px) calc(clamp(18px,2vw,28px) + 96px) clamp(24px,2.6vw,36px) clamp(18px,2vw,28px)}
+.rr2-th img{height:clamp(170px,15vw,215px);opacity:.7;filter:saturate(.6)}
+.rr2-b{gap:10px}
+.rr2-a{gap:12px}
+.rr2 .rr2-v .phone{width:clamp(200px,17.5vw,252px)}
+.rr2 .rr2-a{position:static}
+.rr2 .rr2-v{position:static}
+.rr2 .rr2-v .preplay{position:absolute;left:auto;right:clamp(14px,1.4vw,20px);bottom:clamp(14px,1.4vw,20px);top:auto;margin:0;padding:8px 14px 8px 11px;font-size:var(--fs-small);gap:6px}
+.rr2 .rr2-v .preplay svg{width:15px;height:15px}
+@media (max-width: 1100px){ .rr2-st{padding:clamp(20px,2.4vw,30px) clamp(16px,2vw,24px) 64px} .rr2 .rr2-v .preplay{bottom:14px;right:14px} }
+@media (max-width: 700px){ .rr2-th img{width:min(22vw,92px);height:auto} .rr2-st{padding:20px 14px 60px} }
+.chip.ba{display:inline-flex !important;flex-direction:row !important;align-items:center !important}
+
+/* Rating & Ranking stage: icon-only replay, more air between Before and After */
+.rr2-st{gap:clamp(36px,4.4vw,72px);padding-right:calc(clamp(18px,2vw,28px) + 40px);padding-left:calc(clamp(18px,2vw,28px) + 12px)}
+.rr2 .rr2-v .preplay{width:40px;height:40px;padding:0;justify-content:center;font-size:0;gap:0;border-radius:50%}
+.rr2 .rr2-v .preplay svg{width:18px;height:18px}
+@media (max-width: 1100px){ .rr2-st{padding-right:clamp(16px,2vw,24px);padding-left:clamp(16px,2vw,24px);gap:clamp(24px,3vw,40px)} }
+@media (max-width: 700px){ .rr2-st{gap:18px} }
+.rr2 .rr2-v .preplay{font-size:0 !important;letter-spacing:0;overflow:hidden;flex:none}
+
+/* Rating & Ranking text: Before first, then After, each labelled like the stage */
+.rr2-c{grid-template-rows:subgrid}
+.rr2-tx{margin-top:clamp(22px,2.2vw,28px);display:grid;gap:clamp(20px,2vw,26px);align-content:start}
+.rr2-bt,.rr2-at{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.rr2-bt h4{font-size:var(--fs-body);font-weight:600;line-height:1.35;color:var(--ink-2);margin:2px 0 0}
+.rr2-bt p{margin-top:-6px !important}
+.rr2-at .rr2-f{margin-top:2px}
+/* replay sits beside the phone, level with its bottom button */
+@media (min-width: 701px){
+  .rr2-st{padding-left:calc(clamp(18px,2vw,28px) + 60px);padding-right:calc(clamp(18px,2vw,28px) + 60px)}
+  .rr2 .rr2-v{position:relative}
+  .rr2 .rr2-v .preplay{left:calc(100% + 16px);right:auto;top:calc(91.5% - 20px);bottom:auto}
+}
+@media (min-width: 701px) and (max-width: 1100px){ .rr2-st{padding:clamp(20px,2.4vw,30px) 64px clamp(20px,2.4vw,30px) 16px;gap:clamp(20px,2.6vw,32px)} .rr2-th img{height:clamp(140px,15vw,180px)} }
+.rr2-b,.rr2-a{flex:none}
+@media (min-width: 701px){ .rr2-c.rank .rr2-st{padding-left:clamp(18px,2vw,28px)} .rr2-c.rank .rr2-th img{height:clamp(140px,12.5vw,185px)} }
+
+/* Beli hero: soft peach like the landing-page card instead of solid orange */
+.p-beli .head{background:linear-gradient(155deg,#FFEDE6 0%,#FCD9CD 55%,#FBE7E0 100%);color:var(--ink);position:relative;isolation:isolate}
+.p-beli .head::after{content:"";position:absolute;right:14%;top:8%;width:min(46vw,640px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(242,90,67,.38),rgba(242,90,67,0) 68%);filter:blur(12px);z-index:-1;pointer-events:none}
+.p-beli .head h1,.p-beli .head .sum,.p-beli .head .meta dd{color:var(--ink)}
+.p-beli .head .sum{color:var(--ink)}
+.p-beli .head .meta dt{color:var(--ink-2)}
+.p-beli .head .back{color:var(--ink-2)}
+.p-beli .head .kind{background:#fff;color:#C23A26}
+.p-beli .head .tl-phone.two .phone,.p-beli .head .tl-recap{filter:drop-shadow(0 26px 30px rgba(110,35,20,.22))}
+.p-beli .hr-j{filter:drop-shadow(0 14px 24px rgba(110,35,20,.28))}
+@media (max-width: 700px){ .p-beli .head::after{right:-10%;top:auto;bottom:5%;width:90vw} }
+.h-rank{--w:clamp(96px,8.6vw,126px)}
+
+/* OpenVenn: reply-status legend uses the prototype's initials avatars */
+.mf-leg.av li{display:flex;align-items:center;gap:12px}
+.mf-leg.av i{position:relative;flex:none;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;background:#DFE2FA;color:#15161F;box-shadow:none}
+.mf-leg.av s{position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:9px;color:#fff;background:#4F5BD5;box-shadow:0 0 0 1.5px var(--sheet)}
+.mf-leg.av .n i{background:transparent;color:#9A9CB0;box-shadow:inset 0 0 0 1.5px #CFD1DE}
+.mf-leg.av .o i{background:#EEEFF3;color:#9A9CB0;text-decoration:line-through}
+.mf-leg.av .o s{background:#6E7085}
+.mf-leg.av .u i{background:#fff;color:#D2453F;box-shadow:inset 0 0 0 2px #D2453F}
+@media (max-width:700px){.mf-leg.av{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Meta hero: Try the prototype button under the summary, jumps to the interactive flow */
+@media (min-width: 1001px){
+  .p-meta .head > .try-btn{grid-column:1 / 8;grid-row:5;align-self:start}
+  .p-meta .head > .ma-hero{grid-row:6}
+}
+
+/* Meta typography card: a clear gap between each style, name and use kept together */
+.p-meta .ma-ds .tile:first-child .ma-type{grid-template-rows:none !important;grid-auto-rows:auto;row-gap:16px;align-content:start;margin-bottom:0}
+.p-meta .ma-ds .tile:first-child .mt-r{padding:0;row-gap:4px}
+/* Meta prototype tips: button names and key actions in bold */
+.p-meta .pr-tip p b{font-weight:600;color:var(--ink)}
+/* Meta closing quote: Meta blue rule on the left */
+.p-meta .ma-quote{border-left:3px solid #0866FF !important;padding-left:clamp(18px,1.6vw,24px) !important}
+/* OpenVenn: restart button on the live prototype */
+.mf-live{position:relative}
+.mf-restart{position:absolute;top:clamp(14px,1.4vw,20px);right:clamp(14px,1.4vw,20px);z-index:2;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--sheet);color:var(--ink);font-size:var(--fs-small);font-weight:500;box-shadow:0 0 0 1px var(--line),0 8px 20px -14px rgba(40,44,120,.5);cursor:pointer;transition:opacity .2s}
+.mf-restart:hover{opacity:.8}
+.mf-restart:hover svg{animation:mfSpin .5s var(--ease)}
+@keyframes mfSpin{to{transform:rotate(-360deg)}}

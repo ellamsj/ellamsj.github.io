@@ -1,4 +1,4 @@
-// Meeting Finder: scale the live prototype into each phone frame, and play the auto demo.
+// OpenVenn: scale the live prototype into each phone frame, and play the auto demo.
 (() => {
   const frames = [...document.querySelectorAll('.mf-frame')];
   const fit = () => frames.forEach(f => { const s = f.parentElement.clientWidth / 393; f.style.transform = `scale(${s})`; });
@@ -9,7 +9,7 @@
   const demo = document.querySelector('.mf-frame[data-demo]');
   if (!demo || reduce) return;
   let visible = false;
-  new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; }), { threshold: .3 }).observe(demo.closest('figure'));
+  new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; }), { threshold: .3 }).observe(demo.closest('figure, .mb-phone'));
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const until = async () => { while (!visible || document.hidden) await wait(400); };
   let run = 0;
@@ -26,7 +26,8 @@
       for (const c of 'CSE 330 project sync every week') { inp.value += c; await step(55); }
       await step(600); q('form[data-f=homeAsk]').requestSubmit();
       await step(300); if (D.activeElement) D.activeElement.blur();
-      await step(3200); click('[data-a=proposeSheet]');
+      await step(2200); click('[data-a=confirmAsk]');
+      await step(5000); click('[data-a=proposeSheet]');
       await step(2200); click('[data-a=send]');
       await step(4600); click('[data-a=nudge]');
       await step(6500);
@@ -37,3 +38,8 @@
 
 // Testing & refinement: pass each crop's shape to CSS so screens size to the window height.
 document.querySelectorAll('.rf2 .rf2-v figure').forEach(f => { const c = f.querySelector('.crop'); if (c) f.style.setProperty('--ar', parseFloat(c.style.aspectRatio) || 1); });
+
+// Restart: reload the live prototype from the beginning
+document.querySelectorAll('.mf-restart').forEach(b => b.addEventListener('click', () => {
+  const f = b.closest('.mf-live').querySelector('.mf-frame'); if (f) f.src = f.src;
+}));

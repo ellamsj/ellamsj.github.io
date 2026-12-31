@@ -496,3 +496,13 @@ textarea.mp-in{height:96px;padding:12px 14px;resize:none}
   .p-meta .proto{grid-template-columns:auto minmax(0,460px);column-gap:clamp(40px,5vw,80px)}
   .p-meta .pr-side{max-width:460px}
 }
+
+/* ===== Type scale, matching the Typography card =====
+   24 header · 20 subheader (screen sections, sheet titles) · 16 body
+   16/600 card titles · 14 description (text under a title or option) · 12 caption (labels, tags, helper) */
+.mp-rc .hd b,.mp-rp > b,.mp-pl .hd b{font-size:16px;font-weight:600}
+.mp-rp > b{margin-bottom:6px}
+.mp-rc.acc > button{font-size:16px;font-weight:600;padding:16px}
+.mp-acc > button{font-weight:600}
+.mp-opt small,.mp-drop small,.mp-row .l small,.mp-info small,.mp-spend .m,.mp-acc .it > small,.mp-lr .l small,.mp-green small,.mp-rp small{font-size:14px;line-height:1.35}
+.mp-rp > small{margin-top:4px}

@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minseo Ella Jang</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="type.css?v=20261213">
+<link rel="stylesheet" href="type.css?v=20261229">
 
 <script>document.documentElement.dataset.theme='light'</script>
 <style>
@@ -169,7 +172,7 @@
   .m-video .dots{display:flex;gap:6px;padding:9px 12px;background:#EEF0F6}
   .m-video .dots i{width:9px;height:9px;border-radius:50%;background:#D3D6E0}
   .m-video video{display:block;flex:1;min-height:0;height:100%;width:auto}
-  /* Meeting Finder card: the brand panel. Solid periwinkle, logo + wordmark, phone rising from the bottom */
+  /* OpenVenn card: the brand panel. Solid periwinkle, logo + wordmark, phone rising from the bottom */
   .wcard .m-mfbrand{background:#4F5BD5}
   .mfb-art{position:absolute;inset:0;display:block}
   .mfb-logo{position:absolute;left:9%;top:7%;display:flex;align-items:center;gap:12px;color:#fff}
@@ -373,7 +376,7 @@
   .hero{padding-bottom:clamp(14px,2vw,32px)}
   @media (max-width: 700px){ .headline{transform:none} .statement{font-size:var(--fs-display)} .row .t{font-size:var(--fs-title)} .row .desc{font-size:var(--fs-body)} }
 </style>
-<link rel="stylesheet" href="modern.css?v=20261218i">
+<link rel="stylesheet" href="modern.css?v=20261228a">
 </head>
 <body>
 <div class="page split" id="top">
@@ -389,7 +392,7 @@
         <div class="nav-mid">
           <a class="pill on" href="#work" aria-current="page">Work</a>
           <a class="pill" href="about.html">About</a>
-          <a class="pill" href="assets/Ella_Jang_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a class="pill" href="resume.html">Resume</a>
         </div>
         <div class="nav-right">
           <a class="pill dark mob" href="about.html">Say hello <span class="dot"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg></span></a>
@@ -467,11 +470,11 @@
       <div class="cta-links">
         <button class="cl cl-mail" id="copyEmail" type="button"><span>ella.j@wustl.edu</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="2"/><path d="M11 3.2A1.5 1.5 0 0 0 9.6 2.5H4A1.5 1.5 0 0 0 2.5 4v5.6A1.5 1.5 0 0 0 3.2 11"/></svg></button>
         <a class="cl cl-in" href="https://www.linkedin.com/in/ella-jang-797243325/" target="_blank" rel="noopener"><span>LinkedIn</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-        <a class="cl cl-cv" href="assets/Ella_Jang_Resume.pdf" target="_blank" rel="noopener"><span>Resume</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+        <a class="cl cl-cv" href="resume.html"><span>Resume</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
       </div>
     </div>
     <footer class="foot">
-      <span>© 2026 Minseo Ella&nbsp;Jang</span>
+      <span>© 2026 Minseo Ella Jang</span>
       <a href="#top">Back to&nbsp;top</a>
     </footer>
   </section>
@@ -493,7 +496,7 @@
     {title:'Meta Ads', url:'work/meta-ads.html', kind:'Product design', sub:'Mobile app · 2026', color:'#0866FF', size:'wide',
      media:{type:'meta'},
      desc:'Six simple steps to a small business’s first\u00A0ad.'},
-    {title:'Meeting Finder', url:'work/meeting-finder.html', kind:'Product design', sub:'Mobile app · 2026', color:'#B4588A', size:'tall',
+    {title:'OpenVenn', url:'work/meeting-finder.html', kind:'Product design', sub:'Mobile app · 2026', color:'#B4588A', size:'tall',
      media:{type:'mfbrand', src:'assets/meeting-finder/prototype.html'},
      desc:'Finds a time for the whole group and books\u00A0it.'},
     {title:'Reflect Mode', url:'work/reflect-mode.html', kind:'AI interaction', sub:'Chrome extension · 2026', color:'#4B5EDB', size:'wide',
@@ -512,11 +515,11 @@
   const mediaHTML = m => m.type==='video'
       ? `<div class="win lap"><span class="lid"><video data-auto ${m.zoom?'data-zoom ':''}muted loop playsinline preload="metadata" src="${m.src}" aria-hidden="true"></video></span><span class="base" aria-hidden="true"></span></div>`
     : m.type==='demo'
-      ? `<div class="phone rl"><div class="pscreen"><iframe class="mf-frame" data-demo src="${m.src}" title="Meeting Finder demo, playing on its own" tabindex="-1" loading="lazy"></iframe></div><img class="pframe" src="assets/beli/beli-phone-frame.webp" alt=""></div>`
+      ? `<div class="phone rl"><div class="pscreen"><iframe class="mf-frame" data-demo src="${m.src}" title="OpenVenn demo, playing on its own" tabindex="-1" loading="lazy"></iframe></div><img class="pframe" src="assets/beli/beli-phone-frame.webp" alt=""></div>`
       : m.type==='phone'
       ? `<span class="blob" aria-hidden="true"></span><div class="phone rl b1"><div class="pscreen"><img src="${m.src}" alt="" loading="lazy"></div><img class="pframe" src="assets/beli/beli-phone-frame.webp" alt=""></div><div class="phone rl b2"><div class="pscreen"><img src="${m.second}" alt="" loading="lazy"></div><img class="pframe" src="assets/beli/beli-phone-frame.webp" alt=""><img class="tabs" src="${m.tabs}" alt="" loading="lazy"></div>`
       : m.type==='mfbrand'
-      ? `<span class="mfb-art" aria-hidden="true"><span class="mfb-logo"><img src="assets/meeting-finder/brand/icon.svg" alt=""><b>Meeting Finder</b></span><span class="mfb-tag"><i>Find</i><i>Propose</i><i>Book</i></span><span class="phone rl"><span class="pscreen"><iframe class="mf-frame" data-demo src="${m.src}" title="Meeting Finder demo, playing on its own" tabindex="-1" loading="lazy"></iframe></span><img class="pframe" src="assets/beli/beli-phone-frame.webp" alt=""></span><span class="mfb-dock"><span class="mfb-tray"><img src="assets/meeting-finder/brand/icon.svg" alt=""><i class="cal"><small>Sun</small><b>25</b></i><i class="msg"><svg viewBox="0 0 24 24"><path d="M12 4c5 0 9 3.1 9 7s-4 7-9 7c-1 0-2-.1-2.9-.4L5 19.5l1.2-3.4C4.2 14.8 3 13 3 11c0-3.9 4-7 9-7z" fill="#fff"/></svg></i><i class="mail"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2" fill="#fff"/><path d="M3.6 7l8.4 6.2L20.4 7" fill="none" stroke="#1C7CF5" stroke-width="1.3" stroke-linejoin="round"/></svg></i></span></span></span>`
+      ? `<span class="mfb-art" aria-hidden="true"><span class="mfb-logo"><img src="assets/meeting-finder/brand/icon.svg" alt=""><b>OpenVenn</b></span><span class="mfb-tag"><i>Find</i><i>Propose</i><i>Book</i></span><span class="phone rl"><span class="pscreen"><iframe class="mf-frame" data-demo src="${m.src}" title="OpenVenn demo, playing on its own" tabindex="-1" loading="lazy"></iframe></span><img class="pframe" src="assets/beli/beli-phone-frame.webp" alt=""></span><span class="mfb-dock"><span class="mfb-tray"><img src="assets/meeting-finder/brand/icon.svg" alt=""><i class="cal"><small>Sun</small><b>25</b></i><i class="msg"><svg viewBox="0 0 24 24"><path d="M12 4c5 0 9 3.1 9 7s-4 7-9 7c-1 0-2-.1-2.9-.4L5 19.5l1.2-3.4C4.2 14.8 3 13 3 11c0-3.9 4-7 9-7z" fill="#fff"/></svg></i><i class="mail"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2" fill="#fff"/><path d="M3.6 7l8.4 6.2L20.4 7" fill="none" stroke="#1C7CF5" stroke-width="1.3" stroke-linejoin="round"/></svg></i></span></span></span>`
       : m.type==='meta'
       ? `<span class="mk-art" aria-hidden="true"><span class="mk-ph"><span class="mk-scr"></span></span><span class="mk-rows"><span class="mk-row"><span class="mk-p">Set goal</span><span class="mk-p on">Upload media</span><img class="mk-ic" src="assets/meta-ads/ic-photo.svg" alt=""></span><span class="mk-row"><img class="mk-ic" src="assets/meta-ads/ic-pin.svg" alt=""><span class="mk-logo"><svg viewBox="0 0 120 80"><defs><linearGradient id="mcg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0064E1"/><stop offset=".55" stop-color="#0073EE"/><stop offset="1" stop-color="#0082FB"/></linearGradient></defs><path d="M60 40C50 24 42 14 30 14C17 14 10 30 10 44C10 58 17 66 27 66C39 66 48 54 60 40C72 26 81 14 93 14C105 14 110 30 110 44C110 58 103 66 93 66C81 66 70 54 60 40Z" fill="none" stroke="url(#mcg)" stroke-width="11" stroke-linejoin="round"/></svg><b>Meta</b></span><span class="mk-p">Audience</span></span><span class="mk-row"><span class="mk-p">Budget</span><img class="mk-ic" src="assets/meta-ads/ic-coin.svg" alt=""><span class="mk-p">Preview</span><span class="mk-p on">Publish</span></span></span></span>`
       : m.type==='streets'
@@ -530,24 +533,8 @@
       <span class="cap"><span class="ttl"><span class="t">${p.title}</span><span class="meta">${p.soon?'Coming soon':p.kind}</span></span><span class="desc">${p.desc}</span></span>
     </${p.soon?'div':'a'}>`).join('');
 
-  /* a small pill follows the cursor over a project */
-  const pill = document.createElement('div'); pill.className = 'cur-pill'; pill.setAttribute('aria-hidden','true');
-  pill.innerHTML = '<span></span><i><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10L10 2M4 2h6v6"/></svg></i>';
-  document.body.appendChild(pill);
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches){
-    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-    const tick = () => { x += (tx - x) * .22; y += (ty - y) * .22; pill.style.transform = `translate(${x}px,${y}px)`;
-      raf = (Math.abs(tx-x) + Math.abs(ty-y) > .3) ? requestAnimationFrame(tick) : 0; };
-    $$('#rows .wcard').forEach(c => {
-      c.addEventListener('pointerenter', e => {
-        const soon = c.classList.contains('soon');
-        pill.querySelector('span').textContent = soon ? 'Coming soon' : 'View project';
-        pill.classList.toggle('soon', soon);
-        x = tx = e.clientX; y = ty = e.clientY; pill.classList.add('on'); tick(); });
-      c.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(tick); });
-      c.addEventListener('pointerleave', () => pill.classList.toggle('on', false));
-    });
-  }
+  /* (removed Dec 28: the "View project" pill that followed the cursor) */
+
 
   /* autoplay project videos only while on screen */
   /* Meta card: on hover the meter marker slides and the copy updates live, like the app */
@@ -640,9 +627,9 @@
     // topics: words that point to it (w), the answer (a), an optional link, and follow-up suggestions (next)
     const T = {
       hi:      {w:['hi','hello','hey','yo','sup'], a:'Hi! Ask me anything about my work. A good place to start is which project to look at first, or how I approach a problem.', next:['start','process','avail']},
-      start:   {q:'Which project should I see first?', w:['first','start with','best project','favorite project','favourite project','recommend','strongest','proud','which project'], a:'Meeting Finder. It shows my whole process, from interviews with students to a working prototype you can try right in the browser.', link:['Open Meeting Finder','work/meeting-finder.html'], next:['process','reflect','tools']},
-      projects:{q:'What have you worked on?', w:['projects','portfolio','case stud','your work','worked on','what have you made','examples'], a:'Three projects so far. Meeting Finder books a time that fits a whole group. Reflect Mode adds reflection to AI advice chats. Beli is a food app redesign. Two more, a data visualization and a Meta ads project, are coming soon.', link:['See all projects','#work'], next:['start','meeting','reflect']},
-      meeting: {q:'Tell me about Meeting Finder', w:['meeting finder','meeting','schedul','calendar','group time','booking'], a:'Meeting Finder reads a group’s calendars, finds a time that works for everyone and books it, so nobody has to chase replies. I interviewed students, mapped the tools they juggle, and built a working prototype.', link:['Open Meeting Finder','work/meeting-finder.html'], next:['process','reflect','tools']},
+      start:   {q:'Which project should I see first?', w:['first','start with','best project','favorite project','favourite project','recommend','strongest','proud','which project'], a:'OpenVenn. It shows my whole process, from interviews with students to a working prototype you can try right in the browser.', link:['Open OpenVenn','work/meeting-finder.html'], next:['process','reflect','tools']},
+      projects:{q:'What have you worked on?', w:['projects','portfolio','case stud','your work','worked on','what have you made','examples'], a:'Three projects so far. OpenVenn books a time that fits a whole group. Reflect Mode adds reflection to AI advice chats. Beli is a food app redesign. Two more, a data visualization and a Meta ads project, are coming soon.', link:['See all projects','#work'], next:['start','meeting','reflect']},
+      meeting: {q:'Tell me about OpenVenn', w:['openvenn','open venn','meeting finder','meeting','schedul','calendar','group time','booking'], a:'OpenVenn reads a group’s calendars, finds a time that works for everyone and books it, so nobody has to chase replies. I interviewed students, mapped the tools they juggle, and built a working prototype.', link:['Open OpenVenn','work/meeting-finder.html'], next:['process','reflect','tools']},
       reflect: {q:'Tell me about Reflect Mode', w:['reflect','chrome','extension','ai advice','chatgpt','ai chat'], a:'Reflect Mode is a Chrome extension for AI advice chats. While you type, it gently points out assumptions and one-sided framing, so you notice your own thinking before you hit send.', link:['Open Reflect Mode','work/reflect-mode.html'], next:['process','beli','avail']},
       beli:    {q:'Tell me about Beli', w:['beli','food','restaurant','ranking','rating','recap'], a:'Beli is a redesign of a food app. I connected rating, ranking and a monthly recap so your restaurant history becomes a food memory you want to revisit.', link:['Open Beli','work/beli.html'], next:['meeting','process','tools']},
       soon:    {w:['data viz','dataviz','visualization','street','names','meta','ads','ad ','campaign','coming soon','new project'], a:'Two projects are on the way: a data visualization about whose names line our streets, and a group project on Meta ads for small businesses. They’ll be added here soon.', next:['start','projects','avail']},
@@ -654,7 +641,7 @@
       school:  {w:['school','study','studying','major','minor','university','college','washu','degree','graduat','year','student'], a:'I’m studying for a BFA in Communication Design with a minor in Human-Computer Interaction at Washington University in St. Louis. I graduate in December 2027.', next:['xp','avail','design']},
       avail:   {q:'Are you open to internships?', w:['internship','open to','available','availability','hire','hiring','opportunit','looking for','role','position','summer'], a:'Yes. I’m looking for UX and product design internships and collaborations. Email is the fastest way to reach me.', link:['ella.j@wustl.edu','mailto:ella.j@wustl.edu'], next:['resume','start','why']},
       contact: {w:['contact','email','reach','linkedin','talk','connect','message'], a:'Email me at ella.j@wustl.edu, or find me on LinkedIn. I usually reply within a day or two.', link:['Email me','mailto:ella.j@wustl.edu'], next:['resume','avail','start']},
-      resume:  {q:'Can I see your resume?', w:['resume','résumé','cv'], a:'Of course. It covers my internships, campus design work and leadership roles.', link:['Open my resume','assets/Ella_Jang_Resume.pdf'], next:['xp','avail','start']},
+      resume:  {q:'Can I see your resume?', w:['resume','résumé','cv'], a:'Of course. It covers my internships, campus design work and leadership roles.', link:['Open my resume','resume.html'], next:['xp','avail','start']},
       why:     {q:'What makes you different?', w:['why should','why hire','why you','strength','different','unique','stand out','good at'], a:'I notice the small frictions most people have learned to live with, and I don’t stop at mockups. I build working prototypes so ideas can be tested with real people early.', next:['start','process','avail']},
       fun:     {q:'What do you do outside design?', w:['fun','hobb','free time','outside','personal','interest','weekend'], a:'Photography, pungmul (Korean drumming), badminton, fencing, ballet, weight training, cooking and rock climbing. And noticing tiny frictions everywhere I go.', next:['start','school','avail']},
     };
@@ -762,6 +749,6 @@
   requestAnimationFrame(()=>document.body.classList.add('ready'));
 })();
 </script>
-<script src="work/meeting-finder.js"></script>
+<script src="work/meeting-finder.js?v=20261230b"></script>
 </body>
 </html>
